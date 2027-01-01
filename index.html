@@ -1260,6 +1260,7 @@ function respond(o) {
 //                     saldo estimado por dia pela taxa de cada ativo; botão ＋; ajuda "?"; barra inferior no celular
 //   2.1.0 (09/11/2026) Início: gráfico em R$ de hoje (meta vira linha reta), eixo da direita com a renda mensal,
 //                     marco de R$ 1 mi e quadro "Como a meta é calculada"
+//   3.1.1 (01/01/2027) Começa com saldo zero em dez/2026 (antes vinha um exemplo de R$ 180.000); guia inicial e textos para lançar o que já existe.
 //   3.1.0 (01/01/2027) Padrão dos apps: aba ⚙ Config., escolha das abas, letra A−/A+, quatro visuais, escurecer, Sair e ESC duas vezes,
 //                     filtros com quantidade e total. Preferências e ofertas vão para a planilha (nada mais é gravado no navegador).
 //                     IR de 5% para LCI/LCA emitida a partir de 2027. Recusa gravação por cima de outro aparelho. Script novo opcional
@@ -1277,7 +1278,7 @@ function respond(o) {
 //   2.3.0 (09/11/2026) Início: "Como aplicar o dinheiro" (valor, origem aporte x transferência, ativo de destino por classe, FGC)
 //   2.2.0 (09/11/2026) Projeção, marco de R$ 1 mi e fases no mesmo padrão do Início: R$ de hoje, meta reta, eixo da renda
 // ══════════════════════════════════════════════════════
-const APP_VERSAO = '3.1.0';
+const APP_VERSAO = '3.1.1';
 const APP_VERSAO_DATA = '01/01/2027';
 document.querySelectorAll('[data-versao]').forEach(el => {
     el.textContent = el.dataset.versao === 'longa' ? `Planejamento · versão ${APP_VERSAO} · ${APP_VERSAO_DATA}` : `v${APP_VERSAO}`;
@@ -1332,7 +1333,7 @@ const impCampos = v => ({ isento: v === 'isento', ir5: v === 'ir5' });
 const impTxt = a => a.isento ? ' · isento' : a.ir5 ? ' · IR 5%' : '';
 
 const PAD_CFG = {
-    baseMk:'2026-8', p0:180000, aporte:30000, renda:10000, ipca:4.5, saque:0.45, ir:15,
+    baseMk:'2026-11', p0:0, aporte:30000, renda:10000, ipca:4.5, saque:0.45, ir:15,
     selic:'2026:13.75; 2027:12; 2028:10.5; 2029:10',
     alvo:{ ipca:50, pos:25, pre:15, liq:10, fii:0, out:0 },
     cen:{ pessS:-3, pessA:80, otimS:1.5, otimA:100 }
@@ -1978,13 +1979,16 @@ function alternarAlertas(){ alertasTodos = !alertasTodos; render(); }
 // Mês a conferir: o último mês encerrado, se ainda não foi conferido
 const mesPendente = X => { const m = X.hojeI - 1; return (m > X.baseI && !X.hist.some(h => h.i === m)) ? m : null; };
 
+// Último dia do mês-base: até essa data, o lançamento entra no ponto de partida
+const ultDiaBase = X => dataBR(isoDe(new Date(Math.floor(X.baseI/12), X.baseI%12 + 1, 0)));
+
 function renderInicio(X){
     const { c } = X;
     // Guia inicial (some quando tudo estiver feito)
     const passos = [
-        [dados.some(i => i.type === 'mov' || i.type === 'fech'), 'Traga os dados do CGG em <strong>⚙ Config. → Importar do CGG</strong> (ou comece do zero em Avançado → Parâmetros)'],
-        [ativos().some(a => !String(a.id).startsWith('at_mig_')), 'Cadastre suas aplicações reais em <strong>Ver mais → Minhas aplicações → ＋ Novo ativo</strong>, com a taxa de cada uma'],
-        [X.semAtivo <= 1 || X.estHoje <= 0, 'Diga quanto há em cada aplicação: botão <strong>Conferir o mês</strong>, logo abaixo'],
+        [ativos().some(a => !String(a.id).startsWith('at_mig_')), 'Cadastre suas aplicações em <strong>Ver mais → Minhas aplicações → ＋ Novo ativo</strong>, com a taxa de cada uma'],
+        [dados.some(i => i.type === 'mov' || i.type === 'fech') || c.p0 > 0, `Lance quanto há em cada uma no botão <strong>💰 Entrou dinheiro</strong>, logo abaixo, com a data de <strong>${ultDiaBase(X)}</strong>: é dinheiro que você já tinha, então não conta como dinheiro novo do mês`],
+        ...(c.p0 > 0 ? [[X.semAtivo <= 1 || X.estHoje <= 0, 'Diga quanto há em cada aplicação: botão <strong>Conferir o mês</strong>, logo abaixo']] : []),
         [dados.some(i => i.type === 'idx'), 'Atualize os índices em <strong>Ver mais → Simulador e mercado → Buscar no Banco Central</strong>'],
     ];
     $('d-inicio').style.display = passos.some(p => !p[0]) ? '' : 'none';
@@ -3274,12 +3278,12 @@ function renderHome(X){
     const seguro = c.saque <= 0.4501, comoTira = seguro ? 'para sempre, sem o dinheiro perder valor para a inflação' : `(com ${fmtN(c.saque,2)}% ao mês, acima do ritmo seguro de 0,45%: o total vai diminuindo com o tempo)`;
     $('h-onde').innerHTML = `<div class="h-eyebrow">Onde estou</div>
         <div class="h-big">${fmt(X.estHoje)}</div>
-        <div class="h-sub">é o que você tem hoje no Planejamento${estimado ? ' <span class="tag" title="Calculado pelo app a partir da última conferência. Fica exato quando você confere o mês.">valor estimado</span>' : ''}</div>
+        <div class="h-sub">${X.estHoje > 0 ? 'é o que você tem hoje no Planejamento' : 'Nenhum dinheiro lançado ainda'}${estimado ? ' <span class="tag" title="Calculado pelo app a partir da última conferência. Fica exato quando você confere o mês.">valor estimado</span>' : ''}</div>
         <div class="hbar h-barra"><i style="width:${(pct*100).toFixed(1)}%"></i></div>
         <div class="h-barra-lbl"><span>${fmtP(X.pctMeta,1)} do caminho</span><span>Meta: ${fmtMi(X.metaHoje)}</span></div>
         <p class="h-frase">${chegou
             ? `Você chegou: esse valor já sustenta <strong>${semCent(c.renda)} por mês</strong>${seguro ? ' sem o dinheiro perder valor' : `, retirando ${fmtN(c.saque,2)}% ao mês`}.`
-            : `Com esse valor você já poderia tirar <strong>${semCent(Math.round(X.rendaSust))} por mês</strong> ${comoTira}. A meta é tirar <strong>${semCent(c.renda)} por mês</strong>. Para isso é preciso juntar <strong>${fmtMi(X.metaHoje)}</strong>, em dinheiro de hoje: faltam <strong>${fmtMi(falta)}</strong>.`}
+            : `${X.estHoje > 0 ? `Com esse valor você já poderia tirar <strong>${semCent(Math.round(X.rendaSust))} por mês</strong> ${comoTira}. ` : ''}A meta é tirar <strong>${semCent(c.renda)} por mês</strong>. Para isso é preciso juntar <strong>${fmtMi(X.metaHoje)}</strong>, em dinheiro de hoje: faltam <strong>${fmtMi(falta)}</strong>.`}
             <button class="h-link" onclick="irDetalhe('d-meta-card')">Por que esse valor?</button></p>
         <hr class="h-sep">
         <div class="h-eyebrow">Quando chego</div>
@@ -3534,7 +3538,8 @@ WZ.entrou = {
                     <div class="form-field" style="max-width:180px;"><label>Em que dia?</label><input type="date" data-k="data" value="${escH(d.data)}" max="${hojeISO()}"></div>
                     <div class="form-field"><label>De onde veio? (opcional)</label><input data-k="obs" placeholder="Ex.: salário, 13º, bônus" value="${escH(d.obs)}"></div>
                 </div>
-                <p class="wz-nota">Conte só <strong>dinheiro novo</strong>, que veio de fora do Planejamento. Se foi uma aplicação que venceu e você reaplicou, feche aqui e use <strong>Venceu uma aplicação</strong>.</p>` };
+                <p class="wz-nota">Conte só <strong>dinheiro novo</strong>, que veio de fora do Planejamento. Se foi uma aplicação que venceu e você reaplicou, feche aqui e use <strong>Venceu uma aplicação</strong>.</p>
+                <p class="wz-nota">Está lançando uma aplicação que <strong>você já tinha</strong>? Use a data de <strong>${ultDiaBase(X)}</strong>: ela entra no ponto de partida e não conta como dinheiro novo do mês.</p>` };
         if (pid === 'onde') { const v = wzNum(d.valor); wzRowsIni(d, X, v, null);
             return { tit:`Onde você colocou os ${semCent(v)}?`, depois:wzSoma,
                 html:`<p class="wz-nota" style="margin:0 0 12px!important;">O app já sugeriu uma divisão que deixa seu dinheiro mais perto do planejado. Mude à vontade: o que vale é onde o dinheiro está de verdade.</p>${wzRowsHtml(d, null, false)}` }; }
