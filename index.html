@@ -530,16 +530,18 @@ main{padding-top:14px}
 
 /* Modo privado: desfoca os dados e mantém os títulos. O mouse revela o bloco; no toque, 15 s.
    Fora da janela (classe .fora) nem o mouse parado em cima revela. */
-body.privado main :is(.kpi,.card):not(.no-priv):not(.revelado):not(:has(:is(input,select,textarea):focus)) > :not(h2,h3,.kpi-label,.h-eyebrow,.card-head,.pg-head,table,details,.no-priv),
+body.privado main :is(.kpi,.card):not(.no-priv):not(.revelado):not(:has(:is(input,select,textarea):focus)) > :not(h2,h3,.kpi-label,.h-eyebrow,.card-head,.pg-head,table,details,.no-priv,.paineis),
+body.privado main .card:not(.revelado) .painel > :not(.h-eyebrow),
 body.privado main :is(.kpi,.card):not(.no-priv):not(.revelado) > table > tbody,
 body.privado main .card:not(.no-priv):not(.revelado) > details > :not(summary),
 body.privado #wz .modal-card:not(.revelado):not(:has(:is(input,select,textarea):focus)) > #wz-corpo{filter:blur(7px);opacity:.7;user-select:none}
 @media (hover:none){
-body.privado main :is(.kpi,.card):not(.no-priv):not(.revelado):not(:has(:is(input,select,textarea):focus)) > :not(h2,h3,.kpi-label,.h-eyebrow,.card-head,.pg-head,table,details,.no-priv){pointer-events:none}
+body.privado main :is(.kpi,.card):not(.no-priv):not(.revelado):not(:has(:is(input,select,textarea):focus)) > :not(h2,h3,.kpi-label,.h-eyebrow,.card-head,.pg-head,table,details,.no-priv,.paineis){pointer-events:none}
 }
 @media (hover:hover){
 body.privado:not(.fora) main :is(.kpi,.card):hover > *,
 body.privado:not(.fora) main :is(.kpi,.card):hover > table > tbody,
+body.privado:not(.fora) main .card:hover .painel > *,
 body.privado:not(.fora) main .card:hover > details > *,
 body.privado:not(.fora) #wz .modal-card:hover > #wz-corpo{filter:none!important;opacity:1!important}
 }
@@ -564,6 +566,54 @@ body.privado:not(.fora) #wz .modal-card:hover > #wz-corpo{filter:none!important;
   .header-brand .ver-badge{padding:2px 6px}
   .header-brand .status-pill{font-size:10.5px;padding:3px 7px}
 }
+/* ── v3.2: mostradores, divisão do aporte e visual Padrão renovado ── */
+.paineis{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.painel{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.painel .h-eyebrow{align-self:stretch}
+.painel svg{width:100%;max-width:330px;height:auto;display:block}
+.painel .h-big{font-size:34px;margin-top:2px}
+.painel .h-sub strong{color:var(--txt)}
+.pn-leg{list-style:none;width:100%;max-width:360px;margin:12px 0 0;font-size:13.5px;text-align:left}
+.pn-leg li{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid var(--bor)}
+.pn-leg li>span:nth-child(2){flex:1}
+.pn-leg strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pn-sw{flex:none;width:18px;height:12px;border-radius:3px;background:var(--acc)}
+.pn-sw.pes{background:repeating-linear-gradient(90deg,var(--c5) 0 4px,transparent 4px 7px)}
+.pn-sw.vaz{background:var(--bor)}
+.q-lin{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--bor);font-size:15px}
+.q-lin strong{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.q-lin small{font-size:13px;color:var(--mut);font-weight:600;margin-left:6px}
+.div-row{display:grid;grid-template-columns:minmax(130px,1.2fr) 2fr auto;gap:14px;align-items:center;padding:8px 0;font-size:14px}
+.div-row strong{font-variant-numeric:tabular-nums;text-align:right;min-width:86px}
+.div-row small{color:var(--mut);font-weight:600}
+.wz-mais{margin-top:14px}.wz-mais summary{cursor:pointer;font-weight:600;color:var(--acc)}
+@media (max-width:760px){.paineis{grid-template-columns:1fr;gap:30px}}
+@media (max-width:680px){.div-row{grid-template-columns:1fr auto;gap:6px 12px}.div-row .aloc-bar{grid-column:1/-1;grid-row:2}}
+
+body[data-estilo="padrao"]{--r:20px}
+body[data-estilo="padrao"]:not([data-theme="dark"]){--bg:#f3f6fc;--sup2:#f7f9fd;--bor:#dfe6f1;
+  --sombra:0 1px 2px rgba(15,23,42,.04),0 14px 34px -16px rgba(15,23,42,.18)}
+body[data-estilo="padrao"] header{background:linear-gradient(115deg,#0f1f4d 0%,#1e3a8a 55%,#1d4ed8 100%);box-shadow:0 10px 30px -14px rgba(15,31,77,.6)}
+body[data-estilo="padrao"][data-theme="dark"] header{background:linear-gradient(115deg,#0b1226 0%,#172554 70%,#1e3a8a 100%)}
+body[data-estilo="padrao"] .icon-btn:not([aria-pressed="true"]){border-color:transparent;background:rgba(255,255,255,.13)}
+body[data-estilo="padrao"] .icon-btn:not([aria-pressed="true"]):hover{background:rgba(255,255,255,.24)}
+body[data-estilo="padrao"] :is(.icon-btn,.btn,input:not([type=checkbox]),select,textarea,.check-field,.seg){border-radius:12px}
+body[data-estilo="padrao"] .card{padding:24px 26px}
+body[data-estilo="padrao"] :is(.h-big,.hero-grid .kpi-value){letter-spacing:-.035em}
+body[data-estilo="padrao"] .inicio-card{border-width:1px;background:linear-gradient(180deg,var(--acc-soft),var(--sup) 70%)}
+body[data-estilo="padrao"] .h-tarefa{border:1px solid var(--bor);border-radius:20px;padding:20px}
+body[data-estilo="padrao"] .h-tarefa:hover{border-color:var(--acc);transform:translateY(-2px)}
+body[data-estilo="padrao"] .h-tarefa .ico{width:48px;height:48px;border-radius:14px;background:var(--acc-soft);display:grid;place-items:center;font-size:24px}
+body[data-estilo="padrao"] .h-tarefa.pend{border-color:var(--acc)}
+body[data-estilo="padrao"] .alert-list li{border-width:1px;border-radius:14px}
+@media (min-width:681px){
+body[data-estilo="padrao"] nav{background:transparent}
+body[data-estilo="padrao"] .nav-inner{gap:6px;padding-bottom:10px}
+body[data-estilo="padrao"] nav button.tab-link{border:none;border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:600;letter-spacing:0;text-transform:none}
+body[data-estilo="padrao"] nav button.tab-link.active{background:#fff;color:#1e3a8a}
+body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:#1e3a8a;color:#fff}
+}
+@media (max-width:680px){body[data-estilo="padrao"] .card{padding:18px 16px}.painel .h-big{font-size:30px}}
     </style>
 </head>
 <body>
@@ -638,7 +688,7 @@ body.privado:not(.fora) #wz .modal-card:hover > #wz-corpo{filter:none!important;
             <div class="form-field"><label>Rentabilidade</label><select id="a-index" onchange="ativoAjustaTaxa()"></select></div>
             <div class="form-field"><label id="a-taxa-lbl">Taxa</label><input id="a-taxa" inputmode="decimal" placeholder="0,00"></div>
             <div class="form-field" style="max-width:170px;"><label>Vencimento</label><input type="date" id="a-venc"></div>
-            <div class="form-field" style="min-width:200px;"><label>Imposto de renda</label><select id="a-imposto"><option value="normal">Tributado (15% a 22,5%)</option><option value="ir5">5% (LCI/LCA emitida a partir de 2027)</option><option value="isento">Isento (LCI/LCA até 2026, debênture incentivada)</option></select></div>
+            <div class="form-field" style="min-width:200px;"><label>Imposto de renda</label><select id="a-imposto"><option value="normal">Tributado (15% a 22,5%)</option><option value="ir5">5% (LCI/LCA emitida a partir de 2027)</option><option value="isento">Isento (LCI/LCA até 2026, debênture incentivada)</option><option value="bruto">Por minha conta (empréstimo a pessoa)</option></select></div>
         </div>
         <div class="form-row" style="margin-top:10px;">
             <div class="form-field" style="flex:2;min-width:240px;"><label>Os juros são pagos todo mês em</label><select id="a-paga"></select></div>
@@ -704,6 +754,8 @@ body.privado:not(.fora) #wz .modal-card:hover > #wz-corpo{filter:none!important;
     </div>
 
     <div class="card h-onde" id="h-onde"></div>
+
+    <div class="card" id="h-divide"></div>
 
     <div class="card" id="h-fazer"></div>
 
@@ -1028,7 +1080,8 @@ body.privado:not(.fora) #wz .modal-card:hover > #wz-corpo{filter:none!important;
         </div>
         <div class="form-row" style="margin-top:10px;">
             <div class="form-field"><label>Inflação esperada (% a.a.)</label><input id="g-ipca" inputmode="decimal"></div>
-            <div class="form-field"><label>Saque sustentável (% a.m. real)</label><input id="g-saque" inputmode="decimal"></div>
+            <div class="form-field"><label>Retirada na fase de renda (% ao mês)</label><input id="g-saque" inputmode="decimal"></div>
+            <div class="form-field"><label>Rendimento líquido na previsão (% ao mês; vazio = Selic)</label><input id="g-rend" inputmode="decimal"></div>
             <div class="form-field"><label>IR sobre rendimento (%)</label><input id="g-ir" inputmode="decimal"></div>
             <div class="form-field" style="flex:2;min-width:240px;"><label>Selic projetada por ano (ano:taxa; …)</label><input id="g-selic"></div>
         </div>
@@ -1260,6 +1313,9 @@ function respond(o) {
 //                     saldo estimado por dia pela taxa de cada ativo; botão ＋; ajuda "?"; barra inferior no celular
 //   2.1.0 (09/11/2026) Início: gráfico em R$ de hoje (meta vira linha reta), eixo da direita com a renda mensal,
 //                     marco de R$ 1 mi e quadro "Como a meta é calculada"
+//   3.2.0 (01/01/2027) Dois mostradores no Início: renda do mês até a renda desejada (aplicações separadas de empréstimos a pessoas)
+//                     e patrimônio até uma meta editável (R$ 1.430.000). Divisão do aporte do mês. Taxa "% ao mês", garantia
+//                     "Empréstimo a pessoa" e imposto "por minha conta". Visual Padrão renovado
 //   3.1.1 (01/01/2027) Começa com saldo zero em dez/2026 (antes vinha um exemplo de R$ 180.000); guia inicial e textos para lançar o que já existe.
 //   3.1.0 (01/01/2027) Padrão dos apps: aba ⚙ Config., escolha das abas, letra A−/A+, quatro visuais, escurecer, Sair e ESC duas vezes,
 //                     filtros com quantidade e total. Preferências e ofertas vão para a planilha (nada mais é gravado no navegador).
@@ -1278,7 +1334,7 @@ function respond(o) {
 //   2.3.0 (09/11/2026) Início: "Como aplicar o dinheiro" (valor, origem aporte x transferência, ativo de destino por classe, FGC)
 //   2.2.0 (09/11/2026) Projeção, marco de R$ 1 mi e fases no mesmo padrão do Início: R$ de hoje, meta reta, eixo da renda
 // ══════════════════════════════════════════════════════
-const APP_VERSAO = '3.1.1';
+const APP_VERSAO = '3.2.0';
 const APP_VERSAO_DATA = '01/01/2027';
 document.querySelectorAll('[data-versao]').forEach(el => {
     el.textContent = el.dataset.versao === 'longa' ? `Planejamento · versão ${APP_VERSAO} · ${APP_VERSAO_DATA}` : `v${APP_VERSAO}`;
@@ -1306,9 +1362,9 @@ let currentDate = new Date();
 
 const CLASSES = [
     { k:'ipca', n:'Tesouro IPCA+' },
-    { k:'pos',  n:'Pós-fixado (LCI/LCA)' },
+    { k:'pos',  n:'CDB, LCI e LCA (com FGC)' },
     { k:'pre',  n:'Prefixado' },
-    { k:'liq',  n:'Liquidez (Tesouro Selic/CDB)' },
+    { k:'liq',  n:'Reserva (Tesouro Selic/CDB diário)' },
     { k:'fii',  n:'FIIs' },
     { k:'out',  n:'Outros' },
 ];
@@ -1322,20 +1378,21 @@ const CHECK = [
     'Registrar o primeiro mês no app',
     'Revisar seguros de vida e invalidez',
 ];
-const GARANTIAS = { fgc:'FGC', tesouro:'Tesouro Nacional', nenhuma:'Sem garantia' };
+const GARANTIAS = { fgc:'FGC', tesouro:'Tesouro Nacional', nenhuma:'Sem garantia', pessoa:'Empréstimo a pessoa' };
 const LIQUIDEZ  = { diaria:'Diária', venc:'No vencimento', carencia:'Após carência', outro:'Outra' };
-const INDEX     = { ipca:'IPCA + taxa', pre:'Prefixado', cdi:'% do CDI', selic:'Selic + taxa', outro:'Outro / variável' };
+const INDEX     = { ipca:'IPCA + taxa', pre:'Prefixado (% ao ano)', mes:'Prefixado (% ao mês)', cdi:'% do CDI', selic:'Selic + taxa', outro:'Outro / variável' };
 const MESES_ABREV = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 
 // Imposto: isento · 5% (LCI/LCA emitidas a partir de 01/01/2027, Lei 15.588/2026) · normal
-const impDe = a => a?.isento ? 'isento' : a?.ir5 ? 'ir5' : 'normal';
-const impCampos = v => ({ isento: v === 'isento', ir5: v === 'ir5' });
-const impTxt = a => a.isento ? ' · isento' : a.ir5 ? ' · IR 5%' : '';
+const semGar = a => a.garantia === 'nenhuma' || a.garantia === 'pessoa';
+const impDe = a => a?.semIr ? 'bruto' : a?.isento ? 'isento' : a?.ir5 ? 'ir5' : 'normal';
+const impCampos = v => ({ isento: v === 'isento', ir5: v === 'ir5', semIr: v === 'bruto' });
+const impTxt = a => a.semIr ? ' · antes do IR' : a.isento ? ' · isento' : a.ir5 ? ' · IR 5%' : '';
 
 const PAD_CFG = {
-    baseMk:'2026-11', p0:0, aporte:30000, renda:10000, ipca:4.5, saque:0.45, ir:15,
+    baseMk:'2026-11', p0:0, aporte:30000, renda:10000, metaPat:1430000, rendMes:0.7, ipca:4.5, saque:0.7, ir:15,
     selic:'2026:13.75; 2027:12; 2028:10.5; 2029:10',
-    alvo:{ ipca:50, pos:25, pre:15, liq:10, fii:0, out:0 },
+    alvo:{ ipca:40, pos:30, pre:0, liq:20, fii:10, out:0 },
     cen:{ pessS:-3, pessA:80, otimS:1.5, otimA:100 }
 };
 const PAD_IDX = { selic:13.75, cdi:null, ipca12:null, ipcaPlus:7.61, data:'2026-09-26' };
@@ -1693,6 +1750,7 @@ function brutoAA(a, ix, c){
     const selic = ix.selic || selicAno(c, new Date().getFullYear()), cdi = (ix.cdi || selic - 0.1) / 100;
     if (a.indexador === 'ipca')  return (1 + c.ipca/100) * (1 + t/100) - 1;
     if (a.indexador === 'pre')   return t/100;
+    if (a.indexador === 'mes')   return Math.pow(1 + t/100, 12) - 1;
     if (a.indexador === 'cdi')   return cdi * t/100;
     if (a.indexador === 'selic') return (selic + t)/100;
     return null;
@@ -1700,7 +1758,7 @@ function brutoAA(a, ix, c){
 function fmtTaxa(a){
     const t = Number(a.taxa), tem = a.taxa != null && a.taxa !== '' && !isNaN(t);
     let s = '—';
-    if (tem) s = a.indexador === 'ipca' ? `IPCA + ${fmtN(t)}%` : a.indexador === 'pre' ? `${fmtN(t)}% a.a.`
+    if (tem) s = a.indexador === 'ipca' ? `IPCA + ${fmtN(t)}%` : a.indexador === 'mes' ? `${fmtN(t)}% ao mês` : a.indexador === 'pre' ? `${fmtN(t)}% a.a.`
               : a.indexador === 'cdi' ? `${fmtN(t,0)}% do CDI` : a.indexador === 'selic' ? `Selic + ${fmtN(t,3)}%` : `${fmtN(t)}%`;
     return tem ? s + impTxt(a) : (impTxt(a).replace(' · ','') || '—');
 }
@@ -1716,7 +1774,7 @@ const diasEntre = (a, b) => (Date.parse(b + 'T12:00:00') - Date.parse(a + 'T12:0
 function taxaLiqAA(a, ix, c){
     const b = brutoAA(a, ix, c);
     if (b == null || b <= 0) return 0;
-    return b * (1 - (a.isento ? 0 : a.ir5 ? 5 : c.ir)/100);
+    return b * (1 - (a.isento || a.semIr ? 0 : a.ir5 ? 5 : c.ir)/100);
 }
 function estimar(B, alvoISO, maxCkI=Infinity){
     const atvs = ativos();
@@ -1770,7 +1828,8 @@ function calc(){
     const ipcaM = Math.pow(1 + c.ipca/100, 1/12) - 1;
     const metaHoje = c.renda / (c.saque/100);
     const metaNom  = k => metaHoje * Math.pow(1 + ipcaM, k);          // k meses após o mês-base
-    const taxaI    = (i, d=0) => taxaMes(selicAno(c, Math.floor(i/12)) + d, c.ir);
+    // Rendimento líquido da previsão: o que ele definiu (% ao mês) ou, se vazio, a Selic projetada
+    const taxaI    = (i, d=0) => c.rendMes > 0 ? Math.max(0, c.rendMes/100 + d/1200*(1 - c.ir/100)) : taxaMes(selicAno(c, Math.floor(i/12)) + d, c.ir);
 
     // Movimentos: aporte (+), resgate (−), transferência (neutra no total)
     const ms = movs().map(m => ({ ...m, i: dataI(m.data), valor: Number(m.valor)||0 })).filter(m => m.i != null && m.valor > 0);
@@ -1840,6 +1899,12 @@ function calc(){
         return { ...cl, v, pct: somaAtivos > 0 ? v/somaAtivos : null, alvo: (Number(c.alvo[cl.k])||0)/100 };
     });
 
+    // Renda do mês: o que cada aplicação rende hoje, separando empréstimos a pessoas
+    const renda = { pes:0, apl:0, saldoPes:0 };
+    posAtivos.filter(a => !a.encerrado && a.saldo > 0 && !(a.vencimento && a.vencimento < hojeISO())).forEach(a => {
+        const r = a.saldo * (Math.pow(1 + taxaLiqAA(a, ix, c), 1/12) - 1);
+        if (a.garantia === 'pessoa') { renda.pes += r; renda.saldoPes += a.saldo; } else renda.apl += r;
+    });
     const kHoje = Math.max(0, hojeI - baseI);
     const patrReal  = estHoje / Math.pow(1 + ipcaM, kHoje);
     const pctMeta   = patrReal / metaHoje;
@@ -1854,11 +1919,13 @@ function calc(){
 
     const X = { c, ix, baseI, selI, hojeI, ipcaM, metaHoje, metaNom, taxaI, ms, netEntre, apEntre, apAte, efeitoAtivo, netBase, p0Real,
         plano, planoChegK, plano1miK, plano2miK, hist, atual, regSel, ultimo, ultI, ultTot, netDepois, estHoje, rendEst,
-        posAtivos, somaAtivos, semAtivo, porClasse, kHoje, patrReal, pctMeta, rendaSust, selicAtual, rPot, rendPot, progPend };
+        posAtivos, somaAtivos, semAtivo, porClasse, kHoje, patrReal, pctMeta, rendaSust, selicAtual, rPot, rendPot, progPend, rendaMes:renda };
 
     // Chegada prevista: da posição de hoje, aporte meta, Selic projetada, sem extras
     X.proj = projetar(X, { aporte: c.aporte });
     X.chegI = X.proj.chegI;
+    X.chegPatK = X.proj.serie.findIndex((v,k) => v / Math.pow(1 + ipcaM, k) >= c.metaPat);   // meta de patrimônio, em R$ de hoje
+    X.chegPatNomK = X.proj.serie.findIndex(v => v >= c.metaPat);                                // a mesma meta, sem corrigir pela inflação
     X.planoChegI = planoChegK > 0 ? baseI + planoChegK : null;
     X.feitos = CHECK.filter((_,i) => checks()[i]).length;
     if (estHoje >= metaNom(kHoje)) X.fase = 3;
@@ -1950,6 +2017,21 @@ function donut(itens, centro){
         <text x="${C}" y="${C+14}" text-anchor="middle" font-size="14" fill="var(--txt)" font-weight="700">${fmtMi(tot)}</text></svg>
         <ul class="donut-leg">${leg}</ul></div>`;
 }
+// Mostrador de meia-volta. partes: [{ v, pes }] na ordem; pes = empréstimo a pessoa (traço listrado, não só cor)
+function mostrador(partes, meta, rotulo){
+    const C = 150, Y = 146, r = 112, lim = f => Math.max(0, Math.min(1, f));
+    const pt = (f, q) => { const a = Math.PI*(1 - f); return [(C + q*Math.cos(a)).toFixed(2), (Y - q*Math.sin(a)).toFixed(2)]; };
+    const arco = (a, b, x) => { const [x0,y0] = pt(a,r), [x1,y1] = pt(b,r); return `<path d="M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}" fill="none" stroke-width="22" ${x}/>`; };
+    let g = arco(0, 1, 'stroke="var(--bor)"'), ac = 0;
+    partes.forEach(p => { const a = lim(ac/meta), b = lim((ac + p.v)/meta); ac += Math.max(0, p.v);
+        if (b - a > 0.002) g += arco(a, b, p.pes ? 'stroke="var(--c5)" stroke-dasharray="5 3"' : 'stroke="var(--acc)"'); });
+    for (let k = 0; k <= 4; k++) { const [x0,y0] = pt(k/4, 92), [x1,y1] = pt(k/4, k % 2 ? 87 : 83); g += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="var(--mut)" stroke-width="2" stroke-linecap="round"/>`; }
+    const f = lim(ac/meta), [nx,ny] = pt(f, 98), [e1,f1] = pt(f + .5 > 1 ? f - .5 : f + .5, 5);
+    const px = Number(e1) - C, py = Number(f1) - Y;
+    g += `<polygon points="${nx},${ny} ${C+px},${Y+py} ${C-px},${Y-py}" fill="var(--txt)"/><circle cx="${C}" cy="${Y}" r="9" fill="var(--txt)"/><circle cx="${C}" cy="${Y}" r="3.5" fill="var(--sup)"/>`;
+    return `<svg viewBox="0 0 300 176" role="img" aria-label="${escH(rotulo)}">${g}
+        <text x="38" y="170" text-anchor="middle" font-size="12" font-weight="600" fill="var(--mut)">0</text><text x="262" y="170" text-anchor="middle" font-size="12" font-weight="600" fill="var(--mut)">${fmtMi(meta).replace('R$ ','')}</text></svg>`;
+}
 const barra = (n, v, pct, dir, alvo, extra='') => `<div class="aloc-row"><span>${n}</span>
     <div class="aloc-bar"><i style="width:${Math.min(100, Math.max(0,pct)*100).toFixed(1)}%"></i>${alvo!=null?`<b style="left:calc(${(alvo*100).toFixed(1)}% - 1px)"></b>`:''}</div>
     <span class="aloc-num">${dir}${extra}</span></div>`;
@@ -2013,7 +2095,7 @@ function renderInicio(X){
                 <div class="kpi-sub-row"><span>Caminho percorrido</span><strong>${fmtP(X.pctMeta,1)}</strong></div>
                 <div class="kpi-sub-row"><span>Juros estimados hoje (Selic, líq. de IR)</span><strong>${fmt(X.rendPot)}/mês</strong></div>
             </div>
-            <div class="sub-txt" style="margin-top:8px;">Renda sustentável = patrimônio × ${fmtN(c.saque,2)}% ao mês: o que dá para gastar sem perder poder de compra. O restante dos juros fica reinvestido, para cobrir a inflação.</div></div>`,
+            <div class="sub-txt" style="margin-top:8px;">Renda sustentável = patrimônio × ${fmtN(c.saque,2)}% ao mês${c.saque <= 0.4501 ? ': o que dá para gastar sem perder poder de compra. O restante dos juros fica reinvestido, para cobrir a inflação.' : '. Acima de 0,45% ao mês, a renda perde valor para a inflação com o tempo.'}</div></div>`,
         kp('🎯 Chegada prevista', X.chegI == null ? '—' : faltam <= 0 ? '✓ Atingida' : iLbl(X.chegI), '', [
             ['Faltam', faltam == null ? '—' : faltam <= 0 ? '—' : mesesTxt(faltam)],
             ['vs plano', difPlano == null || faltam <= 0 ? '—' : difPlano === 0 ? 'no prazo' : `${seta(difPlano)} ${Math.abs(difPlano)} ${Math.abs(difPlano)===1?'mês':'meses'} ${difPlano > 0 ? 'adiantado' : 'atrasado'}`],
@@ -2032,7 +2114,7 @@ function renderInicio(X){
     $('d-donut').innerHTML = donut(itens, 'HOJE');
     const maior = X.posAtivos.filter(a => a.saldo > 0).sort((a,b) => b.saldo - a.saldo)[0];
     const pm = maior && X.estHoje > 0 ? maior.saldo / X.estHoje : 0;
-    $('d-conc').innerHTML = pm > 0.30 ? `<div class="conc">◆ <strong>${escH(maior.nome)}</strong> concentra ${fmtP(pm,0)} do Planejamento${maior.garantia === 'nenhuma' ? ', sem garantia' : ''}${maior.vencimento ? ` · vence em ${dataBR(maior.vencimento)}` : ''}.</div>` : '';
+    $('d-conc').innerHTML = pm > 0.30 ? `<div class="conc">◆ <strong>${escH(maior.nome)}</strong> concentra ${fmtP(pm,0)} do Planejamento${semGar(maior) ? ', sem garantia' : ''}${maior.vencimento ? ` · vence em ${dataBR(maior.vencimento)}` : ''}.</div>` : '';
     renderEventos(X);
 
     // Rendimento mês a mês só com histórico suficiente
@@ -2199,7 +2281,7 @@ function renderEvolucao(X){
 function renderComoMeta(X){
     const c = X.c, ix = X.ix, box = $('d-meta-card'); if (!box) return;
     const saqueAA = s => Math.pow(1 + s/100, 12) - 1;
-    const taxas = [...new Set([Number(c.saque), 0.7, 1.0].map(v => Math.round(v*1000)/1000))].sort((a,b) => a-b);
+    const taxas = [...new Set([Number(c.saque), 0.45, 0.7, 1.0].map(v => Math.round(v*1000)/1000))].sort((a,b) => a-b);
     const linhas = taxas.map(s => { const cap = c.renda/(s/100), atual = Math.abs(s - c.saque) < 1e-9;
         return `<tr class="${atual ? 'row-starred' : ''}"><td><strong>${fmtN(s,2)}% ao mês</strong>${atual ? ' <span class="tag acc">usada no plano</span>' : ''}</td>
             <td class="num-cell">${fmtP(saqueAA(s),1)}</td><td class="num-cell"><strong>${fmtMi(cap)}</strong></td><td class="num-cell">${fmtP(X.patrReal/cap,0)}</td></tr>`; }).join('');
@@ -2261,7 +2343,7 @@ function renderAplicar(Xin){
         .sort((a,b) => a.vencimento.localeCompare(b.vencimento))
         .forEach(a => avisos.push(`⏳ <strong>${escH(a.nome)}</strong> vence em ${dataBR(a.vencimento)} (${fmt(a.saldo)}). Esse dinheiro também precisa ser alocado: lance como <strong>Transferência</strong>, não como aporte.`));
     const maior = X.posAtivos.filter(a => a.saldo > 0).sort((a,b) => b.saldo - a.saldo)[0];
-    if (maior && X.estHoje > 0 && maior.saldo/X.estHoje > 0.30) avisos.push(`◆ <strong>${escH(maior.nome)}</strong> concentra ${fmtP(maior.saldo/X.estHoje,0)} do Planejamento${maior.garantia === 'nenhuma' ? ', sem garantia' : ''}. Por isso a divisão acima favorece as classes onde você tem pouco.`);
+    if (maior && X.estHoje > 0 && maior.saldo/X.estHoje > 0.30) avisos.push(`◆ <strong>${escH(maior.nome)}</strong> concentra ${fmtP(maior.saldo/X.estHoje,0)} do Planejamento${semGar(maior) ? ', sem garantia' : ''}. Por isso a divisão acima favorece as classes onde você tem pouco.`);
     box.innerHTML = `<div style="overflow-x:auto;"><table>
         <thead><tr><th>Classe</th><th class="num-cell">Aplicar</th><th class="num-cell">%</th><th>Onde</th><th style="width:130px;"></th></tr></thead><tbody>
         ${linhas.map(l => `<tr><td><strong>${l.n}</strong></td><td class="num-cell"><strong>${fmt(l.v)}</strong></td><td class="num-cell">${fmtP(l.v/valor,0)}</td>
@@ -2411,7 +2493,7 @@ function preencherSelectsAtivo(){
 }
 function ativoAjustaTaxa(){
     const t = $('a-index').value;
-    $('a-taxa-lbl').textContent = t === 'ipca' ? 'Taxa real (% a.a.)' : t === 'pre' ? 'Taxa (% a.a.)' : t === 'cdi' ? '% do CDI' : t === 'selic' ? 'Spread sobre a Selic (%)' : 'Taxa estimada (% a.a.)';
+    $('a-taxa-lbl').textContent = t === 'ipca' ? 'Taxa real (% a.a.)' : t === 'mes' ? 'Taxa (% ao mês)' : t === 'pre' ? 'Taxa (% a.a.)' : t === 'cdi' ? '% do CDI' : t === 'selic' ? 'Spread sobre a Selic (%)' : 'Taxa estimada (% a.a.)';
 }
 function abrirAtivo(id, retorno){
     if (!dataLoaded) return toast('Dados ainda não carregados do Sheets.', 'error');
@@ -3041,7 +3123,7 @@ function compRefs(X){
     const gar = X.posAtivos.filter(a => !a.encerrado && a.saldo > 0 && !a.semTaxa && (a.garantia === 'fgc' || a.garantia === 'tesouro'));
     const pesoG = gar.reduce((t,a) => t + a.saldo, 0);
     if (pesoG > 1) refs.push({ n:'Sua carteira com garantia (FGC/Tesouro)', v: real(gar.reduce((t,a) => t + taxaLiqAA(a, ix, c)*a.saldo, 0)/pesoG), id:'carteira' });
-    const semG = X.posAtivos.filter(a => !a.encerrado && a.saldo > 1 && a.garantia === 'nenhuma').reduce((t,a) => t + a.saldo, 0);
+    const semG = X.posAtivos.filter(a => !a.encerrado && a.saldo > 1 && semGar(a)).reduce((t,a) => t + a.saldo, 0);
     return { refs, semG };
 }
 function renderComparador(Xin){
@@ -3111,7 +3193,7 @@ function renderPlano(X){
     const c = X.c, [by, bm] = c.baseMk.split('-').map(Number);
     $('g-base').value = `${by}-${String(bm+1).padStart(2,'0')}`;
     $('g-p0').value = fmtN(c.p0); $('g-aporte').value = fmtN(c.aporte); $('g-renda').value = fmtN(c.renda);
-    $('g-ipca').value = fmtCampo(c.ipca); $('g-saque').value = fmtCampo(c.saque); $('g-ir').value = fmtCampo(c.ir); $('g-selic').value = c.selic;
+    $('g-ipca').value = fmtCampo(c.ipca); $('g-saque').value = fmtCampo(c.saque); $('g-ir').value = fmtCampo(c.ir); $('g-rend').value = c.rendMes > 0 ? fmtCampo(c.rendMes) : ''; $('g-selic').value = c.selic;
     $('g-pess-s').value = fmtCampo(c.cen.pessS); $('g-pess-a').value = fmtCampo(c.cen.pessA); $('g-otim-s').value = fmtCampo(c.cen.otimS); $('g-otim-a').value = fmtCampo(c.cen.otimA);
     CLASSES.forEach(cl => { $(`g-alvo-${cl.k}`).value = fmtCampo(Number(c.alvo[cl.k])||0); });
 }
@@ -3121,12 +3203,12 @@ async function salvarCfg(){
     if (!/^\d{4}-\d{2}$/.test(base)) return toast('Mês-base inválido.', 'error');
     const [y, mo] = base.split('-').map(Number);
     const n = id => parseBR($(id).value), x = id => parseTaxa($(id).value);
-    const reg = { baseMk:`${y}-${mo-1}`, p0:n('g-p0'), aporte:n('g-aporte'), renda:n('g-renda'), ipca:x('g-ipca'), saque:x('g-saque'), ir:x('g-ir'), selic:$('g-selic').value.trim(), alvo:{},
+    const reg = { baseMk:`${y}-${mo-1}`, p0:n('g-p0'), aporte:n('g-aporte'), renda:n('g-renda'), ipca:x('g-ipca'), saque:x('g-saque'), ir:x('g-ir'), rendMes:$('g-rend').value.trim() ? x('g-rend') : 0, selic:$('g-selic').value.trim(), alvo:{},
         cen:{ pessS:x('g-pess-s'), pessA:x('g-pess-a'), otimS:x('g-otim-s'), otimA:x('g-otim-a') } };
-    for (const k of ['p0','aporte','renda','ipca','saque','ir']) if (isNaN(reg[k]) || reg[k] < 0) return toast('Confira os valores numéricos dos parâmetros.', 'error');
+    for (const k of ['p0','aporte','renda','ipca','saque','ir','rendMes']) if (isNaN(reg[k]) || reg[k] < 0) return toast('Confira os valores numéricos dos parâmetros.', 'error');
     if (Object.values(reg.cen).some(isNaN)) return toast('Confira os ajustes dos cenários.', 'error');
     if (reg.aporte <= 0 || reg.renda <= 0 || reg.saque <= 0) return toast('Aporte, renda alvo e saque precisam ser maiores que zero.', 'error');
-    if (reg.saque > 3 || reg.ir > 50 || reg.ipca > 50) return toast('Percentual fora do normal em inflação, saque ou imposto. Confira a vírgula.', 'error', 7000);
+    if (reg.saque > 3 || reg.rendMes > 3 || reg.ir > 50 || reg.ipca > 50) return toast('Percentual fora do normal em inflação, saque ou imposto. Confira a vírgula.', 'error', 7000);
     if (!selicPares(reg.selic).length) return toast('Selic projetada no formato "2026:13.75; 2027:12".', 'error');
     let soma = 0;
     for (const cl of CLASSES) { const v = parseTaxa($(`g-alvo-${cl.k}`).value || '0'); if (isNaN(v) || v < 0) return toast(`Alvo inválido em "${cl.n}".`, 'error'); reg.alvo[cl.k] = v; soma += v; }
@@ -3271,27 +3353,39 @@ function alertaLi(a){
 function renderHome(X){
     const c = X.c, hoje = hojeISO();
     // ── Onde estou + Quando chego ──
-    const estimado = Math.abs(X.rendEst) > 0.5 || Math.abs(X.netDepois) > 0.5;
-    const pct = Math.max(0, Math.min(1, X.pctMeta)), falta = Math.max(0, X.metaHoje - X.patrReal);
-    const faltam = X.chegI != null ? X.chegI - X.hojeI : null;
-    const chegou = faltam != null && faltam <= 0;
-    const seguro = c.saque <= 0.4501, comoTira = seguro ? 'para sempre, sem o dinheiro perder valor para a inflação' : `(com ${fmtN(c.saque,2)}% ao mês, acima do ritmo seguro de 0,45%: o total vai diminuindo com o tempo)`;
-    $('h-onde').innerHTML = `<div class="h-eyebrow">Onde estou</div>
-        <div class="h-big">${fmt(X.estHoje)}</div>
-        <div class="h-sub">${X.estHoje > 0 ? 'é o que você tem hoje no Planejamento' : 'Nenhum dinheiro lançado ainda'}${estimado ? ' <span class="tag" title="Calculado pelo app a partir da última conferência. Fica exato quando você confere o mês.">valor estimado</span>' : ''}</div>
-        <div class="hbar h-barra"><i style="width:${(pct*100).toFixed(1)}%"></i></div>
-        <div class="h-barra-lbl"><span>${fmtP(X.pctMeta,1)} do caminho</span><span>Meta: ${fmtMi(X.metaHoje)}</span></div>
-        <p class="h-frase">${chegou
-            ? `Você chegou: esse valor já sustenta <strong>${semCent(c.renda)} por mês</strong>${seguro ? ' sem o dinheiro perder valor' : `, retirando ${fmtN(c.saque,2)}% ao mês`}.`
-            : `${X.estHoje > 0 ? `Com esse valor você já poderia tirar <strong>${semCent(Math.round(X.rendaSust))} por mês</strong> ${comoTira}. ` : ''}A meta é tirar <strong>${semCent(c.renda)} por mês</strong>. Para isso é preciso juntar <strong>${fmtMi(X.metaHoje)}</strong>, em dinheiro de hoje: faltam <strong>${fmtMi(falta)}</strong>.`}
-            <button class="h-link" onclick="irDetalhe('d-meta-card')">Por que esse valor?</button></p>
+    const chegou = X.chegI != null && X.chegI <= X.hojeI, seguro = c.saque <= 0.4501;
+    const rm = X.rendaMes, rTot = rm.pes + rm.apl, pRenda = rTot/c.renda, pPat = X.estHoje/c.metaPat, temPes = rm.saldoPes > 1;
+    const quando = k => k == null || k < 0 ? 'além de 35 anos' : k === 0 ? '✓ já atingida' : `${iLbl(X.hojeI + k)}<small>faltam ${mesesTxt(k)}</small>`;
+    $('h-onde').innerHTML = `<div class="paineis">
+        <div class="painel"><div class="h-eyebrow">Renda do mês</div>
+            ${mostrador([{ v:rm.apl }, { v:rm.pes, pes:true }], c.renda, `Renda de ${semCent(rTot)} por mês, ${fmtP(pRenda,0)} da meta de ${semCent(c.renda)}`)}
+            <div class="h-big">${semCent(Math.round(rTot))}</div>
+            <div class="h-sub"><strong>${fmtP(pRenda,0)}</strong> da meta de ${semCent(c.renda)} por mês</div>
+            <ul class="pn-leg"><li><span class="pn-sw"></span><span>Aplicações</span><strong>${semCent(Math.round(rm.apl))}</strong></li>
+                <li><span class="pn-sw pes"></span><span>Empréstimos a pessoas${temPes ? ' (sem garantia)' : ''}</span><strong>${semCent(Math.round(rm.pes))}</strong></li></ul></div>
+        <div class="painel"><div class="h-eyebrow">Patrimônio</div>
+            ${mostrador([{ v:X.estHoje - rm.saldoPes }, { v:rm.saldoPes, pes:true }], c.metaPat, `Patrimônio de ${semCent(X.estHoje)}, ${fmtP(pPat,0)} da meta de ${fmtMi(c.metaPat)}`)}
+            <div class="h-big">${semCent(Math.round(X.estHoje))}</div>
+            <div class="h-sub">${X.estHoje > 0 ? `<strong>${fmtP(pPat,0)}</strong> da meta de ${semCent(c.metaPat)}` : `Nenhum dinheiro lançado ainda · meta de ${semCent(c.metaPat)}`}</div>
+            <ul class="pn-leg"><li><span class="pn-sw"></span><span>Aplicações e dinheiro</span><strong>${semCent(Math.round(X.estHoje - rm.saldoPes))}</strong></li>
+                <li><span class="pn-sw pes"></span><span>Com pessoas${temPes ? ` (${fmtP(rm.saldoPes/X.estHoje,0)} do total)` : ''}</span><strong>${semCent(Math.round(rm.saldoPes))}</strong></li></ul></div>
+        </div>
+        <div class="h-acoes no-priv" style="justify-content:center;"><button class="btn btn-ghost" onclick="wzAbrir('plano')">✎ Mudar metas</button><button class="btn btn-ghost" onclick="irDetalhe('d-evol-card')">📈 Ver o gráfico</button></div>
+        <p class="mis-note" style="text-align:center;">A renda do mês é quanto o dinheiro rende hoje, sem descontar a inflação${temPes ? ' e, nos empréstimos, antes do imposto' : ''}.</p>
         <hr class="h-sep">
         <div class="h-eyebrow">Quando chego</div>
-        ${chegou ? `<div class="h-big h-big2">✓ Meta atingida</div>`
-          : X.chegI == null ? `<div class="h-big h-big2">Ainda sem data</div><p class="h-frase">Colocando <strong>${semCent(c.aporte)}</strong> por mês, a meta não é alcançada nos próximos 35 anos. Aumente o valor mensal ou reveja a renda desejada.</p>`
-          : `<div class="h-big h-big2">${iLbl(X.chegI)} <small>faltam ${mesesTxt(faltam)}</small></div>
-             <p class="h-frase">Isso vale se você colocar <strong>${semCent(c.aporte)}</strong> de dinheiro novo todo mês e os juros caírem como o esperado.</p>`}
-        <div class="h-acoes no-priv"><button class="h-link" onclick="wzAbrir('plano')">Mudar meu plano</button><button class="h-link" onclick="irDetalhe('d-evol-card')">Ver o gráfico</button></div>`;
+        <div class="q-lin"><span>${semCent(c.metaPat)} de patrimônio</span><strong>${quando(X.chegPatK)}</strong></div>
+        ${X.chegPatNomK > 0 && X.chegPatNomK !== X.chegPatK ? `<div class="sub-txt" style="margin-top:6px;">Sem corrigir a meta pela inflação até lá, seria em ${iLbl(X.hojeI + X.chegPatNomK)}.</div>` : ''}
+        ${Math.abs(c.metaPat/X.metaHoje - 1) < 0.01 ? '' : `<div class="q-lin"><span>${semCent(c.renda)} por mês ${seguro ? 'para sempre' : `retirando ${fmtN(c.saque,2)}% ao mês`} (${fmtMi(X.metaHoje)})</span><strong>${quando(chegou ? 0 : X.chegI == null ? null : X.chegI - X.hojeI)}</strong></div>`}
+        <p class="h-frase">Vale se você colocar <strong>${semCent(c.aporte)}</strong> de dinheiro novo todo mês${c.rendMes > 0 ? `, rendendo <strong>${fmtN(c.rendMes, 2)}% ao mês</strong> líquido` : ', rendendo perto da Selic'}. As metas estão em dinheiro de hoje.${temPes ? ' A previsão não conta com os juros dos empréstimos.' : ''}
+            ${c.metaPat > 0 ? `Com ${semCent(c.metaPat)} você tiraria cerca de <strong>${semCent(Math.round(c.metaPat*c.saque/100))} por mês</strong>.` : ''}</p>
+        ${seguro ? '' : `<p class="h-frase"><strong>▲ Sem proteção da inflação:</strong> tirar ${fmtN(c.saque,2)}% ao mês gasta ${c.rendMes > 0 && c.saque < c.rendMes ? 'quase todo' : 'todo'} o rendimento, e os ${semCent(c.renda)} vão comprando menos com o tempo. Para a renda não perder valor, seriam ${fmtMi(c.renda/0.0045)}.</p>`}
+        <p class="h-frase"><button class="h-link" onclick="irDetalhe('d-meta-card')">Por que esse valor?</button></p>`;
+
+    // ── Divisão do aporte do mês, pelos percentuais do plano ──
+    $('h-divide').innerHTML = `<div class="h-eyebrow">Divisão dos ${semCent(c.aporte)} do mês</div>
+        ${CLASSES.filter(cl => Number(c.alvo[cl.k]) > 0).map(cl => { const p = Number(c.alvo[cl.k])/100; return `<div class="div-row"><span>${cl.n} <small>${fmtN(p*100, p*100 % 1 ? 1 : 0)}%</small></span><div class="aloc-bar"><i style="width:${(p*100).toFixed(1)}%"></i></div><strong>${semCent(Math.round(c.aporte*p))}</strong></div>`; }).join('')}
+        <p class="mis-note">Você decide os percentuais. Para mudar: <button class="h-link" onclick="openTab('Ajustes');$('g-det').open=true">Avançado → Parâmetros do plano</button>. No botão <strong>Entrou dinheiro</strong>, o app sugere a divisão e você confirma onde colocou.</p>`;
 
     // ── O que fazer agora: no máximo dois avisos ──
     const vis = listaAlertas(X).vis.filter(a => a.pri <= 2);
@@ -3770,14 +3864,15 @@ function wzPlanoVivo(){
 function wzSaque(v){ if (!wz) return; wz.d.saque = v; wz.sujo = true; wzRender(); }
 function wzPlanoUsa(){ if (!wz || !wz.d.precisa) return; wz.d.aporte = fmtN(wz.d.precisa); wz.sujo = true; wzRender(); }
 WZ.plano = {
-    nome:'🎯 Meu plano',
-    ini(d, X){ d.aporte = fmtN(X.c.aporte); d.renda = fmtN(X.c.renda); d.saque = fmtCampo(X.c.saque); d.quando = ''; },
+    nome:'🎯 Minhas metas',
+    ini(d, X){ d.metaPat = fmtN(X.c.metaPat); d.aporte = fmtN(X.c.aporte); d.renda = fmtN(X.c.renda); d.saque = fmtCampo(X.c.saque); d.quando = ''; },
     passos(){ return ['dados']; },
     vivo(){ wzPlanoVivo(); },
     tela(pid, d, X){
-        return { tit:'Seu plano em dois números', ok:'✓ Salvar plano', depois:wzPlanoVivo,
+        return { tit:'Suas metas', ok:'✓ Salvar plano', depois:wzPlanoVivo,
             html:`<div class="form-row">
-                    <div class="form-field"><label>Quanto você coloca por mês (R$)</label><input data-k="aporte" data-foco inputmode="decimal" value="${escH(d.aporte)}"></div>
+                    <div class="form-field"><label>Meta de patrimônio (R$)</label><input data-k="metaPat" data-foco inputmode="decimal" value="${escH(d.metaPat)}"></div>
+                    <div class="form-field"><label>Quanto você coloca por mês (R$)</label><input data-k="aporte" inputmode="decimal" value="${escH(d.aporte)}"></div>
                     <div class="form-field"><label>Renda mensal que você quer (R$)</label><input data-k="renda" inputmode="decimal" value="${escH(d.renda)}"></div>
                 </div>
                 <div class="form-field" style="margin-top:12px;max-width:260px;"><label>Quanto posso retirar por mês do total (% ao mês)</label><input data-k="saque" inputmode="decimal" value="${escH(d.saque)}"></div>
@@ -3788,6 +3883,7 @@ WZ.plano = {
                 <p class="wz-nota" style="margin:0!important;">A renda é em dinheiro de hoje: o plano já corrige pela inflação. Você tem hoje <strong>${fmt(X.estHoje)}</strong>. Juros, inflação e imposto ficam em Avançado.</p>` };
     },
     valida(pid, d){
+        if (!(wzNum(d.metaPat) > 0)) return 'Digite a meta de patrimônio.';
         if (!(wzNum(d.aporte) > 0)) return 'Digite quanto você coloca por mês.';
         if (!(wzNum(d.renda) > 0)) return 'Digite a renda mensal que você quer.';
         if (!(wzTaxa(d.saque) > 0) || wzTaxa(d.saque) > 3) return 'Digite o percentual de retirada, entre 0,1 e 3% ao mês.';
@@ -3795,12 +3891,12 @@ WZ.plano = {
     },
     async grava(d){
         const ap = r2(wzNum(d.aporte)), renda = r2(wzNum(d.renda)), sq = Math.round(wzTaxa(d.saque)*1e4)/1e4;
-        const ok = await commit(dd => { upsert(dd, 'cfg', 'cfg', o => { o.aporte = ap; o.renda = renda; o.saque = sq; }); });
+        const ok = await commit(dd => { upsert(dd, 'cfg', 'cfg', o => { o.metaPat = r2(wzNum(d.metaPat)); o.aporte = ap; o.renda = renda; o.saque = sq; }); });
         if (ok) { cfgDirty = false; const s = $('s-aporte'); if (s) s.dataset.pronto = ''; render(); }
         return ok;
     },
     fim(d, X){
-        return { tit:'✓ Plano salvo', html:`<div class="wz-res">${wzLin('Por mês', semCent(X.c.aporte))}${wzLin('Renda desejada', semCent(X.c.renda) + ' por mês')}${wzLin('Retirada sobre o total', fmtN(X.c.saque,2) + '% ao mês')}${wzLin('É preciso juntar', fmtMi(X.metaHoje))}
+        return { tit:'✓ Plano salvo', html:`<div class="wz-res">${wzLin('Meta de patrimônio', semCent(X.c.metaPat))}${wzLin('Por mês', semCent(X.c.aporte))}${wzLin('Renda desejada', semCent(X.c.renda) + ' por mês')}${wzLin('Retirada sobre o total', fmtN(X.c.saque,2) + '% ao mês')}${wzLin('É preciso juntar', fmtMi(X.metaHoje))}
             ${wzLin('Chegada prevista', X.chegI == null ? 'além de 35 anos' : X.chegI <= X.hojeI ? 'já atingida' : iLbl(X.chegI))}</div>` };
     },
 };
