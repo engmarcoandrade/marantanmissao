@@ -579,6 +579,7 @@ body.privado:not(.fora) #wz .modal-card:hover > #wz-corpo{filter:none!important;
 .pn-leg strong{font-variant-numeric:tabular-nums;white-space:nowrap}
 .pn-sw{flex:none;width:18px;height:12px;border-radius:3px;background:var(--acc)}
 .pn-sw.pes{background:repeating-linear-gradient(90deg,var(--c5) 0 4px,transparent 4px 7px)}
+.pn-sw.bem{background:repeating-linear-gradient(90deg,var(--mut) 0 1.5px,transparent 1.5px 4px)}
 .pn-sw.vaz{background:var(--bor)}
 .q-lin{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--bor);font-size:15px}
 .q-lin strong{font-size:20px;font-weight:800;letter-spacing:-.01em}
@@ -754,6 +755,8 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
     </div>
 
     <div class="card h-onde" id="h-onde"></div>
+
+    <div class="card" id="h-bens"></div>
 
     <div class="card" id="h-divide"></div>
 
@@ -1338,6 +1341,8 @@ function respond(o) {
 //                     saldo estimado por dia pela taxa de cada ativo; botão ＋; ajuda "?"; barra inferior no celular
 //   2.1.0 (09/11/2026) Início: gráfico em R$ de hoje (meta vira linha reta), eixo da direita com a renda mensal,
 //                     marco de R$ 1 mi e quadro "Como a meta é calculada"
+//   3.3.0 (01/01/2027) Bens que podem virar dinheiro (carro, por exemplo): contam na meta de patrimônio, sem render, e ficam fora da renda; "Vendi" transforma em dinheiro.
+//                     Endereço da planilha fixo no código (a planilha só responde com a senha)
 //   3.2.1 (01/01/2027) Senha da planilha a partir de 6 caracteres; cinco senhas erradas seguidas bloqueiam por 5 minutos (script novo)
 //   3.2.0 (01/01/2027) Dois mostradores no Início: renda do mês até a renda desejada (aplicações separadas de empréstimos a pessoas)
 //                     e patrimônio até uma meta editável (R$ 1.430.000). Divisão do aporte do mês. Taxa "% ao mês", garantia
@@ -1360,7 +1365,7 @@ function respond(o) {
 //   2.3.0 (09/11/2026) Início: "Como aplicar o dinheiro" (valor, origem aporte x transferência, ativo de destino por classe, FGC)
 //   2.2.0 (09/11/2026) Projeção, marco de R$ 1 mi e fases no mesmo padrão do Início: R$ de hoje, meta reta, eixo da renda
 // ══════════════════════════════════════════════════════
-const APP_VERSAO = '3.2.1';
+const APP_VERSAO = '3.3.0';
 const APP_VERSAO_DATA = '01/01/2027';
 document.querySelectorAll('[data-versao]').forEach(el => {
     el.textContent = el.dataset.versao === 'longa' ? `Planejamento · versão ${APP_VERSAO} · ${APP_VERSAO_DATA}` : `v${APP_VERSAO}`;
@@ -1369,7 +1374,7 @@ document.querySelectorAll('[data-versao]').forEach(el => {
 // ⚙️ CONFIGURAÇÃO
 // Endereço da planilha do Planejamento. Atenção: o repositório é público. Só preencha depois de criar a
 // senha no script novo; sem ela, quem ler este arquivo lê os dados.
-const SCRIPT_URL = '';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyhzGy8PhEZegvrtX3OBvjXTnTauSliE2Fev_HUT4qkE1BfZAnhUG4phqisanoybG1w9g/exec';
 // Sem endereço fixo, usa o que a versão 3.0.2 deixou neste navegador (só leitura, nada é gravado).
 let urlSessao = '';
 const url = () => urlSessao || SCRIPT_URL || legadoTxt('mis_scriptUrl');
@@ -1749,6 +1754,7 @@ function cfg(){
 function idx(){ return { ...PAD_IDX, ...(dados.find(i => i.type === 'idx') || {}) }; }
 const checks  = () => (dados.find(i => i.type === 'check') || {}).itens || [];
 const ativos  = () => dados.filter(i => i.type === 'ativo');
+const bens    = () => dados.filter(i => i.type === 'bem');
 const movs    = () => dados.filter(i => i.type === 'mov');
 const fechs   = () => dados.filter(i => i.type === 'fech');
 const progs   = () => dados.filter(i => i.type === 'prog');
@@ -1950,8 +1956,9 @@ function calc(){
     // Chegada prevista: da posição de hoje, aporte meta, Selic projetada, sem extras
     X.proj = projetar(X, { aporte: c.aporte });
     X.chegI = X.proj.chegI;
-    X.chegPatK = X.proj.serie.findIndex((v,k) => v / Math.pow(1 + ipcaM, k) >= c.metaPat);   // meta de patrimônio, em R$ de hoje
-    X.chegPatNomK = X.proj.serie.findIndex(v => v >= c.metaPat);                                // a mesma meta, sem corrigir pela inflação
+    X.totBens = bens().reduce((t,b) => t + (Number(b.valor)||0), 0);   // contam na meta pelo valor de hoje, sem render
+    X.chegPatK = X.proj.serie.findIndex((v,k) => (v + X.totBens) / Math.pow(1 + ipcaM, k) >= c.metaPat);   // meta de patrimônio, em R$ de hoje
+    X.chegPatNomK = X.proj.serie.findIndex(v => v + X.totBens >= c.metaPat);                                // a mesma meta, sem corrigir pela inflação
     X.planoChegI = planoChegK > 0 ? baseI + planoChegK : null;
     X.feitos = CHECK.filter((_,i) => checks()[i]).length;
     if (estHoje >= metaNom(kHoje)) X.fase = 3;
@@ -2050,7 +2057,7 @@ function mostrador(partes, meta, rotulo){
     const arco = (a, b, x) => { const [x0,y0] = pt(a,r), [x1,y1] = pt(b,r); return `<path d="M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}" fill="none" stroke-width="22" ${x}/>`; };
     let g = arco(0, 1, 'stroke="var(--bor)"'), ac = 0;
     partes.forEach(p => { const a = lim(ac/meta), b = lim((ac + p.v)/meta); ac += Math.max(0, p.v);
-        if (b - a > 0.002) g += arco(a, b, p.pes ? 'stroke="var(--c5)" stroke-dasharray="5 3"' : 'stroke="var(--acc)"'); });
+        if (b - a > 0.002) g += arco(a, b, p.bem ? 'stroke="var(--mut)" stroke-dasharray="1.5 2.5"' : p.pes ? 'stroke="var(--c5)" stroke-dasharray="5 3"' : 'stroke="var(--acc)"'); });
     for (let k = 0; k <= 4; k++) { const [x0,y0] = pt(k/4, 92), [x1,y1] = pt(k/4, k % 2 ? 87 : 83); g += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="var(--mut)" stroke-width="2" stroke-linecap="round"/>`; }
     const f = lim(ac/meta), [nx,ny] = pt(f, 98), [e1,f1] = pt(f + .5 > 1 ? f - .5 : f + .5, 5);
     const px = Number(e1) - C, py = Number(f1) - Y;
@@ -3353,6 +3360,7 @@ function exportExcel(){
     const pr = projetar(X, { aporte:X.c.aporte }), anual = [['Ano','Patrimônio dez (R$)','Em R$ do início','Juros/mês (R$)','Renda sustentável (R$)','% da meta']];
     for (let y = Math.floor(X.hojeI/12); y <= Math.floor(X.hojeI/12)+30; y++) { const i = y*12+11, k = i - X.hojeI; if (k < 0 || k > 420) continue; const v = pr.serie[k], r = v/Math.pow(1+X.ipcaM, i-X.baseI); anual.push([y, v, r, v*X.taxaI(i), r*X.c.saque/100, r/X.metaHoje]); }
     add('Projeção (base)', anual);
+    if (bens().length) add('Bens', [['Bem','Valor (R$)','Atualizado em'], ...bens().map(b => [b.nome, Number(b.valor), b.atualizado ? dataBR(b.atualizado) : ''])], [30,16,14]);
     if (progs().length) add('Programação', [['Data prevista','Descrição','Valor (R$)','Situação'], ...progs().map(p => [dataBR(p.data), p.desc, Number(p.valor), p.efetivada ? 'Efetivada' : 'A receber'])], [12,40,14,12]);
     XLSX.writeFile(wb, `Planejamento_${dataArq()}.xlsx`);
     toast('Excel exportado.', 'success');
@@ -3380,7 +3388,8 @@ function renderHome(X){
     const c = X.c, hoje = hojeISO();
     // ── Onde estou + Quando chego ──
     const chegou = X.chegI != null && X.chegI <= X.hojeI, seguro = c.saque <= 0.4501;
-    const rm = X.rendaMes, rTot = rm.pes + rm.apl, pRenda = rTot/c.renda, pPat = X.estHoje/c.metaPat, temPes = rm.saldoPes > 1;
+    const rm = X.rendaMes, rTot = rm.pes + rm.apl, pRenda = rTot/c.renda, pPat = (X.estHoje + X.totBens)/c.metaPat, temPes = rm.saldoPes > 1;
+    const bs = bens().sort((a,b) => b.valor - a.valor), totBens = X.totBens, patr = X.estHoje + totBens;
     const quando = k => k == null || k < 0 ? 'além de 35 anos' : k === 0 ? '✓ já atingida' : `${iLbl(X.hojeI + k)}<small>faltam ${mesesTxt(k)}</small>`;
     $('h-onde').innerHTML = `<div class="paineis">
         <div class="painel"><div class="h-eyebrow">Renda do mês</div>
@@ -3390,11 +3399,12 @@ function renderHome(X){
             <ul class="pn-leg"><li><span class="pn-sw"></span><span>Aplicações</span><strong>${semCent(Math.round(rm.apl))}</strong></li>
                 <li><span class="pn-sw pes"></span><span>Empréstimos a pessoas${temPes ? ' (sem garantia)' : ''}</span><strong>${semCent(Math.round(rm.pes))}</strong></li></ul></div>
         <div class="painel"><div class="h-eyebrow">Patrimônio</div>
-            ${mostrador([{ v:X.estHoje - rm.saldoPes }, { v:rm.saldoPes, pes:true }], c.metaPat, `Patrimônio de ${semCent(X.estHoje)}, ${fmtP(pPat,0)} da meta de ${fmtMi(c.metaPat)}`)}
-            <div class="h-big">${semCent(Math.round(X.estHoje))}</div>
-            <div class="h-sub">${X.estHoje > 0 ? `<strong>${fmtP(pPat,0)}</strong> da meta de ${semCent(c.metaPat)}` : `Nenhum dinheiro lançado ainda · meta de ${semCent(c.metaPat)}`}</div>
+            ${mostrador([{ v:X.estHoje - rm.saldoPes }, { v:rm.saldoPes, pes:true }, { v:totBens, bem:true }], c.metaPat, `Patrimônio de ${semCent(patr)}, ${fmtP(pPat,0)} da meta de ${fmtMi(c.metaPat)}`)}
+            <div class="h-big">${semCent(Math.round(patr))}</div>
+            <div class="h-sub">${patr > 0 ? `<strong>${fmtP(pPat,0)}</strong> da meta de ${semCent(c.metaPat)}` : `Nenhum dinheiro lançado ainda · meta de ${semCent(c.metaPat)}`}</div>
             <ul class="pn-leg"><li><span class="pn-sw"></span><span>Aplicações e dinheiro</span><strong>${semCent(Math.round(X.estHoje - rm.saldoPes))}</strong></li>
-                <li><span class="pn-sw pes"></span><span>Com pessoas${temPes ? ` (${fmtP(rm.saldoPes/X.estHoje,0)} do total)` : ''}</span><strong>${semCent(Math.round(rm.saldoPes))}</strong></li></ul></div>
+                <li><span class="pn-sw pes"></span><span>Com pessoas${temPes ? ` (${fmtP(rm.saldoPes/patr,0)} do total)` : ''}</span><strong>${semCent(Math.round(rm.saldoPes))}</strong></li>
+                ${totBens > 0 ? `<li><span class="pn-sw bem"></span><span>${bs.length === 1 ? escH(bs[0].nome) : 'Bens'}: ${fmtP(totBens/c.metaPat,0)} da meta, não rende</span><strong>${semCent(Math.round(totBens))}</strong></li>` : ''}</ul></div>
         </div>
         <div class="h-acoes no-priv" style="justify-content:center;"><button class="btn btn-ghost" onclick="wzAbrir('plano')">✎ Mudar metas</button><button class="btn btn-ghost" onclick="irDetalhe('d-evol-card')">📈 Ver o gráfico</button></div>
         <p class="mis-note" style="text-align:center;">A renda do mês é quanto o dinheiro rende hoje, sem descontar a inflação${temPes ? ' e, nos empréstimos, antes do imposto' : ''}.</p>
@@ -3402,11 +3412,22 @@ function renderHome(X){
         <div class="h-eyebrow">Quando chego</div>
         <div class="q-lin"><span>${semCent(c.metaPat)} de patrimônio</span><strong>${quando(X.chegPatK)}</strong></div>
         ${X.chegPatNomK > 0 && X.chegPatNomK !== X.chegPatK ? `<div class="sub-txt" style="margin-top:6px;">Sem corrigir a meta pela inflação até lá, seria em ${iLbl(X.hojeI + X.chegPatNomK)}.</div>` : ''}
-        ${Math.abs(c.metaPat/X.metaHoje - 1) < 0.01 ? '' : `<div class="q-lin"><span>${semCent(c.renda)} por mês ${seguro ? 'para sempre' : `retirando ${fmtN(c.saque,2)}% ao mês`} (${fmtMi(X.metaHoje)})</span><strong>${quando(chegou ? 0 : X.chegI == null ? null : X.chegI - X.hojeI)}</strong></div>`}
+        ${Math.abs(c.metaPat/X.metaHoje - 1) < 0.01 && !totBens ? '' : `<div class="q-lin"><span>${semCent(c.renda)} por mês ${seguro ? 'para sempre' : `retirando ${fmtN(c.saque,2)}% ao mês`} (${fmtMi(X.metaHoje)}${totBens ? ' rendendo, sem contar os bens' : ''})</span><strong>${quando(chegou ? 0 : X.chegI == null ? null : X.chegI - X.hojeI)}</strong></div>`}
         <p class="h-frase">Vale se você colocar <strong>${semCent(c.aporte)}</strong> de dinheiro novo todo mês${c.rendMes > 0 ? `, rendendo <strong>${fmtN(c.rendMes, 2)}% ao mês</strong> líquido` : ', rendendo perto da Selic'}. As metas estão em dinheiro de hoje.${temPes ? ' A previsão não conta com os juros dos empréstimos.' : ''}
-            ${c.metaPat > 0 ? `Com ${semCent(c.metaPat)} você tiraria cerca de <strong>${semCent(Math.round(c.metaPat*c.saque/100))} por mês</strong>.` : ''}</p>
+            ${totBens ? `Os bens entram pelo valor de hoje (${semCent(Math.round(totBens))}), sem render. ` : ''}${c.metaPat > 0 ? `Com ${semCent(c.metaPat)} ${totBens ? 'aplicados ' : ''}você tiraria cerca de <strong>${semCent(Math.round(c.metaPat*c.saque/100))} por mês</strong>.` : ''}</p>
         ${seguro ? '' : `<p class="h-frase"><strong>▲ Sem proteção da inflação:</strong> tirar ${fmtN(c.saque,2)}% ao mês gasta ${c.rendMes > 0 && c.saque < c.rendMes ? 'quase todo' : 'todo'} o rendimento, e os ${semCent(c.renda)} vão comprando menos com o tempo. Para a renda não perder valor, seriam ${fmtMi(c.renda/0.0045)}.</p>`}
         <p class="h-frase"><button class="h-link" onclick="irDetalhe('d-meta-card')">Por que esse valor?</button></p>`;
+
+    // ── Bens que podem virar dinheiro: contam na meta de patrimônio, mas não rendem ──
+    $('h-bens').innerHTML = `<div class="card-head"><h2>Bens que podem virar dinheiro</h2>
+            <button class="btn btn-ghost no-priv" style="height:34px;padding:0 12px;" onclick="wzAbrir('bem')">＋ Novo bem</button></div>
+        ${bs.length ? `<div class="h-ent">${bs.map(b => `<div class="h-ent-row">
+                <span class="h-ent-desc">${escH(b.nome)}</span><strong class="h-ent-v">${fmt(Number(b.valor))}</strong>
+                <button class="btn btn-ghost btn-sm no-priv" style="width:auto;padding:0 12px;height:30px;" onclick="wzAbrir('bem',{id:'${escH(b.id)}'})">✎ Editar</button>
+                <button class="btn btn-ghost btn-sm no-priv" style="width:auto;padding:0 12px;height:30px;" onclick="wzAbrir('entrou',{bem:'${escH(b.id)}',progFixo:true})">💰 Vendi</button></div>`).join('')}
+            </div>
+            <p class="mis-note">Conta na meta de patrimônio, mas não rende: por isso fica fora da renda do mês. Ao vender, toque em <strong>Vendi</strong> e diga onde aplicou o dinheiro.</p>`
+        : `<p class="mis-note" style="margin:0;">Carro, moto, terreno: anote aqui o que você poderia vender. Conta na meta de patrimônio, sem render.</p>`}`;
 
     // ── Divisão do aporte do mês, pelos percentuais do plano ──
     $('h-divide').innerHTML = `<div class="h-eyebrow">Divisão dos ${semCent(c.aporte)} do mês</div>
@@ -3646,13 +3667,14 @@ WZ.entrou = {
         d.data = hojeISO(); d.valor = d.valor || ''; d.obs = '';
         if (d.prog) { const p = progs().find(z => z.id === d.prog && !z.efetivada);
             if (p) { d.valor = fmtN(Number(p.valor)); d.obs = p.desc; d.data = p.data <= hojeISO() ? p.data : hojeISO(); } else { d.prog = ''; d.progFixo = false; } }
+        if (d.bem) { const b = bens().find(z => z.id === d.bem); if (b) { d.valor = fmtN(Number(b.valor)); d.obs = 'Venda: ' + b.nome; } else { d.bem = ''; d.progFixo = false; } }
     },
     passos(d){ return [...(!d.progFixo && progs().some(p => !p.efetivada) ? ['prev'] : []), 'valor', 'onde', 'conf']; },
     tela(pid, d, X){
         if (pid === 'prev') return { tit:'É um dinheiro que você já tinha previsto?', semOk:true,
             html: progs().filter(p => !p.efetivada).sort((a,b) => a.data.localeCompare(b.data)).map(p => `<button class="wz-op" onclick="wzProg('${p.id}')"><strong>${escH(p.desc)}</strong><span>${fmt(Number(p.valor))} · previsto para ${dataBR(p.data)}</span></button>`).join('')
                 + `<button class="wz-op" onclick="wzProg('')"><strong>Não, é outro dinheiro</strong><span>Salário, sobra do mês, bônus…</span></button>` };
-        if (pid === 'valor') return { tit:'Quanto entrou?',
+        if (pid === 'valor') return { tit: d.bem ? 'Por quanto vendeu?' : 'Quanto entrou?',
             html:`<input class="wz-big" data-k="valor" data-foco inputmode="decimal" placeholder="0,00" aria-label="Valor em reais" value="${escH(d.valor)}">
                 <div class="form-row" style="margin-top:12px;">
                     <div class="form-field" style="max-width:180px;"><label>Em que dia?</label><input type="date" data-k="data" value="${escH(d.data)}" max="${hojeISO()}"></div>
@@ -3667,7 +3689,7 @@ WZ.entrou = {
         if (wzMesConferido(X, d.data)) av.push(`${iLbl(dataI(d.data))} já foi conferido. Depois de gravar, confira esse mês de novo para os saldos incluírem este dinheiro.`);
         return { tit:'Confira antes de gravar', ok:'✓ Gravar',
             html:`<div class="wz-res">${wzLin('Dinheiro novo', `${fmt(wzNum(d.valor))} em ${dataBR(d.data)}`)}${rows.map(r => wzLin('→ ' + escH(nomeAtivo(r.a)), fmt(r.v))).join('')}</div>
-                ${d.prog ? `<p class="wz-nota" style="margin:0 0 12px!important;">A entrada prevista "<strong>${escH(d.obs)}</strong>" será marcada como recebida.</p>` : ''}${wzAvisos(av)}` };
+                ${d.prog ? `<p class="wz-nota" style="margin:0 0 12px!important;">A entrada prevista "<strong>${escH(d.obs)}</strong>" será marcada como recebida.</p>` : ''}${d.bem ? '<p class="wz-nota" style="margin:0 0 12px!important;">O bem vendido sai da lista de bens, porque virou dinheiro.</p>' : ''}${wzAvisos(av)}` };
     },
     valida(pid, d, X){
         if (pid === 'valor') return wzValorData(d, 'Esse dia ainda não chegou. Para um dinheiro que vai entrar, use "Prever entrada".');
@@ -3681,12 +3703,47 @@ WZ.entrou = {
         return commit(dd => {
             rows.forEach((r,j) => upsert(dd, ids[j], 'mov', o => Object.assign(o, { tipo:'aporte', data:d.data, valor:r.v, ativo:r.a, ativoDest:'', obs:(d.obs || '').trim() })));
             if (progId) { const p = dd.find(z => z.id === progId); if (p && !p.efetivada) { p.efetivada = true; p.efetivadaEm = hojeISO(); p.movId = ids[0]; } }
+            if (d.bem) { const k = dd.findIndex(z => z.id === d.bem && z.type === 'bem'); if (k >= 0) dd.splice(k, 1); }
         });
     },
     fim(d, X){
         const apMes = X.apEntre(X.hojeI-1, X.hojeI);
         return { tit:'✓ Registrado', html:`<div class="wz-res">${wzLin('Dinheiro novo registrado', fmt(d.total))}${wzLin('Você tem agora', fmt(X.estHoje))}
             ${wzLin(`Dinheiro novo em ${iLbl(X.hojeI)}`, `${semCent(apMes)} de ${semCent(X.c.aporte)}`)}${X.chegI != null && X.chegI > X.hojeI ? wzLin('Chegada prevista', iLbl(X.chegI)) : ''}</div>` };
+    },
+};
+
+// ── 🚗 Bens que podem virar dinheiro ──
+async function bemExcluir(id){
+    const b = bens().find(z => z.id === id); if (!b || !wz || wz.busy) return;
+    if (!confirm(`Tirar "${b.nome}" da lista? Se você vendeu, feche aqui e use o botão Vendi.`)) return;
+    if (await commit(dd => { const k = dd.findIndex(z => z.id === id); if (k >= 0) dd.splice(k, 1); })) { wzFechar(true); toast('Bem retirado da lista.', 'success'); }
+}
+WZ.bem = {
+    nome:'🚗 Bem que pode virar dinheiro',
+    ini(d){ const b = bens().find(z => z.id === d.id); d.id = b ? b.id : ''; d.nome = b ? b.nome : ''; d.valor = b ? fmtN(Number(b.valor)) : ''; },
+    passos(){ return ['dados']; },
+    tela(pid, d){
+        return { tit: d.id ? 'Quanto vale hoje?' : 'O que você poderia vender?', ok:'✓ Gravar',
+            html:`<div class="form-row">
+                    <div class="form-field"><label>O que é</label><input data-k="nome" ${d.id ? '' : 'data-foco'} placeholder="Ex.: carro" value="${escH(d.nome)}"></div>
+                    <div class="form-field"><label>Quanto vale hoje (R$)</label><input data-k="valor" ${d.id ? 'data-foco' : ''} inputmode="decimal" placeholder="0,00" value="${escH(d.valor)}"></div>
+                </div>
+                <p class="wz-nota">Use o preço pelo qual você venderia de verdade. Carro perde valor com o tempo: atualize de vez em quando.</p>
+                ${d.id ? `<p class="wz-nota"><button class="h-link" onclick="bemExcluir('${escH(d.id)}')">Tirar da lista</button></p>` : ''}` };
+    },
+    valida(pid, d){
+        if (!String(d.nome || '').trim()) return 'Diga o que é.';
+        if (!(wzNum(d.valor) > 0)) return 'Digite o valor.';
+        return null;
+    },
+    async grava(d){
+        const id = d.id || novoId('bem');
+        return commit(dd => { upsert(dd, id, 'bem', o => Object.assign(o, { nome:d.nome.trim(), valor:r2(wzNum(d.valor)), atualizado:hojeISO() })); });
+    },
+    fim(d, X){
+        const t = bens().reduce((s,b) => s + (Number(b.valor)||0), 0);
+        return { tit:'✓ Gravado', html:`<div class="wz-res">${wzLin(escH(d.nome.trim()), fmt(wzNum(d.valor)))}${wzLin('Dinheiro e aplicações', fmt(X.estHoje))}${wzLin('Total com os bens', fmt(X.estHoje + t))}</div>` };
     },
 };
 
