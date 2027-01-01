@@ -1159,7 +1159,7 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
             <li>Baixe um backup antes, no quadro acima.</li>
             <li>Na planilha: <strong>Extensões → Apps Script</strong>. Apague o código antigo, cole o novo e salve.</li>
             <li><strong>Implantar → Gerenciar implantações → ✎ → Versão: Nova versão → Implantar</strong>. Assim o endereço continua o mesmo.</li>
-            <li>Volte aqui, toque em 🔄 e troque a senha por uma de 8 caracteres ou mais.</li>
+            <li>Volte aqui, toque em 🔄 e troque a senha por uma de 6 caracteres ou mais.</li>
         </ol>
         <details class="mis-cfg" id="gs-det" style="margin-top:10px;"><summary>Ver o código</summary><textarea id="gs-codigo" readonly aria-label="Código do Apps Script"></textarea></details>
     </div>
@@ -1186,6 +1186,7 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
 // Uma linha por item, colunas legíveis + uma coluna JSON (fonte da verdade).
 // Novidades em relação ao script antigo:
 //  - a senha é conferida AQUI, e não só na tela (crie em ⚙ Config. → Senha);
+//  - cinco senhas erradas seguidas bloqueiam o acesso por 5 minutos;
 //  - número de revisão: recusa gravação feita sobre dados antigos;
 //  - linha corrompida gera erro, em vez de ser ignorada e apagada depois.
 // ════════════════════════════════════════════
@@ -1193,7 +1194,9 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
 const SHEET_DATA = 'Dados';
 const COLS = ['ID','Tipo','Data / Mês','Descrição','Classe','Instituição','Valor','JSON'];
 const COL_JSON = COLS.length;
-const SENHA_MINIMA = 8;
+const SENHA_MINIMA = 6;
+const MAX_ERROS = 5;            // senhas erradas seguidas até bloquear
+const MINUTOS_BLOQUEIO = 5;
 
 function doGet() {
   try {
@@ -1206,16 +1209,38 @@ function doPost(e) {
   try {
     const p = JSON.parse(e.postData.contents);
     if (!p.acao) throw new Error('versão antiga do app. Atualize a página antes de gravar.');
-    const senha = senhaAtual();
-    if (senha && String(p.senha || '') !== senha) {
+    const erro = conferirSenha(String(p.senha || ''));
+    if (erro) {
       Utilities.sleep(1500);
-      return respond({ status: 'senha', api: 2, message: 'Senha incorreta.' });
+      return respond({ status: 'senha', api: 2, message: erro });
     }
     if (p.acao === 'ler') return comTrava(lerTudo);
     if (p.acao === 'gravar') return comTrava(function () { return gravar(p); });
     if (p.acao === 'senha') return comTrava(function () { return trocarSenha(p); });
     throw new Error('pedido desconhecido');
   } catch (err) { return respond({ status: 'error', api: 2, message: texto(err) }); }
+}
+
+// Devolve '' se a senha confere. Depois de MAX_ERROS erradas seguidas, bloqueia por alguns minutos.
+function conferirSenha(tentativa) {
+  const senha = senhaAtual();
+  if (!senha) return '';
+  const trava = LockService.getScriptLock();
+  trava.waitLock(10000);
+  try {
+    const ate = Number(props().getProperty('bloqueadoAte')) || 0;
+    if (Date.now() < ate) return 'Muitas senhas erradas. Tente de novo em ' + Math.ceil((ate - Date.now()) / 60000) + ' min.';
+    const erros = Number(props().getProperty('erros')) || 0;
+    if (tentativa === senha) { if (erros) props().setProperty('erros', '0'); return ''; }
+    if (!tentativa) return 'Digite a senha.';
+    if (erros + 1 >= MAX_ERROS) {
+      props().setProperty('erros', '0');
+      props().setProperty('bloqueadoAte', String(Date.now() + MINUTOS_BLOQUEIO * 60000));
+      return 'Muitas senhas erradas. Tente de novo em ' + MINUTOS_BLOQUEIO + ' min.';
+    }
+    props().setProperty('erros', String(erros + 1));
+    return 'Senha incorreta.';
+  } finally { trava.releaseLock(); }
 }
 
 function comTrava(fn) {
@@ -1313,6 +1338,7 @@ function respond(o) {
 //                     saldo estimado por dia pela taxa de cada ativo; botão ＋; ajuda "?"; barra inferior no celular
 //   2.1.0 (09/11/2026) Início: gráfico em R$ de hoje (meta vira linha reta), eixo da direita com a renda mensal,
 //                     marco de R$ 1 mi e quadro "Como a meta é calculada"
+//   3.2.1 (01/01/2027) Senha da planilha a partir de 6 caracteres; cinco senhas erradas seguidas bloqueiam por 5 minutos (script novo)
 //   3.2.0 (01/01/2027) Dois mostradores no Início: renda do mês até a renda desejada (aplicações separadas de empréstimos a pessoas)
 //                     e patrimônio até uma meta editável (R$ 1.430.000). Divisão do aporte do mês. Taxa "% ao mês", garantia
 //                     "Empréstimo a pessoa" e imposto "por minha conta". Visual Padrão renovado
@@ -1334,7 +1360,7 @@ function respond(o) {
 //   2.3.0 (09/11/2026) Início: "Como aplicar o dinheiro" (valor, origem aporte x transferência, ativo de destino por classe, FGC)
 //   2.2.0 (09/11/2026) Projeção, marco de R$ 1 mi e fases no mesmo padrão do Início: R$ de hoje, meta reta, eixo da renda
 // ══════════════════════════════════════════════════════
-const APP_VERSAO = '3.2.0';
+const APP_VERSAO = '3.2.1';
 const APP_VERSAO_DATA = '01/01/2027';
 document.querySelectorAll('[data-versao]').forEach(el => {
     el.textContent = el.dataset.versao === 'longa' ? `Planejamento · versão ${APP_VERSAO} · ${APP_VERSAO_DATA}` : `v${APP_VERSAO}`;
@@ -1562,7 +1588,7 @@ function aplicarPrefs(){
     const srv = protegida;
     $('cfg-exigir').checked = srv || prefs.exigirSenha; $('cfg-exigir').disabled = srv;
     $('cfg-senha-nota').innerHTML = srv ? '✓ A senha é conferida <strong>dentro da planilha</strong>: sem ela, nem quem tem o endereço consegue ler os dados.'
-        : apiV === 2 ? '▲ O script novo já está na planilha, mas ainda <strong>sem senha própria</strong>. Troque a senha aqui (8 caracteres ou mais) para ela passar a proteger os dados.'
+        : apiV === 2 ? '▲ O script novo já está na planilha, mas ainda <strong>sem senha própria</strong>. Troque a senha aqui (6 caracteres ou mais) para ela passar a proteger os dados.'
         : '▲ Hoje a senha só cobre a tela. Quem tiver o endereço da planilha lê os dados sem ela. Para proteger de verdade, instale o script novo (abaixo) e troque a senha aqui.';
 }
 // Escurecer: 100 deixa a tela a 88% para ainda dar para achar a régua e voltar
@@ -1612,7 +1638,7 @@ async function _load(){
             protegida = true; pedeSenha = true; dataLoaded = false; setStatus('offline'); aplicarPrefs();
             const errada = !!senhaSrv; senhaSrv = '';
             if (liberado) { liberado = false; $('login-screen').classList.remove('hidden'); }
-            telaLogin(''); if (errada) erroSenha('✕ Senha incorreta.');
+            telaLogin(''); if (errada) erroSenha('✕ ' + (res.message || 'Senha incorreta.'));
             return false;
         }
         if (res.status !== 'ok') throw new Error(res.message || 'erro ao ler');
@@ -3947,7 +3973,7 @@ async function changePassword(){
     if (!nv.trim()) return toast('Digite a nova senha.', 'error');
     if (at !== (protegida ? senhaSrv : String(prefs.senha || '123'))) return toast('Senha atual incorreta.', 'error');
     if (apiV === 2) {
-        if (nv.length < 8) return toast('Com o script novo, a senha precisa ter pelo menos 8 caracteres.', 'error', 7000);
+        if (nv.length < 6) return toast('Com o script novo, a senha precisa ter pelo menos 6 caracteres.', 'error', 7000);
         try { const r = await enfileirar(() => postar(url(), { acao:'senha', senha:senhaSrv, nova:nv })); if (r.status !== 'ok') throw new Error(r.message || 'erro na planilha'); }
         catch(e) { return toast('A senha NÃO foi trocada: ' + e.message, 'error', 8000); }
         senhaSrv = nv; protegida = true; aplicarPrefs();
