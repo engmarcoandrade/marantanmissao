@@ -615,6 +615,20 @@ body[data-estilo="padrao"] nav button.tab-link.active{background:#fff;color:#1e3
 body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:#1e3a8a;color:#fff}
 }
 @media (max-width:680px){body[data-estilo="padrao"] .card{padding:18px 16px}.painel .h-big{font-size:30px}}
+/* ── v3.4: topo compacto ── */
+@media (min-width:681px){
+  .header-inner{padding-top:5px;padding-bottom:5px;gap:10px;flex-wrap:nowrap}
+  .header-brand{min-width:0;gap:8px}
+  .header-brand h1{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .header-brand .ver-badge,.status-pill{flex:none;white-space:nowrap;font-size:11px;padding:2px 8px}
+  .header-actions{gap:5px;flex:none;flex-wrap:nowrap}
+  .icon-btn{min-width:32px;height:32px;font-size:13.5px;padding:0 7px}
+  nav button.tab-link{padding:5px 10px 4px}
+  body[data-estilo="padrao"] .nav-inner{padding-bottom:6px}
+  body[data-estilo="padrao"] nav button.tab-link{padding:4px 13px;font-size:13px}
+  main{padding-top:10px}
+  .escuro{margin-bottom:8px}
+}
     </style>
 </head>
 <body>
@@ -1341,6 +1355,7 @@ function respond(o) {
 //                     saldo estimado por dia pela taxa de cada ativo; botão ＋; ajuda "?"; barra inferior no celular
 //   2.1.0 (09/11/2026) Início: gráfico em R$ de hoje (meta vira linha reta), eixo da direita com a renda mensal,
 //                     marco de R$ 1 mi e quadro "Como a meta é calculada"
+//   3.4.0 (02/01/2027) Topo mais baixo: botões e abas menores, para o conteúdo aparecer mais acima
 //   3.3.0 (01/01/2027) Bens que podem virar dinheiro (carro, por exemplo): contam na meta de patrimônio, sem render, e ficam fora da renda; "Vendi" transforma em dinheiro.
 //                     Endereço da planilha fixo no código (a planilha só responde com a senha)
 //   3.2.1 (01/01/2027) Senha da planilha a partir de 6 caracteres; cinco senhas erradas seguidas bloqueiam por 5 minutos (script novo)
@@ -1365,8 +1380,8 @@ function respond(o) {
 //   2.3.0 (09/11/2026) Início: "Como aplicar o dinheiro" (valor, origem aporte x transferência, ativo de destino por classe, FGC)
 //   2.2.0 (09/11/2026) Projeção, marco de R$ 1 mi e fases no mesmo padrão do Início: R$ de hoje, meta reta, eixo da renda
 // ══════════════════════════════════════════════════════
-const APP_VERSAO = '3.3.0';
-const APP_VERSAO_DATA = '01/01/2027';
+const APP_VERSAO = '3.4.0';
+const APP_VERSAO_DATA = '02/01/2027';
 document.querySelectorAll('[data-versao]').forEach(el => {
     el.textContent = el.dataset.versao === 'longa' ? `Planejamento · versão ${APP_VERSAO} · ${APP_VERSAO_DATA}` : `v${APP_VERSAO}`;
 });
