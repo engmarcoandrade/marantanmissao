@@ -615,6 +615,19 @@ body[data-estilo="padrao"] nav button.tab-link.active{background:#fff;color:#1e3
 body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:#1e3a8a;color:#fff}
 }
 @media (max-width:680px){body[data-estilo="padrao"] .card{padding:18px 16px}.painel .h-big{font-size:30px}}
+/* ── v3.5: guia de cada tela e aba Aportar ── */
+.guia{border-left:4px solid var(--acc);background:var(--sup);border-radius:0 12px 12px 0;padding:10px 16px;margin-bottom:14px;font-size:14px;line-height:1.5}
+.guia>strong{font-size:15.5px}.guia p{margin:2px 0 0}
+.guia details{margin-top:6px;font-size:13.5px}.guia summary{cursor:pointer;color:var(--acc);font-weight:600}
+.guia dl{margin:6px 0 2px;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}.guia dt{font-weight:700}.guia dd{margin:0}
+.h-resumo p{font-size:16px;line-height:1.6;margin:0 0 8px}.h-tit{margin:0 0 10px}.h-conta{margin-top:12px}
+.ap-topo{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ap-topo .wz-big{flex:1 1 240px;max-width:360px}
+.ap-row{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,260px);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bor)}
+.ap-nome strong{display:block;font-size:15px}.ap-nome small{color:var(--mut);font-weight:600}
+.ap-row .ap-v{text-align:right;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.ap-prog{margin-bottom:10px}
+.ap-row.div-edit{grid-template-columns:minmax(0,1fr) 110px}.div-pct{display:flex;gap:6px;align-items:center}.div-pct input{width:100%}.ap-row.div-edit .ap-nome{grid-column:auto}
+@media (max-width:680px){#ap-card .form-field{flex:1 1 100%!important;max-width:none!important}.ap-row{grid-template-columns:1fr 1fr}.ap-nome{grid-column:1/-1}.guia dl{grid-template-columns:1fr;gap:0}.guia dd{margin-bottom:6px}nav button.tab-link{min-width:70px!important}}
 /* ── v3.4: topo compacto ── */
 @media (min-width:681px){
   .header-inner{padding-top:5px;padding-bottom:5px;gap:10px;flex-wrap:nowrap}
@@ -748,10 +761,10 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
     <nav>
     <div class="nav-inner">
         <button class="tab-link active" data-tab="Inicio" onclick="openTab('Inicio')"><span class="ti">🏠</span><span class="tl">Início</span> <span id="badge-conf" class="pending-badge" style="display:none">!</span></button>
-        <button class="tab-link" data-tab="Mais" onclick="openTab('Mais')"><span class="ti">☰</span><span class="tl">Ver mais</span></button>
-        <button class="tab-link" data-tab="Detalhes" onclick="openTab('Detalhes')"><span class="ti">📊</span><span class="tl">Painel</span></button>
+        <button class="tab-link" data-tab="Aportar" onclick="openTab('Aportar')"><span class="ti">💰</span><span class="tl">Aportar</span></button>
         <button class="tab-link" data-tab="Carteira" onclick="openTab('Carteira')"><span class="ti">🧩</span><span class="tl">Aplicações</span></button>
         <button class="tab-link" data-tab="Movimentos" onclick="openTab('Movimentos')"><span class="ti">🧾</span><span class="tl">Lançamentos</span></button>
+        <button class="tab-link" data-tab="Detalhes" onclick="openTab('Detalhes')"><span class="ti">📊</span><span class="tl">Gráfico</span></button>
         <button class="tab-link" data-tab="Projecao" onclick="openTab('Projecao')"><span class="ti">🔮</span><span class="tl">Simulador</span></button>
         <button class="tab-link" data-tab="Ajustes" onclick="openTab('Ajustes')"><span class="ti">🔧</span><span class="tl">Avançado</span></button>
         <button class="tab-link" data-tab="Configuracoes" onclick="openTab('Configuracoes')"><span class="ti">⚙</span><span class="tl">Config.</span></button>
@@ -764,44 +777,48 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
 <section id="Inicio" class="tab-content active">
     <div class="escuro"><label for="faixaEscuro">🌑 Escurecer a tela</label><input type="range" id="faixaEscuro" min="0" max="100" value="0" oninput="escurecer(this.value)" onchange="mudarPrefs({escuro:Number(this.value)})"><output id="numEscuro" for="faixaEscuro">0%</output></div>
     <div class="card inicio-card no-priv" id="d-inicio" style="display:none;">
-        <h2>Comece por aqui</h2>
+        <h2>Falta fazer</h2>
         <ol id="d-inicio-lista"></ol>
     </div>
 
+    <div class="card h-resumo" id="h-resumo"></div>
+
     <div class="card h-onde" id="h-onde"></div>
-
-    <div class="card" id="h-bens"></div>
-
-    <div class="card" id="h-divide"></div>
 
     <div class="card" id="h-fazer"></div>
 
     <div class="h-tarefas">
-        <button class="h-tarefa" id="h-t-entrou" onclick="wzAbrir('entrou')"><span class="ico">💰</span><strong>Entrou dinheiro</strong><small>Salário, bônus, venda: dinheiro novo para aplicar</small></button>
+        <button class="h-tarefa" id="h-t-entrou" onclick="openTab('Aportar')"><span class="ico">💰</span><strong>Vou colocar dinheiro</strong><small>Digite o valor e veja quanto vai para cada lugar</small></button>
         <button class="h-tarefa" id="h-t-venceu" onclick="wzAbrir('venceu')"><span class="ico">⏳</span><strong>Venceu uma aplicação</strong><small id="h-t-venceu-sub">Um título acabou e o dinheiro voltou para a conta</small></button>
         <button class="h-tarefa" id="h-t-conferir" onclick="wzAbrir('conferir')"><span class="ico">📋</span><strong>Conferir o mês</strong><small id="h-t-conferir-sub">Uma vez por mês: acertar os saldos com o banco</small></button>
     </div>
 
+    <div class="card" id="h-bens"></div>
+
     <div class="card" id="h-entradas"></div>
 
-    <p class="h-rodape"><button class="h-link" onclick="openTab('Mais')">Ver mais: gráfico, aplicações, lançamentos, simulador</button></p>
 </section>
 
-<!-- ═════════════ VER MAIS (menu) ═════════════ -->
-<section id="Mais" class="tab-content">
-    <div class="mais-grid">
-        <button class="mais-item" onclick="openTab('Detalhes')"><span class="ico">📊</span><span><strong>Gráfico e painel completo</strong><small>Evolução do dinheiro, como a meta é calculada, todos os avisos, histórico mês a mês</small></span></button>
-        <button class="mais-item" onclick="openTab('Carteira')"><span class="ico">🧩</span><span><strong>Minhas aplicações</strong><small>Saldo de cada uma, cadastrar ou editar, garantia do FGC, vencimentos</small></span></button>
-        <button class="mais-item" onclick="openTab('Movimentos')"><span class="ico">🧾</span><span><strong>Lançamentos e entradas previstas</strong><small>Tudo o que já foi registrado: corrigir, apagar ou lançar à mão</small></span></button>
-        <button class="mais-item" onclick="openTab('Projecao')"><span class="ico">🔮</span><span><strong>Simulador e mercado</strong><small>E se eu colocar mais por mês? Cenários, juros do dia, comparar ofertas</small></span></button>
-        <button class="mais-item" onclick="openTab('Ajustes')"><span class="ico">🔧</span><span><strong>Avançado</strong><small>Fases do plano, juros projetados, inflação, imposto e divisão planejada</small></span></button>
-        <button class="mais-item" onclick="openTab('Configuracoes')"><span class="ico">⚙</span><span><strong>Config.</strong><small>Aparência, abas, senha, backup, Excel e planilha do Google</small></span></button>
+<!-- ═════════════ APORTAR ═════════════ -->
+<section id="Aportar" class="tab-content">
+    <div class="card" id="ap-card">
+        <h2>1. Quanto você vai colocar agora?</h2>
+        <div class="ap-topo">
+            <input id="ap-valor" class="wz-big" inputmode="decimal" placeholder="0,00" aria-label="Valor em reais" oninput="apDigitou()">
+            <div id="ap-atalhos"></div>
+        </div>
+        <div class="form-row" style="margin-top:12px;">
+            <div class="form-field" style="flex:2;min-width:220px;"><label>De onde vem</label><select id="ap-origem" onchange="apDigitou()"></select></div>
+            <div class="form-field" style="max-width:180px;"><label>Em que dia</label><input type="date" id="ap-data" onchange="apSoma()"></div>
+            <div class="form-field" style="flex:2;min-width:180px;"><label>Anotação (opcional)</label><input id="ap-obs" placeholder="Ex.: salário, 1ª parte do mês"></div>
+        </div>
+        <div id="ap-div"></div>
     </div>
+    <div class="card" id="ap-mes"></div>
 </section>
 
 <!-- ═════════════ DETALHES (o Início antigo) ═════════════ -->
 <section id="Detalhes" class="tab-content">
-    <div class="voltar-bar"><button class="btn btn-ghost" onclick="openTab('Mais')">← Ver mais</button><strong>Gráfico e painel completo</strong></div>
 
     <div class="hero-grid" id="d-hero"></div>
 
@@ -814,18 +831,9 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
         </div>
     </div>
 
-    <div class="card" id="d-aplicar-card">
-        <div class="card-head"><h2>💡 Como aplicar o dinheiro</h2></div>
-        <div class="form-row">
-            <div class="form-field" style="max-width:220px;"><label>Quanto aplicar (R$)</label><input id="ap-valor" inputmode="decimal" placeholder="0,00" oninput="apDigitou()"></div>
-            <div class="form-field" style="flex:2;min-width:260px;"><label>De onde vem o dinheiro</label><select id="ap-origem" onchange="renderAplicar()"></select></div>
-        </div>
-        <div id="d-aplicar" style="margin-top:14px;"></div>
-    </div>
-
     <div class="card" id="d-evol-card">
         <div class="card-head">
-            <h2>Evolução do patrimônio</h2>
+            <h2>Seu dinheiro crescendo até a meta</h2>
             <div class="seg" id="d-hor">
                 <button data-h="12" onclick="setHorizonte('12')">12 meses</button>
                 <button data-h="24" onclick="setHorizonte('24')">24 meses</button>
@@ -842,7 +850,7 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
 
     <div class="flex-row">
         <div class="card flex-col"><h2>Onde está o dinheiro</h2><div id="d-donut"></div><div id="d-conc"></div></div>
-        <div class="card flex-col"><h2>Próximos eventos</h2><div id="d-eventos"></div></div>
+        <div class="card flex-col"><h2>O que vem pela frente</h2><div id="d-eventos"></div></div>
     </div>
 
     <div class="card" id="d-rend-card" style="display:none;">
@@ -856,7 +864,7 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
 
     <div class="card" style="padding:0;">
         <details class="mis-cfg" style="padding:16px 22px;">
-            <summary>Histórico mensal (saldos conferidos)</summary>
+            <summary>Mês a mês (valores conferidos)</summary>
             <p class="mis-note" style="margin:6px 0 8px;">Clique numa linha para abrir a conferência daquele mês.</p>
             <div style="overflow-x:auto;margin:0 -22px -16px;"><table>
                 <thead><tr><th>Mês</th><th class="num-cell">Aportes líq.</th><th class="num-cell">Rendimento</th><th class="num-cell">Rend. %</th><th class="num-cell">Esperado</th>
@@ -869,13 +877,12 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
 
 <!-- ═════════════ CARTEIRA ═════════════ -->
 <section id="Carteira" class="tab-content">
-    <div class="voltar-bar"><button class="btn btn-ghost" onclick="openTab('Mais')">← Ver mais</button><strong>Minhas aplicações</strong></div>
     <div class="kpi-grid" id="c-kpis"></div>
 
     <!-- Conferir saldos (antigo Fechamento) -->
     <div class="card" id="c-conf-card">
         <div class="card-head">
-            <h2>📋 Conferir saldos com a corretora</h2>
+            <h2>📋 Conferir com o banco ou a corretora</h2>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                 <span id="f-status" style="font-size:12px;font-weight:600;color:var(--mut);"></span>
                 <button class="btn btn-ghost btn-sm" id="c-conf-toggle" style="width:auto;padding:0 12px;height:32px;" onclick="alternarConferir()">Abrir</button>
@@ -905,32 +912,32 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
 
     <div class="card">
         <div class="card-head">
-            <h2>Ativos</h2>
+            <h2>Onde está cada real</h2>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                 <div class="filtros" id="c-filtro"></div>
-                <button class="btn btn-primary" onclick="abrirAtivo()">＋ Novo ativo</button>
+                <button class="btn btn-primary" onclick="abrirAtivo()">＋ Nova aplicação</button>
             </div>
         </div>
-        <p class="mis-note dica" style="margin:0 0 10px;"><strong>Saldo estimado</strong> = último saldo conferido + aportes, resgates e transferências + rendimento estimado pela taxa de cada ativo. Ativo sem taxa cadastrada não rende na estimativa.</p>
+        <p class="mis-note dica" style="margin:0 0 10px;"><strong>Valor hoje</strong> é uma estimativa: o último valor conferido, mais o que entrou, menos o que saiu, mais o rendimento pela taxa. Sem taxa cadastrada, o app não calcula o rendimento.</p>
         <div id="c-tabela"></div>
     </div>
     <div class="flex-row">
-        <div class="card flex-col"><h2>Por classe</h2><div id="c-donut-classe"></div></div>
-        <div class="card flex-col"><h2>Por instituição</h2><div id="c-donut-inst"></div></div>
+        <div class="card flex-col"><h2>Por tipo</h2><div id="c-donut-classe"></div></div>
+        <div class="card flex-col"><h2>Por banco ou corretora</h2><div id="c-donut-inst"></div></div>
     </div>
     <div class="flex-row">
         <div class="card flex-col">
-            <h2>Alocação atual × alvo</h2>
+            <h2>Como está dividido e como deveria</h2>
             <div id="c-aloc"></div>
-            <h2 style="margin-top:18px;">Próximo aporte sugerido</h2>
+            <h2 style="margin-top:18px;">Divisão do dinheiro do mês</h2>
             <div id="c-sugestao"></div>
-            <p class="mis-note dica">Direciona o aporte para as classes mais abaixo do alvo: rebalanceia sem vender nada. O alvo se muda em Avançado → Parâmetros.</p>
+            <p class="mis-note dica">Segue os percentuais do seu plano. Para mudar, toque em Mudar os percentuais na aba Aportar.</p>
         </div>
         <div class="card flex-col">
-            <h2>Proteção do FGC por instituição</h2>
+            <h2>Garantia do FGC por banco</h2>
             <div id="c-fgc"></div>
             <p class="mis-note dica">FGC garante até <strong>R$ 250 mil por CPF por instituição</strong> (CDB, LCI, LCA, LC) e teto de R$ 1 milhão a cada 4 anos. Tesouro Direto tem garantia do Tesouro Nacional e não entra nessa conta.</p>
-            <h2 style="margin-top:18px;">Escada de vencimentos</h2>
+            <h2 style="margin-top:18px;">Quando o dinheiro volta</h2>
             <div id="c-escada"></div>
         </div>
     </div>
@@ -938,14 +945,13 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
 
 <!-- ═════════════ MOVIMENTOS ═════════════ -->
 <section id="Movimentos" class="tab-content">
-    <div class="voltar-bar"><button class="btn btn-ghost" onclick="openTab('Mais')">← Ver mais</button><strong>Lançamentos e entradas previstas</strong></div>
     <div class="card" id="m-form-card">
         <div class="card-head">
-            <h2 id="m-form-tit">Lançar movimento</h2>
+            <h2 id="m-form-tit">Registrar à mão</h2>
             <div class="seg" id="m-tipo">
-                <button class="active" data-t="aporte" onclick="setMovTipo('aporte')">▲ Aporte</button>
-                <button data-t="resgate" onclick="setMovTipo('resgate')">▼ Resgate</button>
-                <button data-t="transf" onclick="setMovTipo('transf')">⇄ Transferência</button>
+                <button class="active" data-t="aporte" onclick="setMovTipo('aporte')">▲ Entrou</button>
+                <button data-t="resgate" onclick="setMovTipo('resgate')">▼ Saiu</button>
+                <button data-t="transf" onclick="setMovTipo('transf')">⇄ Mudou de lugar</button>
             </div>
         </div>
         <p class="mis-note" id="m-ajuda" style="margin:0 0 12px;"></p>
@@ -953,7 +959,7 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
             <div class="form-field" style="max-width:170px;"><label>Data</label><input type="date" id="m-data"></div>
             <div class="form-field"><label>Valor (R$)</label><input id="m-valor" inputmode="decimal" placeholder="0,00"></div>
             <div class="form-field" style="flex:2;min-width:200px;"><label id="m-ativo-lbl">Ativo</label><select id="m-ativo" onchange="selAtivoNovo(this)"></select></div>
-            <div class="form-field" id="m-dest-wrap" style="flex:2;min-width:200px;display:none;"><label>Para o ativo</label><select id="m-dest" onchange="selAtivoNovo(this)"></select></div>
+            <div class="form-field" id="m-dest-wrap" style="flex:2;min-width:200px;display:none;"><label>Foi para</label><select id="m-dest" onchange="selAtivoNovo(this)"></select></div>
         </div>
         <div class="form-row" style="margin-top:10px;">
             <div class="form-field" style="flex:3;"><label>Observação (opcional)</label><input id="m-obs" placeholder="Ex.: 13º, bônus, vencimento reinvestido"></div>
@@ -964,16 +970,16 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
 
     <div class="card">
         <div class="pg-head">
-            <h2>Programação de recebimentos</h2>
+            <h2>Dinheiro que vai entrar</h2>
             <span id="p-resumo" class="sub-txt"></span>
         </div>
-        <p class="mis-note dica" style="margin:0 0 12px;">Dinheiro <strong>novo</strong> que você espera colocar no Planejamento (venda de imóvel, bônus, 13º...). Entra nas projeções. Ao receber, use <strong>✓ Efetivar</strong>: vira um aporte. Não lance aqui resgates de algo que já está na carteira — isso contaria o dinheiro duas vezes.</p>
+        <p class="mis-note dica" style="margin:0 0 12px;">Dinheiro <strong>novo</strong> que você espera colocar no Planejamento (venda de imóvel, bônus, 13º...). Entra nas projeções. Ao receber, toque em <strong>✓ Efetivar</strong> e ele vira uma entrada. Não anote aqui o pagamento de um empréstimo ou de uma aplicação que já está no app: isso contaria o dinheiro duas vezes.</p>
         <div class="form-row no-priv">
             <div class="form-field" style="flex:2;min-width:180px;"><label>Descrição</label><input id="p-desc" placeholder="Ex.: Venda da casa"></div>
             <div class="form-field" style="max-width:170px;"><label>Data prevista</label><input type="date" id="p-data"></div>
             <div class="form-field"><label>Valor (R$)</label><input id="p-valor" inputmode="decimal" placeholder="0,00"></div>
             <div class="form-field" style="flex:2;min-width:180px;"><label>Aplicar em (opcional)</label><select id="p-ativo" onchange="selAtivoNovo(this)"></select></div>
-            <button class="btn btn-primary" id="p-btn" onclick="salvarProg()">＋ Programar</button>
+            <button class="btn btn-primary" id="p-btn" onclick="salvarProg()">＋ Anotar</button>
             <button class="btn btn-ghost" id="p-cancel" style="display:none;" onclick="cancelarProg()">Cancelar</button>
         </div>
         <div id="p-totais" style="margin-top:14px;"></div>
@@ -983,7 +989,7 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
 
     <div class="card">
         <div class="card-head">
-            <h2>Movimentos lançados</h2>
+            <h2>Tudo o que foi registrado</h2>
             <div class="filtros" id="m-filtro"></div>
         </div>
         <div class="summary-strip" id="m-resumo" style="margin-bottom:12px;"></div>
@@ -993,26 +999,25 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
 
 <!-- ═════════════ PROJEÇÃO ═════════════ -->
 <section id="Projecao" class="tab-content">
-    <div class="voltar-bar"><button class="btn btn-ghost" onclick="openTab('Mais')">← Ver mais</button><strong>Simulador e mercado</strong></div>
     <div class="card">
-        <h2>Simulador</h2>
-        <p class="mis-note dica" style="margin:0 0 12px;">Parte do <strong>patrimônio estimado de hoje</strong>. Mexa nos campos e tudo abaixo recalcula na hora (nada é gravado). Os cenários pessimista e otimista usam os ajustes de Avançado → Parâmetros.</p>
+        <h2>E se eu colocar mais, ou menos?</h2>
+        <p class="mis-note dica" style="margin:0 0 12px;">Parte do <strong>patrimônio estimado de hoje</strong>. Mexa nos campos e tudo abaixo recalcula na hora (nada é gravado). As situações “pior” e “melhor” usam os ajustes de Avançado → Números do plano.</p>
         <div class="form-row">
-            <div class="form-field"><label>Aporte mensal (R$)</label><input id="s-aporte" inputmode="decimal" oninput="renderPrevisao()"></div>
-            <div class="form-field"><label>Ajuste na Selic projetada (p.p.)</label><input id="s-dselic" inputmode="decimal" value="0" oninput="renderPrevisao()"></div>
-            <div class="form-field"><label>Aporte extra pontual (R$)</label><input id="s-extra" inputmode="decimal" placeholder="0,00" oninput="renderPrevisao()"></div>
-            <div class="form-field" style="max-width:180px;"><label>Mês do extra</label><input type="month" id="s-extra-mes" oninput="renderPrevisao()"></div>
-            <label class="check-field"><input type="checkbox" id="s-progs" checked onchange="renderPrevisao()"> Incluir recebimentos programados</label>
+            <div class="form-field"><label>Quanto por mês (R$)</label><input id="s-aporte" inputmode="decimal" oninput="renderPrevisao()"></div>
+            <div class="form-field"><label>Juros mais altos ou mais baixos (pontos)</label><input id="s-dselic" inputmode="decimal" value="0" oninput="renderPrevisao()"></div>
+            <div class="form-field"><label>Um valor extra (R$)</label><input id="s-extra" inputmode="decimal" placeholder="0,00" oninput="renderPrevisao()"></div>
+            <div class="form-field" style="max-width:180px;"><label>Em que mês entra</label><input type="month" id="s-extra-mes" oninput="renderPrevisao()"></div>
+            <label class="check-field"><input type="checkbox" id="s-progs" checked onchange="renderPrevisao()"> Contar o dinheiro previsto para entrar</label>
             <button class="btn btn-ghost" onclick="simReset()">Voltar ao plano</button>
         </div>
     </div>
     <div class="kpi-grid" id="s-kpis"></div>
     <div class="card">
-        <h2>Cenários · quando chego à meta</h2>
+        <h2>Quando chego à meta, em três situações</h2>
         <div class="mis-legend">
-            <span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--acc)" stroke-width="3"/></svg>Base</span>
-            <span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--mut)" stroke-width="2" stroke-dasharray="8 4"/></svg>Otimista</span>
-            <span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--mut)" stroke-width="2" stroke-dasharray="2 3"/></svg>Pessimista</span>
+            <span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--acc)" stroke-width="3"/></svg>Plano</span>
+            <span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--mut)" stroke-width="2" stroke-dasharray="8 4"/></svg>Se for melhor</span>
+            <span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--mut)" stroke-width="2" stroke-dasharray="2 3"/></svg>Se for pior</span>
             <span><svg width="26" height="10"><circle cx="13" cy="5" r="4" fill="none" stroke="var(--txt)" stroke-width="2"/></svg>Chegada prevista</span>
         </div>
         <div class="mis-chart" id="s-chart"></div>
@@ -1020,7 +1025,7 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
     </div>
     <div class="flex-row">
         <div class="card flex-col">
-            <h2>Quanto aportar para chegar até…</h2>
+            <h2>Quanto preciso colocar para chegar até…</h2>
             <div class="form-row">
                 <div class="form-field" style="max-width:200px;"><label>Data desejada</label><input type="month" id="s-alvo-mes" oninput="renderCalcAporte()"></div>
             </div>
@@ -1032,16 +1037,16 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
         </div>
     </div>
     <div class="card" style="padding:0;">
-        <div style="padding:18px 22px 4px;"><h2 style="margin:0;">Projeção ano a ano</h2><p class="mis-note" style="margin:4px 0 8px;">Valores em dezembro de cada ano. "R$ de hoje" desconta a inflação esperada.</p></div>
+        <div style="padding:18px 22px 4px;"><h2 style="margin:0;">Previsão ano a ano</h2><p class="mis-note" style="margin:4px 0 8px;">Valores em dezembro de cada ano. "R$ de hoje" desconta a inflação esperada.</p></div>
         <div style="overflow-x:auto;"><table>
-            <thead><tr><th>Ano</th><th class="num-cell">Pessimista</th><th class="num-cell">Base</th><th class="num-cell">Otimista</th><th class="num-cell">Base em R$ de hoje</th><th class="num-cell">Juros/mês (base)</th><th class="num-cell">Renda sustentável</th><th class="num-cell">% da meta</th></tr></thead>
+            <thead><tr><th>Ano</th><th class="num-cell">Se for pior</th><th class="num-cell">Plano</th><th class="num-cell">Se for melhor</th><th class="num-cell">Plano em R$ de hoje</th><th class="num-cell">Rende por mês</th><th class="num-cell">Dá para tirar</th><th class="num-cell">% da meta</th></tr></thead>
             <tbody id="s-anual"></tbody>
         </table></div>
     </div>
 
-    <h3 class="secao">📈 Mercado</h3>
+    <h3 class="secao">📈 Juros do dia e ofertas</h3>
     <div class="card">
-        <h2>Índices de mercado</h2>
+        <h2>Juros e inflação de hoje</h2>
         <div class="form-row">
             <div class="form-field"><label>Selic meta (% a.a.)</label><input id="i-selic" inputmode="decimal"></div>
             <div class="form-field"><label>CDI (% a.a.)</label><input id="i-cdi" inputmode="decimal"></div>
@@ -1051,13 +1056,13 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
         </div>
         <div class="form-row" style="margin-top:12px;justify-content:flex-end;">
             <button class="btn btn-ghost" onclick="buscarBCB()">🏦 Buscar no Banco Central</button>
-            <button class="btn btn-primary" onclick="salvarIndices()">Salvar índices</button>
+            <button class="btn btn-primary" onclick="salvarIndices()">Salvar</button>
         </div>
         <div id="i-leitura" style="margin-top:14px;"></div>
         <p class="mis-note dica">Selic, CDI e IPCA vêm da API do Banco Central. A taxa do Tesouro IPCA+ precisa ser digitada: veja em tesourodireto.com.br o IPCA+ de vencimento mais longo que você usa.</p>
     </div>
     <div class="card">
-        <h2>Comparador de ofertas</h2>
+        <h2>Qual oferta rende mais?</h2>
         <p class="mis-note dica" style="margin:0 0 12px;">Recebeu uma oferta? Coloque aqui. O app compara <strong>líquido de IR e de inflação</strong>, no <strong>mesmo horizonte</strong> (o que sobra de prazo é reaplicado na Selic projetada), contra a Selic, o Tesouro IPCA+ e a sua carteira. As ofertas ficam guardadas na planilha.</p>
         <div class="form-row">
             <div class="form-field" style="flex:2;min-width:180px;"><label>Nome</label><input id="k-nome" placeholder="Ex.: CDB Banco X 2028"></div>
@@ -1082,18 +1087,18 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
 <!-- ═════════════ AJUSTES ═════════════ -->
 <section id="Ajustes" class="tab-content">
     <div class="flex-row">
-        <div class="card flex-col"><h2>Roteiro das fases</h2><table><tbody id="pl-fases"></tbody></table></div>
-        <div class="card flex-col no-priv"><h2>Fase 0 · Fundação</h2><ul class="check-list" id="pl-check"></ul></div>
+        <div class="card flex-col"><h2>Etapas do plano</h2><table><tbody id="pl-fases"></tbody></table></div>
+        <div class="card flex-col no-priv"><h2>Primeiros passos</h2><ul class="check-list" id="pl-check"></ul></div>
     </div>
     <div class="card">
         <details class="mis-cfg" id="g-det">
-        <summary>Parâmetros do plano</summary>
-        <p class="mis-note dica" style="margin:10px 0 14px;">Mudar um parâmetro recalcula plano, meta e previsões. O ponto de partida é o patrimônio no fim do mês-base.</p>
+        <summary>Números do plano (abrir para mudar)</summary>
+        <p class="mis-note dica" style="margin:10px 0 14px;">Mudar um número recalcula a meta e as previsões.</p>
         <div class="form-row" style="margin-top:12px;">
-            <div class="form-field"><label>Mês-base (ponto de partida)</label><input type="month" id="g-base"></div>
-            <div class="form-field"><label>Patrimônio no mês-base (R$)</label><input id="g-p0" inputmode="decimal"></div>
-            <div class="form-field"><label>Aporte mensal meta (R$)</label><input id="g-aporte" inputmode="decimal"></div>
-            <div class="form-field"><label>Renda alvo (R$ de hoje)</label><input id="g-renda" inputmode="decimal"></div>
+            <div class="form-field"><label>Mês em que o plano começou</label><input type="month" id="g-base"></div>
+            <div class="form-field"><label>Dinheiro sem aplicação nesse mês (R$)</label><input id="g-p0" inputmode="decimal"></div>
+            <div class="form-field"><label>Quanto colocar por mês (R$)</label><input id="g-aporte" inputmode="decimal"></div>
+            <div class="form-field"><label>Renda desejada por mês (R$ de hoje)</label><input id="g-renda" inputmode="decimal"></div>
         </div>
         <div class="form-row" style="margin-top:10px;">
             <div class="form-field"><label>Inflação esperada (% a.a.)</label><input id="g-ipca" inputmode="decimal"></div>
@@ -1109,12 +1114,12 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
             <div class="form-field"><label>Otimista: aporte (% da meta)</label><input id="g-otim-a" inputmode="decimal"></div>
         </div>
         <div style="margin-top:14px;">
-            <label style="font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;">Alocação-alvo (% — deve somar 100)</label>
+            <label style="font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;">Como dividir o dinheiro (%, precisa somar 100)</label>
             <div class="mis-grid" id="g-alvo" style="margin-top:6px;"></div>
         </div>
         <div class="form-row" style="margin-top:14px;justify-content:flex-end;">
             <button class="btn btn-ghost" onclick="restaurarPadrao()">Restaurar padrão</button>
-            <button class="btn btn-primary" onclick="salvarCfg()">Salvar parâmetros</button>
+            <button class="btn btn-primary" onclick="salvarCfg()">Salvar números</button>
         </div>
         </details>
     </div>
@@ -1133,7 +1138,7 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
         <div class="card flex-col no-priv">
             <h2>Abas que aparecem</h2>
             <div class="linha" id="cfg-abas" onchange="mudarAbas()"></div>
-            <p class="mis-note">Ocultar uma aba não apaga dados: as telas continuam acessíveis por "Ver mais" e pelos botões.</p>
+            <p class="mis-note">Ocultar uma aba não apaga dados: é só marcar de novo para ela voltar.</p>
         </div>
     </div>
     <div class="flex-row">
@@ -1191,7 +1196,7 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
 </section>
 </main>
 
-<button id="fab" onclick="wzAbrir('entrou')" title="Entrou dinheiro">＋</button>
+<button id="fab" onclick="openTab('Aportar')" title="Colocar dinheiro">＋</button>
 <footer class="app-rodape" data-versao="longa"></footer>
 
 <script type="text/plain" id="codigo-gs">
@@ -1355,6 +1360,8 @@ function respond(o) {
 //                     saldo estimado por dia pela taxa de cada ativo; botão ＋; ajuda "?"; barra inferior no celular
 //   2.1.0 (09/11/2026) Início: gráfico em R$ de hoje (meta vira linha reta), eixo da direita com a renda mensal,
 //                     marco de R$ 1 mi e quadro "Como a meta é calculada"
+//   3.5.0 (02/01/2027) Todas as telas viram abas (sai o "Ver mais"); aba Aportar: digita o valor, o app divide pelos percentuais do plano e
+//                     registra de uma vez, quantas vezes quiser no mês; cada tela explica o que mostra (botão ? esconde); termos mais simples
 //   3.4.0 (02/01/2027) Topo mais baixo: botões e abas menores, para o conteúdo aparecer mais acima
 //   3.3.0 (01/01/2027) Bens que podem virar dinheiro (carro, por exemplo): contam na meta de patrimônio, sem render, e ficam fora da renda; "Vendi" transforma em dinheiro.
 //                     Endereço da planilha fixo no código (a planilha só responde com a senha)
@@ -1368,7 +1375,7 @@ function respond(o) {
 //                     IR de 5% para LCI/LCA emitida a partir de 2027. Recusa gravação por cima de outro aparelho. Script novo opcional
 //                     com senha conferida na planilha. Correções: título encerrado não derruba mais o total; aplicação vencida para de
 //                     render na estimativa; taxas não são mais arredondadas ao editar; modo privado cobre também formulários com saldos
-//   3.0.2 (11/11/2026) "Meu plano" passa a editar também o percentual de retirada (antes só em Avançado → Parâmetros), com atalhos 0,45/0,70/1,00
+//   3.0.2 (11/11/2026) "Meu plano" passa a editar também o percentual de retirada (antes só em Avançado → Números do plano), com atalhos 0,45/0,70/1,00
 //   3.0.1 (11/11/2026) App passa a se chamar Planejamento (antes: Missão). Dados, planilha e backups continuam os mesmos
 //   3.0.0 (10/11/2026) Tela inicial em três blocos (onde estou, o que fazer agora, quando chego), botões de tarefa com
 //                     passo a passo (Entrou dinheiro, Venceu uma aplicação, Conferir o mês), entradas previstas na frente,
@@ -1380,7 +1387,7 @@ function respond(o) {
 //   2.3.0 (09/11/2026) Início: "Como aplicar o dinheiro" (valor, origem aporte x transferência, ativo de destino por classe, FGC)
 //   2.2.0 (09/11/2026) Projeção, marco de R$ 1 mi e fases no mesmo padrão do Início: R$ de hoje, meta reta, eixo da renda
 // ══════════════════════════════════════════════════════
-const APP_VERSAO = '3.4.0';
+const APP_VERSAO = '3.5.0';
 const APP_VERSAO_DATA = '02/01/2027';
 document.querySelectorAll('[data-versao]').forEach(el => {
     el.textContent = el.dataset.versao === 'longa' ? `Planejamento · versão ${APP_VERSAO} · ${APP_VERSAO_DATA}` : `v${APP_VERSAO}`;
@@ -1411,7 +1418,7 @@ const CLASSES = [
     { k:'pos',  n:'CDB, LCI e LCA (com FGC)' },
     { k:'pre',  n:'Prefixado' },
     { k:'liq',  n:'Reserva (Tesouro Selic/CDB diário)' },
-    { k:'fii',  n:'FIIs' },
+    { k:'fii',  n:'Fundos imobiliários (FIIs)' },
     { k:'out',  n:'Outros' },
 ];
 const nomeClasse = k => (CLASSES.find(c => c.k === k) || {}).n || 'Outros';
@@ -1549,8 +1556,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) saiuD
 //  O app NÃO grava nada no navegador. Ele só LÊ o que a versão 3.0.2 tinha
 //  deixado (endereço da planilha, tema, ofertas...) para nada se perder na troca.
 // ══════════════════════════════════════════════════════
-const PREF0 = { fonte:100, estilo:'padrao', tema:'light', privado:false, escuro:0, exigirSenha:true, senha:'', ajuda:false, horizonte:'24',
-    abasOcultas:['Detalhes','Carteira','Movimentos','Projecao'], alertasOff:{}, ofertas:[], ofVistas:[] };
+const PREF0 = { fonte:100, estilo:'padrao', tema:'light', privado:false, escuro:0, exigirSenha:true, senha:'', ajuda:true, horizonte:'24',
+    abasOff:[], alertasOff:{}, ofertas:[], ofVistas:[] };
 const legadoTxt = k => { try { return localStorage.getItem(k) || ''; } catch(e) { return ''; } };
 const legadoJSON = (k, pad) => { try { const v = JSON.parse(legadoTxt(k)); return v && typeof v === 'object' ? v : pad; } catch(e) { return pad; } };
 function prefsLegado(){
@@ -1591,7 +1598,7 @@ async function gravarPrefs(){
 }
 const NIVEIS = [80,90,100,110,120,130,140,150];
 const ESTILOS = { padrao:'Padrão', planilha:'Planilha (Excel)', windows:'Windows', grafite:'Grafite' };
-const ABAS_DEF = [['Inicio','Início'],['Mais','Ver mais'],['Detalhes','Painel'],['Carteira','Aplicações'],['Movimentos','Lançamentos'],['Projecao','Simulador'],['Ajustes','Avançado'],['Configuracoes','Config.']];
+const ABAS_DEF = [['Inicio','Início'],['Aportar','Aportar'],['Carteira','Aplicações'],['Movimentos','Lançamentos'],['Detalhes','Gráfico'],['Projecao','Simulador'],['Ajustes','Avançado'],['Configuracoes','Config.']];
 const ABAS = ABAS_DEF.map(a => a[0]);
 function aplicarPrefs(){
     document.body.setAttribute('data-theme', prefs.tema === 'dark' ? 'dark' : '');
@@ -1601,7 +1608,7 @@ function aplicarPrefs(){
     $('fAtual').textContent = prefs.fonte + '%';
     $('estilos').innerHTML = Object.entries(ESTILOS).map(([k,n]) => `<button class="btn btn-ghost" aria-pressed="${k === prefs.estilo}" onclick="mudarPrefs({estilo:'${k}'})">${k === prefs.estilo ? '✓ ' : ''}${n}</button>`).join('');
     escurecer(prefs.escuro); aplicarPrivado(); aplicarAjuda(!!prefs.ajuda);
-    const oc = prefs.abasOcultas || [];
+    const oc = prefs.abasOff || [];
     document.querySelectorAll('.tab-link').forEach(b => { b.hidden = b.dataset.tab !== 'Inicio' && b.dataset.tab !== 'Configuracoes' && oc.includes(b.dataset.tab); });
     $('cfg-abas').innerHTML = ABAS_DEF.slice(1,-1).map(([id,n]) => `<label class="check-field"><input type="checkbox" value="${id}" ${oc.includes(id) ? '' : 'checked'}> ${n}</label>`).join('');
     marcarAba();
@@ -1616,7 +1623,7 @@ function escurecer(v){ v = Number(v) || 0; $('escurecer').style.opacity = v * .0
 function mudarLetra(d){ const n = NIVEIS[NIVEIS.indexOf(prefs.fonte) + d]; if (n) mudarPrefs({ fonte:n }); }
 function trocarEstilo(){ const k = Object.keys(ESTILOS); mudarPrefs({ estilo: k[(k.indexOf(prefs.estilo) + 1) % k.length] }); toast('Visual: ' + ESTILOS[prefs.estilo], 'info', 2000); }
 function toggleTheme(){ mudarPrefs({ tema: prefs.tema === 'dark' ? 'light' : 'dark' }); }
-function mudarAbas(){ mudarPrefs({ abasOcultas: [...$('cfg-abas').querySelectorAll('input:not(:checked)')].map(i => i.value) }); }
+function mudarAbas(){ mudarPrefs({ abasOff: [...$('cfg-abas').querySelectorAll('input:not(:checked)')].map(i => i.value) }); }
 
 // ══════════════════════════════════════════════════════
 //  GOOGLE SHEETS
@@ -2089,12 +2096,12 @@ const kp = (label, val, cls, rows, extra='', onclick='') => `<div class="kpi ${e
 // ══════════════════════════════════════════════════════
 //  RENDER GERAL
 // ══════════════════════════════════════════════════════
-const FASES = ['Fase 0 · Fundação','Fase 1 · Acumulação','Fase 2 · Blindagem','Fase 3 · Renda'];
+const FASES = ['1 · Primeiros passos','2 · Juntar','3 · Proteger','4 · Viver da renda'];
 function render(){
     let X;
     try { X = calc(); } catch(e) { console.error('calc', e); return; }
     $('h-renda').textContent = `R$ ${Number(X.c.renda/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})} mil`;
-    [renderHome, renderInicio, renderCarteira, renderFechamento, renderMovimentos, renderProg, renderPrevisao, renderMercado, renderPlano, renderUso]
+    [renderHome, renderAportar, renderInicio, renderCarteira, renderFechamento, renderMovimentos, renderProg, renderPrevisao, renderMercado, renderPlano, renderUso]
         .forEach(f => { try { f(X); } catch(e) { console.error(f.name, e); } });
     if (wz) { try { wzRender(); } catch(e) { console.error('wzRender', e); } }
 }
@@ -2116,13 +2123,13 @@ function renderInicio(X){
     const { c } = X;
     // Guia inicial (some quando tudo estiver feito)
     const passos = [
-        [ativos().some(a => !String(a.id).startsWith('at_mig_')), 'Cadastre suas aplicações em <strong>Ver mais → Minhas aplicações → ＋ Novo ativo</strong>, com a taxa de cada uma'],
-        [dados.some(i => i.type === 'mov' || i.type === 'fech') || c.p0 > 0, `Lance quanto há em cada uma no botão <strong>💰 Entrou dinheiro</strong>, logo abaixo, com a data de <strong>${ultDiaBase(X)}</strong>: é dinheiro que você já tinha, então não conta como dinheiro novo do mês`],
+        [ativos().some(a => !String(a.id).startsWith('at_mig_')), 'Cadastre suas aplicações na aba <strong>Aplicações</strong>, botão <strong>＋ Nova aplicação</strong>, com a taxa de cada uma'],
+        [dados.some(i => i.type === 'mov' || i.type === 'fech') || c.p0 > 0, `Diga quanto há em cada uma na aba <strong>Lançamentos</strong>, com a data de <strong>${ultDiaBase(X)}</strong>: é dinheiro que você já tinha, então não conta como dinheiro novo do mês`],
         ...(c.p0 > 0 ? [[X.semAtivo <= 1 || X.estHoje <= 0, 'Diga quanto há em cada aplicação: botão <strong>Conferir o mês</strong>, logo abaixo']] : []),
-        [dados.some(i => i.type === 'idx'), 'Atualize os índices em <strong>Ver mais → Simulador e mercado → Buscar no Banco Central</strong>'],
+        [dados.some(i => i.type === 'idx'), 'Atualize os juros do dia: aba <strong>Simulador</strong>, botão <strong>Buscar no Banco Central</strong>, no fim da tela, e depois <strong>Salvar</strong>'],
     ];
     $('d-inicio').style.display = passos.some(p => !p[0]) ? '' : 'none';
-    $('d-inicio-lista').innerHTML = passos.map(p => `<li class="${p[0]?'ok':''}">${p[1]}</li>`).join('');
+    $('d-inicio-lista').innerHTML = passos.filter(p => !p[0]).map(p => `<li>${p[1]}</li>`).join('');
 
     // ── 3 números grandes ──
     const u = X.ultimo;
@@ -2130,29 +2137,28 @@ function renderInicio(X){
     const faltam = X.chegI != null ? X.chegI - X.hojeI : null;
     const difPlano = (X.chegI != null && X.planoChegI != null) ? X.planoChegI - X.chegI : null;
     $('d-hero').innerHTML = [
-        kp(`🏦 Patrimônio hoje${estimado ? ' <span class="tag">estimado</span>' : ''}`, fmt(X.estHoje), 'c-primary', [
-            [u ? `Conferido em ${iLbl(u.i)}` : `Partida (${iLbl(X.baseI)})`, fmt(X.ultTot)],
-            ['+ Movimentos depois', fmtSigned(X.netDepois)],
+        kp(`🏦 Dinheiro e aplicações hoje${estimado ? ' <span class="tag">estimado</span>' : ''}`, fmt(X.estHoje), 'c-primary', [
+            [u ? `Conferido em ${iLbl(u.i)}` : `Você começou com (${iLbl(X.baseI)})`, fmt(X.ultTot)],
+            ['+ Entradas e saídas depois', fmtSigned(X.netDepois)],
             ['+ Rendimento estimado', fmtSigned(X.rendEst)],
             ...(X.semAtivo > 1 ? [['Ainda sem ativo', fmt(X.semAtivo)]] : []) ], 'kpi-highlight clicavel', "openTab('Carteira')"),
-        `<div class="kpi clicavel" onclick="openTab('Projecao')"><div class="kpi-label">🌱 Renda que o Planejamento sustenta hoje</div>
+        `<div class="kpi clicavel" onclick="openTab('Projecao')"><div class="kpi-label">🌱 Quanto você poderia tirar por mês hoje</div>
             <div class="kpi-value">${fmt(X.rendaSust)} <small>/ mês</small></div>
             <div class="hbar" title="${fmtP(X.pctMeta,1)} da meta"><i style="width:${Math.min(100, X.pctMeta*100).toFixed(1)}%"></i></div>
             <div class="kpi-sub">
                 <div class="kpi-sub-row"><span>Meta</span><strong>${fmt(c.renda)}/mês</strong></div>
                 <div class="kpi-sub-row"><span>Caminho percorrido</span><strong>${fmtP(X.pctMeta,1)}</strong></div>
-                <div class="kpi-sub-row"><span>Juros estimados hoje (Selic, líq. de IR)</span><strong>${fmt(X.rendPot)}/mês</strong></div>
+                <div class="kpi-sub-row"><span>Se tudo rendesse a Selic, sem o imposto</span><strong>${fmt(X.rendPot)}/mês</strong></div>
             </div>
-            <div class="sub-txt" style="margin-top:8px;">Renda sustentável = patrimônio × ${fmtN(c.saque,2)}% ao mês${c.saque <= 0.4501 ? ': o que dá para gastar sem perder poder de compra. O restante dos juros fica reinvestido, para cobrir a inflação.' : '. Acima de 0,45% ao mês, a renda perde valor para a inflação com o tempo.'}</div></div>`,
+            <div class="sub-txt" style="margin-top:8px;">É o seu dinheiro × ${fmtN(c.saque,2)}% ao mês${c.saque <= 0.4501 ? ': o que dá para gastar sem perder poder de compra. O restante dos juros fica reinvestido, para cobrir a inflação.' : '. Acima de 0,45% ao mês, a renda perde valor para a inflação com o tempo.'}</div></div>`,
         kp('🎯 Chegada prevista', X.chegI == null ? '—' : faltam <= 0 ? '✓ Atingida' : iLbl(X.chegI), '', [
             ['Faltam', faltam == null ? '—' : faltam <= 0 ? '—' : mesesTxt(faltam)],
-            ['vs plano', difPlano == null || faltam <= 0 ? '—' : difPlano === 0 ? 'no prazo' : `${seta(difPlano)} ${Math.abs(difPlano)} ${Math.abs(difPlano)===1?'mês':'meses'} ${difPlano > 0 ? 'adiantado' : 'atrasado'}`],
-            ['Fase', FASES[X.fase].split(' · ')[1]] ], 'clicavel', "openTab('Projecao')"),
+            ['Em relação ao plano', difPlano == null || faltam <= 0 ? '—' : difPlano === 0 ? 'no prazo' : `${seta(difPlano)} ${Math.abs(difPlano)} ${Math.abs(difPlano)===1?'mês':'meses'} ${difPlano > 0 ? 'adiantado' : 'atrasado'}`],
+            ['Etapa', FASES[X.fase].split(' · ')[1]] ], 'clicavel', "openTab('Projecao')"),
     ].join('');
 
     renderEsteMes(X);
     renderAlertas(X);
-    renderAplicar(X);
     renderEvolucao(X);
     renderComoMeta(X);
 
@@ -2179,12 +2185,12 @@ function renderEsteMes(X){
     const venc = X.posAtivos.filter(a => !a.encerrado && a.vencimento && a.saldo > 1).sort((a,b) => a.vencimento.localeCompare(b.vencimento))[0];
     const soma = l => l.reduce((s,p) => s + Number(p.valor||0), 0);
     let h = `<h2>Este mês · ${iLbl(X.hojeI)}</h2>`;
-    h += `<div class="mes-item"><div class="lin"><span>💰 Aportado</span><strong>${fmt(apMes)} <span class="sub-txt">de ${fmt(c.aporte)}</span></strong></div>
+    h += `<div class="mes-item"><div class="lin"><span>💰 Você colocou</span><strong>${fmt(apMes)} <span class="sub-txt">de ${fmt(c.aporte)}</span></strong></div>
         <div class="hbar"><i style="width:${Math.min(100, pct*100).toFixed(1)}%"></i></div>
         <div class="sub-txt">${apMes >= c.aporte ? '✓ Meta do mês cumprida' : `Faltam <strong>${fmt(c.aporte - apMes)}</strong>`}</div>
-        ${apMes < c.aporte ? `<button class="btn btn-primary btn-sm" style="width:auto;padding:0 12px;height:30px;" onclick="atalhoAporte()">＋ Lançar aporte</button>` : ''}</div>`;
-    h += `<div class="mes-item"><div class="lin"><span>📥 Programado para entrar</span><strong>${progMes.length ? fmt(soma(progMes)) : '—'}</strong></div>
-        <div class="sub-txt">${progMes.length ? progMes.map(p => `${dataBR(p.data).slice(0,5)} · ${escH(p.desc)}`).join(' · ') : 'Nada programado para este mês'}${progAtr.length ? ` · <strong>▲ ${progAtr.length} atrasado(s): ${fmt(soma(progAtr))}</strong>` : ''}</div></div>`;
+        ${apMes < c.aporte ? `<button class="btn btn-primary btn-sm" style="width:auto;padding:0 12px;height:30px;" onclick="openTab('Aportar')">💰 Colocar dinheiro</button>` : ''}</div>`;
+    h += `<div class="mes-item"><div class="lin"><span>📥 Previsto para entrar</span><strong>${progMes.length ? fmt(soma(progMes)) : '—'}</strong></div>
+        <div class="sub-txt">${progMes.length ? progMes.map(p => `${dataBR(p.data).slice(0,5)} · ${escH(p.desc)}`).join(' · ') : 'Nada previsto para este mês'}${progAtr.length ? ` · <strong>▲ ${progAtr.length} atrasado(s): ${fmt(soma(progAtr))}</strong>` : ''}</div></div>`;
     h += `<div class="mes-item"><div class="lin"><span>📋 Conferência de saldos</span><strong>${pend != null ? `▲ ${iLbl(pend)} pendente` : (X.ultimo ? `✓ ${iLbl(X.ultimo.i)}` : '—')}</strong></div>
         <div class="sub-txt">${pend != null ? 'O app está usando a estimativa. Leva uns 5 minutos.' : 'Saldos em dia. A próxima conferência é no começo do mês que vem.'}</div>
         ${pend != null ? `<button class="btn btn-ghost btn-sm" style="width:auto;padding:0 12px;height:30px;" onclick="abrirConferir(${pend})">Conferir ${iLbl(pend)}</button>` : ''}</div>`;
@@ -2206,13 +2212,10 @@ function adiarAlerta(key, dias){
     toast(`Alerta escondido por ${dias} dias (volta em ${dataBR(ate)}).`, 'info'); render();
 }
 function limparAlertasOff(){ mudarPrefs({ alertasOff:{} }); render(); }
-// Leva ao bloco "Como aplicar o dinheiro" com o ativo (vencido ou a vencer) já escolhido como origem
+// Abre a aba Aportar com a aplicação (vencida ou a vencer) já escolhida como origem
 function reaplicar(id){
-    const X = calc(), a = X.posAtivos.find(z => z.id === id); if (!a) return;
-    openTab('Detalhes');
-    const inp = $('ap-valor'), sel = $('ap-origem');
-    inp.dataset.tocou = '1'; inp.value = fmtN(Math.max(0, a.saldo)); sel.value = id; renderAplicar(X);
-    setTimeout(() => $('d-aplicar-card').scrollIntoView({ behavior:'smooth', block:'start' }), 60);
+    const a = calc().posAtivos.find(z => z.id === id); if (!a) return;
+    openTab('Aportar'); $('ap-valor').value = fmtN(Math.max(0, a.saldo)); $('ap-origem').value = id; apDigitou();
 }
 function listaAlertas(X){
     const { c, ix } = X, hoje = hojeISO(), out = [];
@@ -2221,13 +2224,13 @@ function listaAlertas(X){
     // ── Urgentes ──
     if (u) {
         const dp = (u.tot - u.plano) / u.plano;
-        if (dp < -0.05) add(0, 'dev-plano', '▼', `<strong>Patrimônio ${fmtN(Math.abs(dp)*100,1)}% abaixo do plano</strong> em ${iLbl(u.i)}. Veja se faltou aporte ou se a taxa de algum ativo está errada.`, ['Ver carteira', "openTab('Carteira')"]);
+        if (dp < -0.05) add(0, 'dev-plano', '▼', `<strong>Patrimônio ${fmtN(Math.abs(dp)*100,1)}% abaixo do plano</strong> em ${iLbl(u.i)}. Veja se faltou aporte ou se a taxa de algum ativo está errada.`, ['Ver aplicações', "openTab('Carteira')"]);
         if (rendEstranho(u.rend, u.prevTot, u.net, u.i - u.prevI))
             add(0, 'rend-estranho', '⚠', `<strong>Rendimento de ${fmtSigned(u.rend)} (${fmtPs(u.rendPct,1)}) em ${iLbl(u.i)} parece errado.</strong> Confira se os saldos incluem todos os aportes do período.`, ['Conferir', `wzAbrir('conferir',{i:${u.i}})`]);
     }
     if (X.hojeI > X.baseI) {
         const devido = c.aporte * (X.hojeI - 1 - X.baseI), feito = X.apAte(X.hojeI-1) - X.apAte(X.baseI);
-        if (devido > 0 && feito < devido) add(0, 'aportes-atrasados', '▼', `<strong>Você colocou menos que o combinado:</strong> ${fmt(feito)} de ${fmt(devido)} até ${iLbl(X.hojeI-1)}. Faltam ${fmt(devido-feito)}.`, ['Entrou dinheiro', "wzAbrir('entrou')"]);
+        if (devido > 0 && feito < devido) add(0, 'aportes-atrasados', '▼', `<strong>Você colocou menos que o combinado:</strong> ${fmt(feito)} de ${fmt(devido)} até ${iLbl(X.hojeI-1)}. Faltam ${fmt(devido-feito)}.`, ['Colocar dinheiro', "openTab('Aportar')"]);
         else if (feito > devido + c.aporte) add(3, 'aportes-adiantados', '▲', `Você já colocou ${fmt(feito - devido)} a mais que o combinado até aqui.`);
     }
     X.posAtivos.filter(a => !a.encerrado && a.vencimento && a.saldo > 1 && a.vencimento < hoje).forEach(a =>
@@ -2237,7 +2240,7 @@ function listaAlertas(X){
     if (Math.abs(somaAlvo - 100) > 0.01) add(0, 'alvo-soma', '▼', `A alocação-alvo soma ${fmtN(somaAlvo,0)}%, e não 100%.`, ['Corrigir', 'irParametros()']);
     // ── Atenção ──
     if (pend != null) add(1, `conf-${pend}`, '○', `<strong>Falta conferir ${iLbl(pend)}.</strong> Até lá o app usa um valor estimado.`, ['Conferir', `wzAbrir('conferir',{i:${pend}})`], 7);
-    if (X.semAtivo > Math.max(1000, X.estHoje*0.01)) add(1, 'sem-ativo', '◆', `${fmt(X.semAtivo)} do ponto de partida ainda não estão em nenhum ativo.`, ['Ver carteira', "openTab('Carteira')"]);
+    if (X.semAtivo > Math.max(1000, X.estHoje*0.01)) add(1, 'sem-ativo', '◆', `${fmt(X.semAtivo)} do ponto de partida ainda não estão em nenhum ativo.`, ['Ver aplicações', "openTab('Carteira')"]);
     const lim = isoDe(new Date(Date.now() + 60*864e5));
     X.posAtivos.filter(a => !a.encerrado && a.vencimento && a.saldo > 1 && a.vencimento >= hoje && a.vencimento <= lim).forEach(a =>
         add(1, `venc-${a.id}`, '◆', `<strong>${escH(a.nome)}</strong> vence em ${dataBR(a.vencimento)} (${fmt(a.saldo)}). Planeje a reaplicação.`, ['Ver sugestão', `reaplicar('${a.id}')`], 14));
@@ -2246,7 +2249,7 @@ function listaAlertas(X){
     if (tp && tp < 5) add(1, 'ipcaplus-baixo', '▼', `Tesouro IPCA+ abaixo de IPCA + 5%: a renda sustentável futura cai. Hora de rever o plano.`, ['Ver mercado', "openTab('Projecao')"]);
     // ── Lembretes ──
     const semTaxa = X.posAtivos.filter(a => !a.encerrado && a.semTaxa && a.saldo > 1);
-    if (semTaxa.length) add(2, 'sem-taxa', '○', `${semTaxa.length} ativo(s) sem taxa não rendem na estimativa: ${semTaxa.map(a => escH(a.nome)).join(', ')}.`, ['Ver carteira', "openTab('Carteira')"]);
+    if (semTaxa.length) add(2, 'sem-taxa', '○', `${semTaxa.length} aplicação(ões) sem taxa, então o app não calcula o rendimento: ${semTaxa.map(a => escH(a.nome)).join(', ')}.`, ['Ver aplicações', "openTab('Carteira')"]);
     if (X.somaAtivos > 0) {
         const desal = X.porClasse.filter(a => a.pct != null && Math.abs(a.pct - a.alvo) > 0.10);
         if (desal.length) {
@@ -2254,12 +2257,12 @@ function listaAlertas(X){
             const sobre = desal.filter(a => a.pct > a.alvo);
             const temporario = sobre.length && sobre.every(cl => { const at = X.posAtivos.filter(a => (a.classe||'out') === cl.k && a.saldo > 1 && !a.encerrado);
                 return at.length && at.every(a => a.vencimento && dataI(a.vencimento) - X.hojeI <= 12); });
-            add(2, 'desalinhada', '◆', temporario ? `Seu dinheiro está dividido diferente do planejado (${lista}), mas é temporário: o excesso está em ativo que vence em até 12 meses. Reaplicar no vencimento resolve.`
-                : `Seu dinheiro está dividido diferente do planejado: ${lista}. Os próximos valores que entrarem corrigem isso.`, ['Como aplicar', "irDetalhe('d-aplicar-card')"]);
+            add(2, 'desalinhada', '◆', temporario ? `Seu dinheiro ainda está dividido diferente do plano. Isso se acerta quando ${sobre.length === 1 && X.rendaMes.saldoPes > 1 ? 'os empréstimos forem pagos' : 'as aplicações vencerem'} e você aplicar o valor de novo.`
+                : `Seu dinheiro está dividido diferente do plano: ${lista}.`, ['Ver divisão', "openTab('Carteira')"]);
         }
     }
-    if (X.hojeI % 12 === 0 || X.hojeI % 12 === 6) add(2, `semestral-${X.hojeI}`, '●', `${iLbl(X.hojeI)} é mês de <strong>revisão semestral</strong>: marcos, alocação e gatilhos.`);
-    if (X.feitos < CHECK.length) add(2, 'fase0', '○', `Fase 0: ${CHECK.length - X.feitos} de ${CHECK.length} tarefas pendentes.`, ['Ver tarefas', "openTab('Ajustes')"]);
+    if (X.hojeI % 12 === 0 || X.hojeI % 12 === 6) add(2, `semestral-${X.hojeI}`, '●', `${iLbl(X.hojeI)} é mês de <strong>rever o plano</strong>: veja se as metas ainda fazem sentido.`, ['Ver metas', "wzAbrir('plano')"]);
+    if (X.feitos < CHECK.length) add(2, 'fase0', '○', `Primeiros passos do plano: faltam ${CHECK.length - X.feitos} de ${CHECK.length} tarefas.`, ['Ver tarefas', "openTab('Ajustes')"]);
     const dIdx = ix.data ? (Date.now() - new Date(ix.data + 'T12:00').getTime()) / 864e5 : 999;
     if (dIdx > 45) add(2, 'indices', '○', `Índices de mercado sem atualização há ${Math.round(dIdx)} dias.`, ['Atualizar', "openTab('Projecao')"], 14);
     // ── Boas notícias (só uma) ──
@@ -2310,7 +2313,7 @@ function renderEvolucao(X){
     if (X.chegI != null && X.chegI - X.baseI <= N && X.chegI > X.hojeI) { const kc = X.chegI - X.baseI;
         marks.push({ k:kc, v:X.proj.serie[X.chegI - X.hojeI]/defl(kc), tip:`Chegada prevista: ${iLbl(X.chegI)}` }); }
     $('d-legenda').innerHTML = `<span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--acc)" stroke-width="3"/><circle cx="13" cy="5" r="3.5" fill="var(--acc)"/></svg>Realizado</span>
-        <span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 4"/></svg>Projeção</span>
+        <span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 4"/></svg>Previsão</span>
         <span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--mut)" stroke-width="2" stroke-dasharray="2 3"/></svg>Plano original</span>
         <span><svg width="26" height="10"><circle cx="13" cy="5" r="4" fill="none" stroke="var(--txt)" stroke-width="2"/></svg>Chegada prevista</span>`;
     const hlines = [
@@ -2350,19 +2353,23 @@ function renderComoMeta(X){
 function irParametros(){ openTab('Ajustes'); const d = $('g-det'); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ behavior:'smooth', block:'start' }), 50); } }
 
 // ── Como aplicar o dinheiro ──
-// Divide um valor pelas classes mais abaixo do alvo (sem vender nada) e aponta o ativo de cada classe.
-// origemId = ativo de onde o dinheiro já sai (transferência); sem origem = dinheiro novo (aporte).
+// Divide o valor em centavos pelos pesos: as partes sempre somam exatamente o valor (o centavo que sobra vai para a maior fração)
+function dividir(valor, pesos){
+    const tot = Math.round(valor*100), soma = pesos.reduce((t,p) => t + p, 0); if (!(soma > 0)) return pesos.map(() => 0);
+    const q = pesos.map(p => tot*p/soma), c = q.map(v => Math.floor(v + 1e-9));
+    const ordem = q.map((v,j) => [v - c[j], j]).filter(x => pesos[x[1]] > 0).sort((a,b) => b[0] - a[0] || a[1] - b[1]);
+    for (let falta = tot - c.reduce((t,v) => t + v, 0), k = 0; falta > 0; falta--, k++) c[ordem[k % ordem.length][1]]++;
+    return c.map(v => v/100);
+}
+// Divide um valor pelos percentuais do plano e aponta a aplicação de cada tipo.
+// origemId = aplicação de onde o dinheiro já sai (transferência); sem origem = dinheiro novo (aporte).
 function planoAporte(X, valor, origemId){
     const hoje = hojeISO(), org = origemId ? X.posAtivos.find(a => a.id === origemId) : null;
-    const vals = X.porClasse.map(p => p.v);
-    if (org) { const j = X.porClasse.findIndex(p => p.k === (org.classe || 'out')); if (j >= 0) vals[j] -= Math.min(valor, Math.max(0, org.saldo)); }
-    const novo = vals.reduce((t,v) => t + v, 0) + valor;
-    const def = X.porClasse.map((a,j) => Math.max(0, a.alvo*novo - vals[j]));
-    const soma = def.reduce((t,v) => t + v, 0);
-    const dist = def.map((d,j) => soma >= valor ? d*valor/Math.max(soma, 1e-9) : d + (valor - soma)*X.porClasse[j].alvo);
+    const dist = dividir(valor, X.porClasse.map(p => p.alvo));
     const fgc = {}; fgcPorInst(X).forEach(f => { fgc[f.k] = f.v; });
-    const linhas = X.porClasse.map((cl,j) => ({ k:cl.k, n:cl.n, v:dist[j] })).filter(l => l.v >= 1).sort((a,b) => b.v - a.v).map(l => {
-        const cands = X.posAtivos.filter(a => (a.classe||'out') === l.k && !a.encerrado && !(a.vencimento && a.vencimento < hoje) && a.id !== origemId)
+    const linhas = X.porClasse.map((cl,j) => ({ k:cl.k, n:cl.n, v:dist[j] })).filter(l => l.v > 0).sort((a,b) => b.v - a.v).map(l => {
+        const cands = X.posAtivos.filter(a => (a.classe||'out') === l.k && !a.encerrado && !(a.vencimento && a.vencimento < hoje) && a.id !== origemId && !(l.k === 'liq' && a.garantia === 'nenhuma'))   // dinheiro em mãos não é reserva aplicada
+           
             .map(a => ({ a, folga: a.garantia === 'fgc' ? 250000 - (fgc[instK(a)]||0) : Infinity }));
         const livres = cands.filter(x => x.folga >= l.v).sort((x,y) => x.a.saldo - y.a.saldo);
         const fica = !livres[0] && org && l.k === (org.classe || 'out') && !cands.length;   // a classe de destino é a da própria origem: o dinheiro já está onde deve ficar
@@ -2370,40 +2377,113 @@ function planoAporte(X, valor, origemId){
     });
     return { linhas, org };
 }
-function apDigitou(){ $('ap-valor').dataset.tocou = '1'; renderAplicar(); }
 function cadastrarNaClasse(k){ abrirAtivo(); if ($('a-classe') && !$('modal-ativo').classList.contains('hidden')) { $('a-classe').value = k; $('a-classe').dispatchEvent(new Event('change', { bubbles:true })); } }
-function renderAplicar(Xin){
-    const X = Xin && Xin.c ? Xin : calc(), c = X.c, hoje = hojeISO();
-    const inp = $('ap-valor'), sel = $('ap-origem'); if (!inp || !sel) return;
-    const apMes = X.apEntre(X.hojeI-1, X.hojeI), restante = Math.max(0, c.aporte - apMes);
-    if (inp.dataset.tocou !== '1') inp.value = restante > 0 ? fmtN(restante) : '';
-    const vSel = sel.value, origens = X.posAtivos.filter(a => !a.encerrado && a.saldo > 1);
-    sel.innerHTML = '<option value="">Dinheiro novo, de fora do Planejamento (aporte)</option>'
-        + origens.map(a => `<option value="${a.id}">Já está no Planejamento: ${escH(a.nome)} (${fmt(a.saldo)}) · transferência</option>`).join('');
-    sel.value = origens.some(a => a.id === vSel) ? vSel : '';
-    const valor = parseBR(inp.value), box = $('d-aplicar');
-    if (!(valor > 0)) { box.innerHTML = `<p class="mis-note" style="margin:0;">${apMes >= c.aporte ? '✓ A meta de aportes deste mês está cumprida. ' : ''}Digite quanto você vai aplicar para ver como dividir.</p>`; return; }
-    const { linhas, org } = planoAporte(X, valor, sel.value || null);
-    const tipo = org ? 'transf' : 'aporte';
-    const avisos = [];
-    if (org && valor > org.saldo + 1) avisos.push(`▲ "${escH(org.nome)}" tem só ${fmt(org.saldo)} de saldo estimado, menos que os ${fmt(valor)} a aplicar.`);
-    X.posAtivos.filter(a => !a.encerrado && a.vencimento && a.saldo > 1 && a.id !== sel.value && dataI(a.vencimento) - X.hojeI <= 6 && a.vencimento >= hoje)
-        .sort((a,b) => a.vencimento.localeCompare(b.vencimento))
-        .forEach(a => avisos.push(`⏳ <strong>${escH(a.nome)}</strong> vence em ${dataBR(a.vencimento)} (${fmt(a.saldo)}). Esse dinheiro também precisa ser alocado: lance como <strong>Transferência</strong>, não como aporte.`));
-    const maior = X.posAtivos.filter(a => a.saldo > 0).sort((a,b) => b.saldo - a.saldo)[0];
-    if (maior && X.estHoje > 0 && maior.saldo/X.estHoje > 0.30) avisos.push(`◆ <strong>${escH(maior.nome)}</strong> concentra ${fmtP(maior.saldo/X.estHoje,0)} do Planejamento${semGar(maior) ? ', sem garantia' : ''}. Por isso a divisão acima favorece as classes onde você tem pouco.`);
-    box.innerHTML = `<div style="overflow-x:auto;"><table>
-        <thead><tr><th>Classe</th><th class="num-cell">Aplicar</th><th class="num-cell">%</th><th>Onde</th><th style="width:130px;"></th></tr></thead><tbody>
-        ${linhas.map(l => `<tr><td><strong>${l.n}</strong></td><td class="num-cell"><strong>${fmt(l.v)}</strong></td><td class="num-cell">${fmtP(l.v/valor,0)}</td>
-            <td>${l.fica ? `Deixe em <strong>${escH(org.nome)}</strong><div class="sub-txt">A parte desta classe já está nesse ativo: não precisa mexer.</div>` : l.dest ? `${escH(l.dest.nome)}<div class="sub-txt">${[l.dest.inst, fmtTaxa(l.dest), LIQUIDEZ[l.dest.liquidez], GARANTIAS[l.dest.garantia], l.folga !== Infinity ? `folga FGC ${fmtMi(l.folga)}` : ''].filter(x => x && x !== '—').map(escH).join(' · ')}</div>`
-                : l.motivo === 'fgc' ? `<span class="sub-txt">Os ativos desta classe já estão no limite do FGC (R$ 250 mil por instituição). Use outra instituição.</span>`
-                : `<span class="sub-txt">Você ainda não tem ativo nesta classe. Cadastre um e escolha pelo comparador (Ver mais → Simulador e mercado).</span>`}</td>
-            <td>${l.fica ? '' : l.dest ? `<button class="btn btn-primary btn-sm" style="width:auto;padding:0 12px;height:30px;" onclick="atalhoMov('${tipo}','${tipo === 'transf' ? org.id : l.dest.id}','${tipo === 'transf' ? l.dest.id : ''}',${Math.round(l.v*100)/100})">${tipo === 'transf' ? '⇄ Transferir' : '＋ Lançar aporte'}</button>`
-                : `<button class="btn btn-ghost btn-sm" style="width:auto;padding:0 12px;height:30px;" onclick="cadastrarNaClasse('${l.k}')">＋ Cadastrar ativo</button>`}</td></tr>`).join('')}
-        <tr><td style="color:var(--mut);">Total</td><td class="num-cell"><strong>${fmt(valor)}</strong></td><td></td><td colspan="2" class="sub-txt">${tipo === 'transf' ? 'Transferência: o dinheiro já conta no patrimônio e <strong>não</strong> entra como aporte.' : 'Aporte: dinheiro novo, conta para a meta de aportes do mês.'}</td></tr>
-        </tbody></table></div>
-        ${avisos.length ? `<ul class="alert-list" style="margin-top:12px;">${avisos.map(t => `<li><b class="ic">○</b><span>${t}</span></li>`).join('')}</ul>` : ''}
-        <p class="mis-note">A divisão segue a <strong>alocação-alvo</strong> (Avançado → Parâmetros): o dinheiro vai para as classes mais abaixo do alvo, sem vender nada. O app aponta a classe e o ativo que você já tem; ele não escolhe produto nem banco. Compare as ofertas em Ver mais → Simulador e mercado.</p>`;
+// ── Aba Aportar: digita o valor, o app divide, ele confirma onde colocou. Pode repetir quantas vezes quiser no mês ──
+const CLASSE_EXPL = {
+    ipca:'Título do governo que paga a inflação mais uma taxa. Protege o poder de compra; é para deixar até o vencimento.',
+    pos:'Você empresta a um banco e ele paga juros. O FGC garante até R$ 250 mil por banco.',
+    pre:'A taxa é combinada no dia da compra e não muda até o vencimento.',
+    liq:'Dinheiro para imprevistos: rende e dá para sacar quando precisar.',
+    fii:'Cotas de imóveis na bolsa. Costumam pagar todo mês, mas o preço sobe e desce.',
+    out:'O que não se encaixa nos outros tipos.' };
+const CLASSE_NOVA = { ipca:['Tesouro IPCA+','tesouro','venc','ipca'], pos:['CDB, LCI ou LCA','fgc','venc','cdi'], pre:['Tesouro Prefixado','tesouro','venc','pre'],
+    liq:['Reserva (Tesouro Selic ou CDB diário)','tesouro','diaria','selic'], fii:['Fundos imobiliários','nenhuma','diaria','outro'], out:['Outros','nenhuma','outro','outro'] };
+let AP = { k:[], manual:false };
+function apDigitou(){ AP.manual = false; renderAportar(); }
+function apUsar(v){ $('ap-valor').value = fmtN(v); apDigitou(); }
+function apOrigem(X){ return X.posAtivos.find(a => a.id === $('ap-origem').value) || null; }
+function renderAportar(Xin){
+    const X = Xin && Xin.c ? Xin : calc(), c = X.c, sel = $('ap-origem'), vSel = sel.value;
+    const org0 = X.posAtivos.filter(a => !a.encerrado && a.saldo > 1);
+    sel.innerHTML = '<option value="">Dinheiro novo (salário, bônus, venda)</option>'
+        + org0.map(a => `<option value="${a.id}">Já era meu: saiu de ${escH(a.nome)} (${fmt(a.saldo)})</option>`).join('');
+    sel.value = org0.some(a => a.id === vSel) ? vSel : '';
+    if (!$('ap-data').value) $('ap-data').value = hojeISO();
+    $('ap-data').max = hojeISO();
+    const apMes = X.apEntre(X.hojeI-1, X.hojeI), falta = r2(Math.max(0, c.aporte - apMes));
+    $('ap-atalhos').innerHTML = falta > 0 ? `<button class="btn btn-ghost" onclick="apUsar(${falta})">Usar o que falta no mês: ${semCent(falta)}</button>` : '';
+    const valor = r2(wzNum($('ap-valor').value)), org = apOrigem(X), box = $('ap-div');
+    if (!(valor > 0)) { AP.k = []; box.innerHTML = '<p class="mis-note">Digite qualquer valor: pode ser mais ou menos que a meta do mês, e você pode lançar várias vezes.</p>'; }
+    else {
+        const antes = {}; AP.k.forEach(k => { antes[k] = { v:$('ap-v-' + k)?.value, d:$('ap-d-' + k)?.value }; });
+        const { linhas } = planoAporte(X, valor, org ? org.id : null);
+        AP.k = linhas.map(l => l.k);
+        box.innerHTML = `<div class="card-head" style="margin-top:22px;"><h2>2. Divida assim</h2><button class="btn btn-ghost no-priv" style="height:34px;padding:0 12px;" onclick="wzAbrir('divisao')">✎ Mudar os percentuais</button></div>
+            <div class="ap-lista">${linhas.map(l => {
+                const at = X.posAtivos.filter(a => (a.classe||'out') === l.k && !a.encerrado && !(org && a.id === org.id)).sort((a,b) => a.nome.localeCompare(b.nome));
+                const ja = antes[l.k] && (antes[l.k].d === '__criar' || at.some(a => a.id === antes[l.k].d)) ? antes[l.k].d : l.dest ? l.dest.id : '__criar';
+                const v = AP.manual && antes[l.k] ? antes[l.k].v : fmtN(l.v);
+                return `<div class="ap-row"><div class="ap-nome"><strong>${nomeClasse(l.k)} <small>${fmtP(l.v/valor,0)}</small></strong><span class="sub-txt">${CLASSE_EXPL[l.k]}</span></div>
+                    <input id="ap-v-${l.k}" class="ap-v" inputmode="decimal" aria-label="Valor em ${nomeClasse(l.k)}" value="${escH(v)}" oninput="AP.manual=true;apSoma()">
+                    <select id="ap-d-${l.k}" aria-label="Onde ficou" onchange="apDestino('${l.k}')">${at.map(a => `<option value="${a.id}"${a.id === ja ? ' selected' : ''}>${escH(a.nome)}${a.inst ? ' · ' + escH(a.inst) : ''}</option>`).join('')}
+                        <option value="__criar"${ja === '__criar' ? ' selected' : ''}>＋ Criar "${CLASSE_NOVA[l.k][0]}"</option><option value="__novo">＋ Cadastrar com detalhes…</option></select></div>`; }).join('')}</div>
+            <div class="wz-soma" id="ap-soma"></div>
+            <h2 style="margin-top:22px;">3. Aplique e registre</h2>
+            <p class="mis-note" style="margin:0 0 12px;">O app não move dinheiro. Faça as aplicações no banco ou na corretora e depois toque no botão. </p>
+            <div id="ap-avisos"></div>
+            <button class="btn btn-primary" id="ap-ok" onclick="apRegistrar()"></button>`;
+        apSoma(X);
+    }
+    // ── Este mês: cada lançamento do mês, com desfazer ──
+    const g = new Map();
+    movs().filter(m => m.tipo === 'aporte' && dataI(m.data) === X.hojeI).forEach(m => { const k = m.lote || m.id; if (!g.has(k)) g.set(k, []); g.get(k).push(m); });
+    const ls = [...g.entries()].sort((a,b) => b[1][0].data.localeCompare(a[1][0].data) || String(b[0]).localeCompare(String(a[0])));
+    $('ap-mes').innerHTML = `<h2>O que você já colocou em ${iLbl(X.hojeI)}</h2>
+        <div class="ap-prog"><div class="h-barra-lbl"><span>${ls.length ? `${ls.length} lançamento${ls.length > 1 ? 's' : ''}` : 'Nenhum lançamento ainda'}</span><span>${semCent(apMes)} de ${semCent(c.aporte)}</span></div>
+            <div class="hbar"><i style="width:${(c.aporte > 0 ? Math.min(1, Math.max(0, apMes)/c.aporte)*100 : 0).toFixed(1)}%"></i></div>
+            <div class="sub-txt">${apMes > c.aporte ? `✓ Você passou a meta do mês em ${semCent(r2(apMes - c.aporte))}.` : falta <= 0 ? '✓ Meta do mês cumprida.' : `Faltam ${semCent(falta)} para a meta do mês.`}</div></div>
+        ${ls.length ? `<div class="h-ent">${ls.map(([k,l]) => `<div class="h-ent-row"><span class="h-ent-data">${dataBR(l[0].data)}</span>
+                <span class="h-ent-desc">${l[0].obs ? `<strong>${escH(l[0].obs)}</strong><br>` : ''}<span class="sub-txt">${l.map(m => `${escH(nomeAtivo(m.ativo))} ${semCent(Number(m.valor))}`).join(' · ')}</span></span>
+                <strong class="h-ent-v">${fmt(l.reduce((t,m) => t + Number(m.valor), 0))}</strong>
+                <button class="btn btn-ghost btn-sm no-priv" style="width:auto;padding:0 12px;height:30px;" onclick="apDesfazer('${escH(k)}')">Apagar</button></div>`).join('')}</div>` : ''}`;
+}
+function apDestino(k){
+    const s = $('ap-d-' + k); if (s.value !== '__novo') return apSoma();
+    abrirAtivo(null, 'ap-d-' + k); $('a-classe').value = k; $('a-classe').dispatchEvent(new Event('change', { bubbles:true }));
+}
+const apLinhas = () => AP.k.map(k => ({ k, v:r2(wzNum($('ap-v-' + k).value)), a:$('ap-d-' + k).value })).filter(l => l.v > 0);
+function apErro(X){
+    const valor = r2(wzNum($('ap-valor').value)), ls = apLinhas(), data = $('ap-data').value, org = apOrigem(X);
+    const dif = Math.round(valor*100) - ls.reduce((t,l) => t + Math.round(l.v*100), 0);
+    if (dif) return dif > 0 ? `Falta distribuir ${fmt(dif/100)}.` : `As partes passam ${fmt(-dif/100)} do valor.`;
+    if (dataI(data) == null) return 'Informe o dia.';
+    if (data > hojeISO()) return 'Esse dia ainda não chegou. Registre quando aplicar.';
+    if (org && valor > org.saldo + 1) return `"${org.nome}" tem só ${fmt(org.saldo)}.`;
+    const sem = ls.find(l => !l.a || l.a === '__novo'); if (sem) return `Escolha onde ficou a parte de ${nomeClasse(sem.k)}.`;
+    return '';
+}
+function apSoma(Xin){
+    const el = $('ap-soma'); if (!el) return;
+    const X = Xin && Xin.c ? Xin : calc(), valor = r2(wzNum($('ap-valor').value)), e = apErro(X), org = apOrigem(X), mes = dataI($('ap-data').value);
+    el.innerHTML = e ? `▲ ${escH(e)}${AP.manual ? ' <button class="h-link" onclick="apDigitou()">Voltar à divisão do plano</button>' : ''}` : `✓ As partes somam ${fmt(valor)}${AP.manual ? ' · <button class="h-link" onclick="apDigitou()">Voltar à divisão do plano</button>' : ''}`;
+    const av = wzAvisosFgc(apLinhas().map(l => ({ a:l.a, v:l.v })), X);
+    if (mes != null && wzMesConferido(X, $('ap-data').value)) av.push(`${iLbl(mes)} já foi conferido. Depois de registrar, confira esse mês de novo.`);
+    if (!org && mes != null && mes <= X.baseI) av.push(`Essa data é anterior ao começo do plano: o valor entra como dinheiro que você já tinha, não como dinheiro do mês.`);
+    if (org) av.push('Esse dinheiro já estava no Planejamento: ele muda de lugar e não conta como dinheiro novo do mês.');
+    $('ap-avisos').innerHTML = wzAvisos(av);
+    const b = $('ap-ok'); b.disabled = !!e; b.textContent = `✓ Já apliquei: registrar ${fmt(valor)}`;
+}
+async function apRegistrar(){
+    const X = calc(), e = apErro(X); if (e) return toast(e, 'error');
+    if (!dataLoaded) return toast('Os dados ainda não foram carregados da planilha.', 'error');
+    const ls = apLinhas(), data = $('ap-data').value, obs = $('ap-obs').value.trim(), org = apOrigem(X), lote = novoId('lt'), b = $('ap-ok');
+    b.disabled = true; b.textContent = 'Gravando…';
+    const ids = ls.map(() => [novoId('at'), novoId('mv')]);
+    const ok = await commit(d => ls.forEach((l,j) => {
+        let a = l.a;
+        if (a === '__criar') { a = ids[j][0]; const n = CLASSE_NOVA[l.k];
+            upsert(d, a, 'ativo', o => Object.assign(o, { nome:n[0], classe:l.k, inst:'', garantia:n[1], liquidez:n[2], indexador:n[3], taxa:null, vencimento:'', isento:l.k === 'fii', obs:'', pagaPara:'', encerrado:false })); }
+        upsert(d, ids[j][1], 'mov', o => Object.assign(o, org ? { tipo:'transf', data, valor:l.v, ativo:org.id, ativoDest:a, obs, lote } : { tipo:'aporte', data, valor:l.v, ativo:a, ativoDest:'', obs, lote }));
+        if (org) wzAjustaFech(d, data, org.id, a, l.v);
+    }));
+    if (!ok) { apSoma(); return; }
+    $('ap-valor').value = ''; $('ap-obs').value = ''; $('ap-origem').value = ''; $('ap-data').value = ''; apDigitou();
+    toast(`${fmt(ls.reduce((t,l) => t + l.v, 0))} registrados.${ls.some(l => l.a === '__criar') ? ' Complete a taxa e o vencimento na aba Aplicações.' : ''}`, 'success', 7000);
+}
+async function apDesfazer(k){
+    const l = movs().filter(m => (m.lote || m.id) === k); if (!l.length) return;
+    if (!confirm(`Apagar este lançamento de ${fmt(l.reduce((t,m) => t + Number(m.valor), 0))}?`)) return;
+    if (await commit(d => { for (let j = d.length - 1; j >= 0; j--) if (d[j].type === 'mov' && (d[j].lote || d[j].id) === k) d.splice(j, 1); })) toast('Lançamento apagado.', 'success');
 }
 
 function renderEventos(X){
@@ -2452,33 +2532,33 @@ function alternarAjuda(){
 const instK = a => (a.inst || '').trim().toLowerCase();
 function fgcPorInst(X){
     const m = {};
-    X.posAtivos.filter(a => a.garantia === 'fgc' && a.saldo > 0).forEach(a => { const k = instK(a), o = m[k] = m[k] || { inst:(a.inst || '').trim() || '(sem instituição)', k, v:0 }; o.v += a.saldo; });
+    X.posAtivos.filter(a => a.garantia === 'fgc' && a.saldo > 0).forEach(a => { const k = instK(a), o = m[k] = m[k] || { inst:(a.inst || '').trim() || '(banco não informado)', k, v:0 }; o.v += a.saldo; });
     return Object.values(m).sort((a,b) => b.v - a.v);
 }
 function renderCarteira(X){
-    const lista = filtrar('c-filtro', { ativos:['Em carteira', a => !a.encerrado || Math.abs(a.saldo) > 1], encerrados:['Encerrados', a => a.encerrado], todos:['Todos', () => true] }, X.posAtivos);
+    const lista = filtrar('c-filtro', { ativos:['Abertas', a => !a.encerrado || Math.abs(a.saldo) > 1], encerrados:['Encerradas', a => a.encerrado], todos:['Todas', () => true] }, X.posAtivos);
     const tot = X.somaAtivos;
     const hoje = hojeISO();
     // KPIs
     let pond = 0, pesoT = 0;
     X.posAtivos.forEach(a => { const b = brutoAA(a, X.ix, X.c); if (b != null && a.saldo > 0) { pond += b*a.saldo; pesoT += a.saldo; } });
     const liqD = X.posAtivos.filter(a => a.liquidez === 'diaria').reduce((s,a) => s + Math.max(0,a.saldo), 0);
-    const insts = {}; X.posAtivos.forEach(a => { if (a.saldo > 0) { const k = a.inst || '(sem instituição)'; insts[k] = (insts[k]||0) + a.saldo; } });
+    const insts = {}; X.posAtivos.forEach(a => { if (a.saldo > 0) { const k = a.inst || '(banco não informado)'; insts[k] = (insts[k]||0) + a.saldo; } });
     const maiorInst = Object.entries(insts).sort((a,b) => b[1]-a[1])[0];
     const isentos = X.posAtivos.filter(a => a.isento).reduce((s,a) => s + Math.max(0,a.saldo), 0);
     $('c-kpis').innerHTML = [
-        kp('🧩 Total em ativos', fmt(tot), 'c-primary', [['Ativos em carteira', String(X.posAtivos.filter(a => !a.encerrado).length)], ...(X.semAtivo > 1 ? [['Ainda sem ativo', fmt(X.semAtivo)]] : [])], 'kpi-highlight'),
-        kp('📊 Taxa média bruta', pesoT ? `${fmtP(pond/pesoT)} a.a.` : '—', '', [['Real (− inflação esperada)', pesoT ? fmtP((1+pond/pesoT)/(1+X.c.ipca/100)-1) + ' a.a.' : '—'], ['Base do cálculo', pesoT ? `${fmtP(pesoT/Math.max(1,tot),0)} da carteira` : '—']]),
-        kp('💧 Liquidez diária', fmt(liqD), '', [['% da carteira', tot ? fmtP(liqD/tot,1) : '—']]),
-        kp('🛡 Isentos de IR', fmt(isentos), '', [['% da carteira', tot ? fmtP(isentos/tot,1) : '—']]),
-        kp('🏛 Maior instituição', maiorInst ? escH(maiorInst[0]) : '—', '', [['Valor', maiorInst ? fmt(maiorInst[1]) : '—'], ['% da carteira', maiorInst && tot ? fmtP(maiorInst[1]/tot,1) : '—']]),
+        kp('🧩 Dinheiro e aplicações', fmt(tot), 'c-primary', [['Aplicações abertas', String(X.posAtivos.filter(a => !a.encerrado).length)], ...(X.semAtivo > 1 ? [['Ainda sem ativo', fmt(X.semAtivo)]] : [])], 'kpi-highlight'),
+        kp('📊 Rendimento médio por ano', pesoT ? `${fmtP(pond/pesoT)} a.a.` : '—', '', [['Acima da inflação', pesoT ? fmtP((1+pond/pesoT)/(1+X.c.ipca/100)-1) + ' a.a.' : '—'], ['Calculado sobre', pesoT ? `${fmtP(pesoT/Math.max(1,tot),0)} do total` : '—']]),
+        kp('💧 Posso sacar já', fmt(liqD), '', [['Parte do total', tot ? fmtP(liqD/tot,1) : '—']]),
+        kp('🛡 Sem imposto de renda', fmt(isentos), '', [['Parte do total', tot ? fmtP(isentos/tot,1) : '—']]),
+        kp('🏛 Banco com mais dinheiro', maiorInst ? escH(maiorInst[0]) : '—', '', [['Valor', maiorInst ? fmt(maiorInst[1]) : '—'], ['Parte do total', maiorInst && tot ? fmtP(maiorInst[1]/tot,1) : '—']]),
     ].join('');
 
     // Tabela agrupada por classe
     const box = $('c-tabela');
-    if (!lista.length) box.innerHTML = `<p class="mis-note" style="margin:0;">${X.posAtivos.length ? 'Nenhum ativo neste filtro.' : 'Nenhum ativo cadastrado. Use <strong>＋ Novo ativo</strong>.'}</p>`;
+    if (!lista.length) box.innerHTML = `<p class="mis-note" style="margin:0;">${X.posAtivos.length ? 'Nenhuma aplicação neste filtro.' : 'Nenhuma aplicação cadastrada. Use <strong>＋ Nova aplicação</strong>.'}</p>`;
     else {
-        let html = `<div style="overflow-x:auto;"><table><thead><tr><th>Ativo</th><th>Instituição</th><th>Rentabilidade</th><th>Vencimento</th><th>Liquidez</th><th>Garantia</th><th class="num-cell">Saldo estimado</th><th class="num-cell">%</th><th style="width:96px;"></th></tr></thead><tbody>`;
+        let html = `<div style="overflow-x:auto;"><table><thead><tr><th>Aplicação</th><th>Banco</th><th>Quanto rende</th><th>Vence em</th><th>Quando posso sacar</th><th>Garantia</th><th class="num-cell">Valor hoje</th><th class="num-cell">%</th><th style="width:96px;"></th></tr></thead><tbody>`;
         CLASSES.forEach(cl => {
             const it = lista.filter(a => (a.classe||'out') === cl.k).sort((a,b) => b.saldo - a.saldo);
             if (!it.length) return;
@@ -2505,26 +2585,26 @@ function renderCarteira(X){
         if (X.semAtivo > 1) html += `<p class="mis-note">◆ Além dos ativos acima, <strong>${fmt(X.semAtivo)}</strong> do ponto de partida ainda não estão atribuídos a nenhum ativo. Isso se resolve na primeira conferência de saldos.</p>`;
         box.innerHTML = html;
     }
-    $('c-donut-classe').innerHTML = donut(X.porClasse.map(p => ({ n:p.n, v:p.v })), 'ATIVOS');
-    $('c-donut-inst').innerHTML = donut(Object.entries(insts).map(([n,v]) => ({ n, v })), 'ATIVOS');
+    $('c-donut-classe').innerHTML = donut(X.porClasse.map(p => ({ n:p.n, v:p.v })), 'TOTAL');
+    $('c-donut-inst').innerHTML = donut(Object.entries(insts).map(([n,v]) => ({ n, v })), 'TOTAL');
 
     // Alocação × alvo
     $('c-aloc').innerHTML = !tot ? '<p class="mis-note" style="margin:0;">Cadastre ativos com saldo para comparar com o alvo.</p>'
-        : X.porClasse.filter(a => a.v > 0 || a.alvo > 0).map(a => barra(a.n, a.v, a.pct||0, `<strong>${fmtP(a.pct,1)}</strong> · alvo ${fmtP(a.alvo,0)}`, a.alvo)).join('') + '<p class="mis-note">Barra = atual · traço vertical = alvo.</p>';
+        : X.porClasse.filter(a => a.v > 0 || a.alvo > 0).map(a => barra(a.n, a.v, a.pct||0, `<strong>${fmtP(a.pct,1)}</strong> · no plano ${fmtP(a.alvo,0)}`, a.alvo)).join('') + '<p class="mis-note">A barra mostra quanto você tem. O traço mostra quanto deveria ter.</p>';
     // Sugestão
     const aporte = X.c.aporte;
     const linhas = planoAporte(X, aporte, null).linhas;
     $('c-sugestao').innerHTML = (X.semAtivo > 1 ? `<p class="mis-note" style="margin:0 0 8px;">Com ${fmt(X.semAtivo)} ainda sem ativo, a sugestão é aproximada.</p>` : '') +
         `<table><tbody>${linhas.map(l => `<tr><td>${l.n}</td><td class="num-cell"><strong>${fmt(l.v)}</strong></td></tr>`).join('')}<tr><td style="color:var(--mut);">Total (aporte meta)</td><td class="num-cell">${fmt(aporte)}</td></tr></tbody></table>
-        <p class="mis-note">Para aplicar um valor específico, ou dinheiro que já está no Planejamento, use <strong>Ver mais → Painel → Como aplicar o dinheiro</strong>.</p>`;
+        <p class="mis-note">Para aplicar um valor específico, ou dinheiro que já está no Planejamento, use a aba <strong>Aportar</strong>.</p>`;
     // FGC
     const fg = fgcPorInst(X);
     $('c-fgc').innerHTML = fg.length ? fg.map(f => barra(escH(f.inst), f.v, f.v/250000, `<strong>${fmtMi(f.v)}</strong>`, null, f.v > 250000 ? ` · <strong>▲ ${fmtMi(f.v-250000)} acima</strong>` : ` · folga ${fmtMi(250000-f.v)}`)).join('')
-        : '<p class="mis-note" style="margin:0;">Nenhum ativo marcado com garantia FGC.</p>';
+        : '<p class="mis-note" style="margin:0;">Nenhuma aplicação com garantia do FGC.</p>';
     // Escada
     const esc = {};
     X.posAtivos.filter(a => a.saldo > 1).forEach(a => {
-        const k = a.liquidez === 'diaria' && !a.vencimento ? '0 Liquidez diária' : a.vencimento ? a.vencimento.slice(0,4) : '9 Sem vencimento';
+        const k = a.liquidez === 'diaria' && !a.vencimento ? '0 Posso sacar já' : a.vencimento ? a.vencimento.slice(0,4) : '9 Sem vencimento';
         esc[k] = (esc[k]||0) + a.saldo;
     });
     const ks = Object.keys(esc).sort(), mx = Math.max(1, ...Object.values(esc));
@@ -2547,7 +2627,7 @@ function abrirAtivo(id, retorno){
     if (!dataLoaded) return toast('Dados ainda não carregados do Sheets.', 'error');
     ativoEditId = id || null; ativoRetorno = retorno || null;
     const a = id ? ativoPor(id) : null;
-    $('a-titulo').textContent = a ? 'Editar ativo' : 'Novo ativo';
+    $('a-titulo').textContent = a ? 'Editar aplicação' : 'Nova aplicação';
     $('a-nome').value = a?.nome || ''; $('a-classe').value = a?.classe || 'ipca'; $('a-inst').value = a?.inst || '';
     $('a-garantia').value = a?.garantia || 'tesouro'; $('a-liq').value = a?.liquidez || 'venc'; $('a-index').value = a?.indexador || 'ipca';
     $('a-taxa').value = a?.taxa != null && a.taxa !== '' ? fmtCampo(a.taxa) : ''; $('a-venc').value = a?.vencimento || '';
@@ -2618,16 +2698,16 @@ function setMovTipo(t){
     movTipo = t;
     document.querySelectorAll('#m-tipo button').forEach(b => b.classList.toggle('active', b.dataset.t === t));
     $('m-dest-wrap').style.display = t === 'transf' ? '' : 'none';
-    $('m-ativo-lbl').textContent = t === 'aporte' ? 'Aplicado em' : t === 'resgate' ? 'Resgatado de' : 'Do ativo';
-    if (!movEditId) $('m-btn').textContent = t === 'aporte' ? '＋ Lançar aporte' : t === 'resgate' ? '＋ Lançar resgate' : '＋ Lançar transferência';
+    $('m-ativo-lbl').textContent = t === 'aporte' ? 'Entrou em' : t === 'resgate' ? 'Saiu de' : 'Saiu de';
+    if (!movEditId) $('m-btn').textContent = t === 'aporte' ? '＋ Registrar entrada' : t === 'resgate' ? '＋ Registrar saída' : '＋ Registrar mudança';
     movAtualizaAjuda();
 }
 function movAtualizaAjuda(){
     const t = movTipo, a = $('m-ativo').value, X = calc();
     const s = X.posAtivos.find(z => z.id === a);
-    const txt = { aporte:'<strong>Dinheiro novo</strong> entrando no Planejamento. Conta para a meta de aportes.',
+    const txt = { aporte:'<strong>Dinheiro novo</strong> entrando no Planejamento. Conta para a meta do mês. Para o app dividir o valor por você, use a aba <strong>Aportar</strong>.',
         resgate:'Dinheiro <strong>saindo</strong> do Planejamento (para gastar ou para outra finalidade). Reduz o patrimônio.',
-        transf:'Dinheiro mudando de um ativo para outro <strong>dentro</strong> do Planejamento — ex.: título venceu e foi reaplicado. Não conta como aporte nem como resgate.' }[t];
+        transf:'Dinheiro que passou de uma aplicação para outra <strong>dentro</strong> do Planejamento. Exemplo: um título venceu e você aplicou de novo. O total não muda.' }[t];
     $('m-ajuda').innerHTML = txt + (s ? ` · Saldo estimado de "${escH(s.nome)}": <strong>${fmt(s.saldo)}</strong>` : '');
 }
 function renderMovimentos(X){
@@ -2642,16 +2722,16 @@ function renderMovimentos(X){
     const anoI = Math.floor(X.hojeI/12)*12 - 1;
     const tot = t => todos.filter(m => m.tipo === t).reduce((s,m) => s + m.valor, 0);
     const ano = t => todos.filter(m => m.tipo === t && m.i > anoI).reduce((s,m) => s + m.valor, 0);
-    $('m-resumo').innerHTML = `<span>Aportado: <strong>${fmt(tot('aporte'))}</strong></span><span>Resgatado: <strong>${fmt(tot('resgate'))}</strong></span>
-        <span>Líquido: <strong>${fmtSigned(tot('aporte') - tot('resgate'))}</strong></span><span>Aportes em ${Math.floor(X.hojeI/12)}: <strong>${fmt(ano('aporte'))}</strong></span>`;
-    const lista = filtrar('m-filtro', { todos:['Todos', () => true], aporte:['Aportes', m => m.tipo === 'aporte'], resgate:['Resgates', m => m.tipo === 'resgate'], transf:['Transferências', m => m.tipo === 'transf'] }, todos).sort((a,b) => b.data.localeCompare(a.data) || String(b.id).localeCompare(String(a.id)));
+    $('m-resumo').innerHTML = `<span>Entrou: <strong>${fmt(tot('aporte'))}</strong></span><span>Saiu: <strong>${fmt(tot('resgate'))}</strong></span>
+        <span>Diferença: <strong>${fmtSigned(tot('aporte') - tot('resgate'))}</strong></span><span>Entrou em ${Math.floor(X.hojeI/12)}: <strong>${fmt(ano('aporte'))}</strong></span>`;
+    const lista = filtrar('m-filtro', { todos:['Todos', () => true], aporte:['Entradas', m => m.tipo === 'aporte'], resgate:['Saídas', m => m.tipo === 'resgate'], transf:['Mudanças', m => m.tipo === 'transf'] }, todos).sort((a,b) => b.data.localeCompare(a.data) || String(b.id).localeCompare(String(a.id)));
     const box = $('m-lista');
     if (!lista.length) { box.innerHTML = `<p class="mis-note" style="margin:0;">${todos.length ? 'Nenhum movimento neste filtro.' : 'Nenhum movimento lançado.'}</p>`; return; }
     const somaT = t => lista.filter(m => m.tipo === t).reduce((s,m) => s + m.valor, 0), fT = FILTROS['m-filtro'];
     const totL = fT === 'transf' ? somaT('transf') : somaT('aporte') - somaT('resgate');
-    const rot = { aporte:'▲ Aporte', resgate:'▼ Resgate', transf:'⇄ Transf.' };
+    const rot = { aporte:'▲ Entrou', resgate:'▼ Saiu', transf:'⇄ Mudou' };
     box.innerHTML = `<div style="max-height:460px;overflow-y:auto;border:1px solid var(--bor);border-radius:10px;"><table>
-        <thead><tr><th>Data</th><th>Tipo</th><th>Ativo</th><th class="num-cell">Valor</th><th>Observação</th><th style="width:70px;"></th></tr></thead><tbody>
+        <thead><tr><th>Data</th><th>O que houve</th><th>Aplicação</th><th class="num-cell">Valor</th><th>Anotação</th><th style="width:70px;"></th></tr></thead><tbody>
         ${lista.map(m => `<tr class="${m.i === X.hojeI ? 'row-starred' : ''}">
             <td style="white-space:nowrap;">${dataBR(m.data)}${m.i <= X.baseI ? ' <span title="No mês-base ou antes: entra no ponto de partida">◆</span>' : ''}</td>
             <td class="mov-ap" style="white-space:nowrap;">${rot[m.tipo] || m.tipo}</td>
@@ -2662,7 +2742,7 @@ function renderMovimentos(X){
                 <button class="btn btn-warning btn-sm" onclick="editarMov('${m.id}')" title="Editar">✎</button>
                 <button class="btn btn-danger btn-sm" onclick="excluirMov('${m.id}')" title="Excluir">×</button></div></td></tr>`).join('')}
         <tr class="total-filtro"><td colspan="3">Total mostrado (${lista.length})${!fT || fT === 'todos' ? ' · aportes − resgates' : ''}</td><td class="num-cell">${fmtSigned(totL)}</td><td colspan="2"></td></tr>
-        </tbody></table></div><p class="mis-note" style="margin:8px 0 0;">Destacados: movimentos deste mês. ◆ = no mês-base ou antes (entra no ponto de partida).</p>`;
+        </tbody></table></div><p class="mis-note" style="margin:8px 0 0;">Em destaque: este mês. ◆ = dinheiro que você já tinha quando o plano começou.</p>`;
 }
 async function salvarMov(){
     const data = $('m-data').value, valor = parseBR($('m-valor').value), ativo = $('m-ativo').value, dest = $('m-dest').value, obs = $('m-obs').value.trim();
@@ -2871,7 +2951,7 @@ function renderFechamento(X){
     const nb = $('f-bloqueado'); nb.style.display = bloq ? '' : 'none';
     if (bloq) {
         nb.innerHTML = X.selI === X.baseI
-            ? `${iLbl(X.baseI)} é o <strong>ponto de partida</strong>: ${fmt(X.c.p0)} (Avançado → Parâmetros)${X.netBase ? ` + ${fmt(X.netBase)} de movimentos até este mês = <strong>${fmt(X.p0Real)}</strong>` : ''}. As conferências começam em ${iLbl(X.baseI+1)} (use ▶ acima).`
+            ? `${iLbl(X.baseI)} é o <strong>ponto de partida</strong>: ${fmt(X.c.p0)} (Avançado → Números do plano)${X.netBase ? ` + ${fmt(X.netBase)} de movimentos até este mês = <strong>${fmt(X.p0Real)}</strong>` : ''}. As conferências começam em ${iLbl(X.baseI+1)} (use ▶ acima).`
             : `${iLbl(X.selI)} é anterior ao ponto de partida (${iLbl(X.baseI)}). Use ▶ acima para avançar.`;
         if (confAberto) $('f-status').textContent = ''; fCtx = null;
     } else {
@@ -2992,13 +3072,13 @@ function renderPrevisao(Xin){
     const emQuanto = p => p.chegI == null ? '35+ anos' : p.chegI <= X.hojeI ? 'já' : mesesTxt(p.chegI - X.hojeI);
     const pp = v => `${v>=0?'+':'−'} ${fmtN(Math.abs(v),1)} p.p.`;
     $('s-kpis').innerHTML = [
-        kp('🔻 Pessimista', pess.chegI ? iLbl(pess.chegI) : '—', '', [['Em', emQuanto(pess)], ['Selic', pp(cen.pessS)], ['Aporte', `${fmtN(cen.pessA,0)}%`]]),
-        kp('🎯 Base', base.chegI ? iLbl(base.chegI) : '—', 'c-primary', [['Em', emQuanto(base)], ['Meta (R$ de hoje)', fmtMi(X.metaHoje)], ['Em dinheiro da época', base.chegI ? fmtMi(X.metaNom(base.chegI - X.baseI)) : '—'],
-            ['vs plano', base.chegI && X.planoChegI ? `${seta(X.planoChegI - base.chegI)} ${Math.abs(X.planoChegI - base.chegI)} meses` : '—']], 'kpi-highlight'),
-        kp('🔺 Otimista', otim.chegI ? iLbl(otim.chegI) : '—', '', [['Em', emQuanto(otim)], ['Selic', pp(cen.otimS)], ['Aporte', `${fmtN(cen.otimA,0)}%`]]),
-        kp(`📅 Em 5 anos (${iLbl(X.hojeI+k5)})`, fmt(base.serie[k5]), '', [['Pessimista', fmt(pess.serie[k5])], ['Otimista', fmt(otim.serie[k5])], ['Juros/mês (base)', fmt(base.serie[k5]*X.taxaI(X.hojeI+k5, sp.dSelic))]]),
-        kp('🔄 Ponto de virada', fmtP(X.rendPot / X.c.aporte, 0), '', [['Juros hoje ÷ aporte meta', `${fmt(X.rendPot)} ÷ ${fmtMi(X.c.aporte)}`],
-            ['Juros = ½ aporte com', fmtMi(X.c.aporte/2 / X.rPot)], ['Juros = aporte com', fmtMi(X.c.aporte / X.rPot)]]),
+        kp('🔻 Se for pior', pess.chegI ? iLbl(pess.chegI) : '—', '', [['Em', emQuanto(pess)], ['Selic', pp(cen.pessS)], ['Aporte', `${fmtN(cen.pessA,0)}%`]]),
+        kp('🎯 Como está o plano', base.chegI ? iLbl(base.chegI) : '—', 'c-primary', [['Em', emQuanto(base)], ['Meta (R$ de hoje)', fmtMi(X.metaHoje)], ['Em dinheiro da época', base.chegI ? fmtMi(X.metaNom(base.chegI - X.baseI)) : '—'],
+            ['Em relação ao plano', base.chegI && X.planoChegI ? `${seta(X.planoChegI - base.chegI)} ${Math.abs(X.planoChegI - base.chegI)} meses` : '—']], 'kpi-highlight'),
+        kp('🔺 Se for melhor', otim.chegI ? iLbl(otim.chegI) : '—', '', [['Em', emQuanto(otim)], ['Selic', pp(cen.otimS)], ['Aporte', `${fmtN(cen.otimA,0)}%`]]),
+        kp(`📅 Em 5 anos (${iLbl(X.hojeI+k5)})`, fmt(base.serie[k5]), '', [['Se for pior', fmt(pess.serie[k5])], ['Se for melhor', fmt(otim.serie[k5])], ['Renderia por mês', fmt(base.serie[k5]*X.taxaI(X.hojeI+k5, sp.dSelic))]]),
+        kp('🔄 Os juros já trabalham por você', fmtP(X.rendPot / X.c.aporte, 0), '', [['Juros por mês', semCent(Math.round(X.rendPot))],
+            ['Rende metade disso com', fmtMi(X.c.aporte/2 / X.rPot)], ['Rende o mesmo com', fmtMi(X.c.aporte / X.rPot)]]),
     ].join('');
     // Gráfico
     const fimK = Math.max(...[base, pess, otim].map(p => p.chegI ? p.chegI - X.hojeI : 0));
@@ -3013,7 +3093,7 @@ function renderPrevisao(Xin){
                   { v:1e6, stroke:'var(--mut)', w:1.2, dash:'3 4', dir:true, label:'Marco: R$ 1 mi' } ],
         eixoDir: { titulo:'RENDA/MÊS', fmt: v => { const r = v * X.c.saque/100; return r >= 1000 ? `${fmtN(r/1000,1)} mil` : fmtN(r,0); } },
         series: [ { pts: serie(pess), stroke:'var(--mut)', w:2, dash:'2 3' }, { pts: sOtim, stroke:'var(--mut)', w:2, dash:'8 4' }, { pts: serie(base), stroke:'var(--acc)', w:3 } ] });
-    $('s-chart-nota').innerHTML = `Valores em <strong>R$ de hoje</strong> (sem a inflação), por isso a meta é uma linha reta. A Selic projetada e o aporte do simulador acima valem para os três cenários; o pessimista e o otimista usam os ajustes de Avançado → Parâmetros.`;
+    $('s-chart-nota').innerHTML = `Valores em <strong>R$ de hoje</strong> (sem a inflação), por isso a meta é uma linha reta. A Selic projetada e o aporte do simulador acima valem para os três cenários; o pessimista e o otimista usam os ajustes de Avançado → Números do plano.`;
     // Ano a ano
     const anoFim = Math.floor((Math.max(base.chegI || 0, X.hojeI + 120)) / 12) + 2;
     const rows = [];
@@ -3027,7 +3107,7 @@ function renderPrevisao(Xin){
     $('s-anual').innerHTML = rows.join('');
     // Próximos 12 meses
     const hoje = hojeISO();
-    let t12 = '<table><thead><tr><th>Mês</th><th class="num-cell">Aporte</th><th class="num-cell">Extras</th><th>Vencimentos</th><th class="num-cell">Patrimônio (base)</th></tr></thead><tbody>';
+    let t12 = '<table><thead><tr><th>Mês</th><th class="num-cell">Você coloca</th><th class="num-cell">Extras</th><th>O que vence</th><th class="num-cell">Total previsto</th></tr></thead><tbody>';
     for (let k = 0; k <= 12; k++) {
         const i = X.hojeI + k;
         const ex = sp.extras.filter(e => e.i === i).reduce((s,e) => s + e.valor, 0);
@@ -3223,10 +3303,10 @@ let cfgDirty = false;
 function renderPlano(X){
     const p = k => k > 0 ? iLbl(X.baseI + k) : '—';
     const fases = [
-        ['Fase 0 · Fundação', `${X.feitos}/${CHECK.length} tarefas`],
-        ['Fase 1 · Acumulação', `até R$ 1 mi de hoje · plano ${p(X.plano1miK)}`],
-        ['Fase 2 · Blindagem', `até ${fmtMi(X.metaHoje)} de hoje · plano ${p(X.planoChegK)}`],
-        ['Fase 3 · Renda', `saque de até ${fmtN(X.c.saque,2)}% a.m. real`],
+        ['1 · Primeiros passos', `${X.feitos}/${CHECK.length} tarefas`],
+        ['2 · Juntar', `até R$ 1 mi de hoje · plano ${p(X.plano1miK)}`],
+        ['3 · Proteger', `até ${fmtMi(X.metaHoje)} de hoje · plano ${p(X.planoChegK)}`],
+        ['4 · Viver da renda', `saque de até ${fmtN(X.c.saque,2)}% a.m. real`],
     ];
     $('pl-fases').innerHTML = fases.map((f,j) => `<tr class="${j === X.fase ? 'row-starred' : (j < X.fase ? 'row-paid' : '')}"><td style="width:28px;font-weight:700;">${j < X.fase ? '✓' : j === X.fase ? '●' : '○'}</td><td><strong>${f[0]}</strong></td><td style="color:var(--mut);">${f[1]}</td></tr>`).join('');
     const ck = checks();
@@ -3406,7 +3486,13 @@ function renderHome(X){
     const rm = X.rendaMes, rTot = rm.pes + rm.apl, pRenda = rTot/c.renda, pPat = (X.estHoje + X.totBens)/c.metaPat, temPes = rm.saldoPes > 1;
     const bs = bens().sort((a,b) => b.valor - a.valor), totBens = X.totBens, patr = X.estHoje + totBens;
     const quando = k => k == null || k < 0 ? 'além de 35 anos' : k === 0 ? '✓ já atingida' : `${iLbl(X.hojeI + k)}<small>faltam ${mesesTxt(k)}</small>`;
-    $('h-onde').innerHTML = `<div class="paineis">
+    const apM = X.apEntre(X.hojeI-1, X.hojeI), soPes = rm.pes > 0 && rm.apl < 1;
+    $('h-resumo').innerHTML = `<h2>Em poucas palavras</h2>${patr > 0 ? `<p>Você tem <strong>${semCent(Math.round(patr))}</strong>, que é <strong>${fmtP(pPat,0)}</strong> da sua meta de ${semCent(c.metaPat)}.
+            ${rTot > 0 ? `Esse dinheiro rende hoje cerca de <strong>${semCent(Math.round(rTot))} por mês</strong>${soPes ? ', tudo dos empréstimos: quando eles forem pagos, essa renda para até você aplicar o dinheiro de novo' : ''}.` : ''}
+            ${X.chegPatK > 0 ? `Colocando ${semCent(c.aporte)} por mês, você chega à meta em <strong>${iLbl(X.hojeI + X.chegPatK)}</strong>.` : ''}</p>` : '<p>Você ainda não lançou nenhum dinheiro. Comece pela aba <strong>Aplicações</strong>.</p>'}
+        <p><strong>Próximo passo:</strong> ${apM >= c.aporte ? `✓ você já colocou os ${semCent(c.aporte)} deste mês. Se entrar mais, pode lançar também.` : `em ${iLbl(X.hojeI)} você colocou ${semCent(apM)} de ${semCent(c.aporte)}. Pode ser em uma ou várias vezes.`}</p>
+        <div class="h-acoes no-priv"><button class="btn btn-primary" onclick="openTab('Aportar')">💰 Colocar dinheiro</button></div>`;
+    $('h-onde').innerHTML = `<h2 class="h-tit">Onde estou hoje</h2><div class="paineis">
         <div class="painel"><div class="h-eyebrow">Renda do mês</div>
             ${mostrador([{ v:rm.apl }, { v:rm.pes, pes:true }], c.renda, `Renda de ${semCent(rTot)} por mês, ${fmtP(pRenda,0)} da meta de ${semCent(c.renda)}`)}
             <div class="h-big">${semCent(Math.round(rTot))}</div>
@@ -3417,21 +3503,22 @@ function renderHome(X){
             ${mostrador([{ v:X.estHoje - rm.saldoPes }, { v:rm.saldoPes, pes:true }, { v:totBens, bem:true }], c.metaPat, `Patrimônio de ${semCent(patr)}, ${fmtP(pPat,0)} da meta de ${fmtMi(c.metaPat)}`)}
             <div class="h-big">${semCent(Math.round(patr))}</div>
             <div class="h-sub">${patr > 0 ? `<strong>${fmtP(pPat,0)}</strong> da meta de ${semCent(c.metaPat)}` : `Nenhum dinheiro lançado ainda · meta de ${semCent(c.metaPat)}`}</div>
-            <ul class="pn-leg"><li><span class="pn-sw"></span><span>Aplicações e dinheiro</span><strong>${semCent(Math.round(X.estHoje - rm.saldoPes))}</strong></li>
+            <ul class="pn-leg"><li><span class="pn-sw"></span><span>Dinheiro e aplicações</span><strong>${semCent(Math.round(X.estHoje - rm.saldoPes))}</strong></li>
                 <li><span class="pn-sw pes"></span><span>Com pessoas${temPes ? ` (${fmtP(rm.saldoPes/patr,0)} do total)` : ''}</span><strong>${semCent(Math.round(rm.saldoPes))}</strong></li>
                 ${totBens > 0 ? `<li><span class="pn-sw bem"></span><span>${bs.length === 1 ? escH(bs[0].nome) : 'Bens'}: ${fmtP(totBens/c.metaPat,0)} da meta, não rende</span><strong>${semCent(Math.round(totBens))}</strong></li>` : ''}</ul></div>
         </div>
         <div class="h-acoes no-priv" style="justify-content:center;"><button class="btn btn-ghost" onclick="wzAbrir('plano')">✎ Mudar metas</button><button class="btn btn-ghost" onclick="irDetalhe('d-evol-card')">📈 Ver o gráfico</button></div>
         <p class="mis-note" style="text-align:center;">A renda do mês é quanto o dinheiro rende hoje, sem descontar a inflação${temPes ? ' e, nos empréstimos, antes do imposto' : ''}.</p>
         <hr class="h-sep">
-        <div class="h-eyebrow">Quando chego</div>
+        <h2 class="h-tit">Quando chego</h2>
         <div class="q-lin"><span>${semCent(c.metaPat)} de patrimônio</span><strong>${quando(X.chegPatK)}</strong></div>
         ${X.chegPatNomK > 0 && X.chegPatNomK !== X.chegPatK ? `<div class="sub-txt" style="margin-top:6px;">Sem corrigir a meta pela inflação até lá, seria em ${iLbl(X.hojeI + X.chegPatNomK)}.</div>` : ''}
-        ${Math.abs(c.metaPat/X.metaHoje - 1) < 0.01 && !totBens ? '' : `<div class="q-lin"><span>${semCent(c.renda)} por mês ${seguro ? 'para sempre' : `retirando ${fmtN(c.saque,2)}% ao mês`} (${fmtMi(X.metaHoje)}${totBens ? ' rendendo, sem contar os bens' : ''})</span><strong>${quando(chegou ? 0 : X.chegI == null ? null : X.chegI - X.hojeI)}</strong></div>`}
+        ${Math.abs(c.metaPat/X.metaHoje - 1) < 0.01 && !totBens ? '' : `<div class="q-lin"><span>${semCent(c.renda)} por mês de renda (${fmtMi(X.metaHoje)} rendendo${totBens ? ', sem contar os bens' : ''})</span><strong>${quando(chegou ? 0 : X.chegI == null ? null : X.chegI - X.hojeI)}</strong></div>`}
+        <details class="mis-cfg h-conta"><summary>Como essa data é calculada</summary>
         <p class="h-frase">Vale se você colocar <strong>${semCent(c.aporte)}</strong> de dinheiro novo todo mês${c.rendMes > 0 ? `, rendendo <strong>${fmtN(c.rendMes, 2)}% ao mês</strong> líquido` : ', rendendo perto da Selic'}. As metas estão em dinheiro de hoje.${temPes ? ' A previsão não conta com os juros dos empréstimos.' : ''}
             ${totBens ? `Os bens entram pelo valor de hoje (${semCent(Math.round(totBens))}), sem render. ` : ''}${c.metaPat > 0 ? `Com ${semCent(c.metaPat)} ${totBens ? 'aplicados ' : ''}você tiraria cerca de <strong>${semCent(Math.round(c.metaPat*c.saque/100))} por mês</strong>.` : ''}</p>
         ${seguro ? '' : `<p class="h-frase"><strong>▲ Sem proteção da inflação:</strong> tirar ${fmtN(c.saque,2)}% ao mês gasta ${c.rendMes > 0 && c.saque < c.rendMes ? 'quase todo' : 'todo'} o rendimento, e os ${semCent(c.renda)} vão comprando menos com o tempo. Para a renda não perder valor, seriam ${fmtMi(c.renda/0.0045)}.</p>`}
-        <p class="h-frase"><button class="h-link" onclick="irDetalhe('d-meta-card')">Por que esse valor?</button></p>`;
+        <p class="h-frase"><button class="h-link" onclick="irDetalhe('d-meta-card')">Por que esse valor?</button></p></details>`;
 
     // ── Bens que podem virar dinheiro: contam na meta de patrimônio, mas não rendem ──
     $('h-bens').innerHTML = `<div class="card-head"><h2>Bens que podem virar dinheiro</h2>
@@ -3444,15 +3531,10 @@ function renderHome(X){
             <p class="mis-note">Conta na meta de patrimônio, mas não rende: por isso fica fora da renda do mês. Ao vender, toque em <strong>Vendi</strong> e diga onde aplicou o dinheiro.</p>`
         : `<p class="mis-note" style="margin:0;">Carro, moto, terreno: anote aqui o que você poderia vender. Conta na meta de patrimônio, sem render.</p>`}`;
 
-    // ── Divisão do aporte do mês, pelos percentuais do plano ──
-    $('h-divide').innerHTML = `<div class="h-eyebrow">Divisão dos ${semCent(c.aporte)} do mês</div>
-        ${CLASSES.filter(cl => Number(c.alvo[cl.k]) > 0).map(cl => { const p = Number(c.alvo[cl.k])/100; return `<div class="div-row"><span>${cl.n} <small>${fmtN(p*100, p*100 % 1 ? 1 : 0)}%</small></span><div class="aloc-bar"><i style="width:${(p*100).toFixed(1)}%"></i></div><strong>${semCent(Math.round(c.aporte*p))}</strong></div>`; }).join('')}
-        <p class="mis-note">Você decide os percentuais. Para mudar: <button class="h-link" onclick="openTab('Ajustes');$('g-det').open=true">Avançado → Parâmetros do plano</button>. No botão <strong>Entrou dinheiro</strong>, o app sugere a divisão e você confirma onde colocou.</p>`;
-
     // ── O que fazer agora: no máximo dois avisos ──
     const vis = listaAlertas(X).vis.filter(a => a.pri <= 2);
     const apMes = X.apEntre(X.hojeI-1, X.hojeI), pm = c.aporte > 0 ? Math.min(1, apMes/c.aporte) : 0;
-    $('h-fazer').innerHTML = `<div class="h-eyebrow">O que fazer agora</div>
+    $('h-fazer').innerHTML = `<h2>O que fazer agora</h2>
         ${vis.length ? `<ul class="alert-list">${vis.slice(0,2).map(alertaLi).join('')}</ul>`
             : `<p class="h-frase" style="margin-top:0;">✓ Nada pendente. Quando entrar dinheiro ou vencer uma aplicação, use os botões abaixo.</p>`}
         ${vis.length > 2 ? `<div style="margin-top:8px;"><button class="h-link" onclick="irDetalhe('d-alertas-card')">${vis.length === 3 ? 'Ver o outro aviso' : `Ver os outros ${vis.length - 2} avisos`}</button></div>` : ''}
@@ -3762,6 +3844,31 @@ WZ.bem = {
     },
 };
 
+// ── ✎ Divisão do dinheiro: percentual de cada tipo; zero tira o tipo da divisão ──
+const wzDivSoma = d => r2(CLASSES.reduce((t,cl) => t + wzNum(d['p_' + cl.k]), 0));
+WZ.divisao = {
+    nome:'✎ Como dividir o dinheiro',
+    ini(d, X){ CLASSES.forEach(cl => { d['p_' + cl.k] = fmtCampo(Number(X.c.alvo[cl.k]) || 0); }); },
+    passos(){ return ['dados']; },
+    tela(pid, d){
+        return { tit:'Quanto vai para cada lugar?', ok:'✓ Gravar', depois:() => this.vivo(d),
+            html:`<p class="wz-nota" style="margin:0 0 12px!important;">Os percentuais precisam somar 100. Coloque <strong>0</strong> para tirar um tipo da divisão. O que você já lançou não muda.</p>
+                ${CLASSES.map(cl => `<div class="ap-row div-edit"><div class="ap-nome"><strong>${cl.n}</strong><span class="sub-txt">${CLASSE_EXPL[cl.k]}</span></div>
+                    <div class="div-pct"><input class="ap-v" data-k="p_${cl.k}" inputmode="decimal" aria-label="Percentual em ${cl.n}" value="${escH(d['p_' + cl.k])}"><span>%</span></div></div>`).join('')}
+                <div class="wz-soma" id="wz-div-soma"></div>` };
+    },
+    vivo(d){ const el = $('wz-div-soma'), t = wzDivSoma(d); if (el) el.textContent = t === 100 ? '✓ Soma 100%' : t < 100 ? `▲ Soma ${fmtCampo(t)}%: faltam ${fmtCampo(r2(100 - t))}%` : `▲ Soma ${fmtCampo(t)}%: passou ${fmtCampo(r2(t - 100))}%`; },
+    valida(pid, d){
+        if (CLASSES.some(cl => wzNum(d['p_' + cl.k]) < 0)) return 'Use só números de 0 a 100.';
+        return wzDivSoma(d) === 100 ? null : 'Os percentuais precisam somar 100.';
+    },
+    async grava(d){
+        const alvo = Object.fromEntries(CLASSES.map(cl => [cl.k, wzNum(d['p_' + cl.k])]));
+        return commit(dd => { upsert(dd, 'cfg', 'cfg', o => { o.alvo = alvo; }); });
+    },
+    fim(d, X){ return { tit:'✓ Divisão gravada', html:`<div class="wz-res">${CLASSES.filter(cl => X.c.alvo[cl.k] > 0).map(cl => wzLin(cl.n, fmtCampo(X.c.alvo[cl.k]) + '%')).join('')}</div>` }; },
+};
+
 // ── ⏳ Venceu uma aplicação ──
 function wzVencEscolhe(id){
     const X = calc(), a = X.posAtivos.find(z => z.id === id); if (!a) return;
@@ -4002,17 +4109,38 @@ WZ.plano = {
 // ══════════════════════════════════════════════════════
 //  NAVEGAÇÃO, LOGIN, CONFIG
 // ══════════════════════════════════════════════════════
+// ── Guia de cada tela: o que mostra, o que fazer e as palavras difíceis (botão ? esconde) ──
+const GUIA = {
+    Inicio:['O resumo de tudo','Veja quanto você tem, quanto falta para a meta e o que fazer agora.',
+        { 'Patrimônio':'tudo o que você tem: dinheiro, aplicações, empréstimos e o carro.', 'Renda do mês':'quanto esse dinheiro rende por mês hoje.', 'Mostrador':'funciona como um velocímetro: o ponteiro chega ao fim quando você atinge a meta.' }],
+    Aportar:['Coloque dinheiro no plano','Digite o valor, veja quanto vai para cada lugar, aplique no banco ou na corretora e registre. Pode fazer isso várias vezes no mês.',
+        { 'Aporte':'dinheiro novo que você coloca no plano.', 'FGC':'seguro que devolve até R$ 250 mil por banco se ele quebrar.', 'Reserva':'dinheiro para imprevistos, que dá para sacar a qualquer hora.' }],
+    Carteira:['Onde seu dinheiro está','Cada linha é um lugar onde você tem dinheiro. Toque no lápis (✎) para corrigir nome, taxa ou vencimento.',
+        { 'Vence em':'dia em que o dinheiro volta para você.', 'Valor hoje':'estimativa: o que você colocou mais o rendimento até hoje.', 'Garantia':'quem paga se der problema. Empréstimo a pessoa não tem garantia.' }],
+    Movimentos:['O caderno de registros','Aqui fica tudo o que entrou, saiu ou mudou de lugar. Use para corrigir ou apagar algo lançado errado.',
+        { 'Entrou':'dinheiro novo no plano.', 'Saiu':'dinheiro que você tirou para usar.', 'Mudou de lugar':'passou de uma aplicação para outra; o total não muda.' }],
+    Detalhes:['O caminho até a meta','O gráfico compara o que você já juntou com o que o plano prevê. Use os botões para ver mais ou menos tempo.',
+        { 'R$ de hoje':'valor já descontada a inflação, para comparar com os preços de agora.', 'Realizado':'o que aconteceu de verdade.', 'Previsão':'o que deve acontecer se você seguir o plano.' }],
+    Projecao:['Teste sem medo','Mude os valores e veja como a data da meta muda. Nada aqui altera seus dados. No fim da tela estão os juros do dia e a comparação de ofertas.',
+        { 'Selic':'os juros básicos do país. Quando sobe, aplicações como CDB e Tesouro Selic rendem mais.', 'CDI':'taxa quase igual à Selic, usada pelos bancos nos CDBs.', 'IPCA':'a inflação: quanto os preços subiram.' }],
+    Ajustes:['Os números por trás do plano','Você quase não precisa entrar aqui. Use para mudar a divisão do dinheiro, a inflação prevista ou o rendimento esperado.',
+        { 'Etapas':'os quatro momentos do plano, do começo até viver da renda.', 'Retirada':'quanto você tiraria por mês quando chegar à meta.' }],
+    Configuracoes:['Ajustes do aplicativo','Aparência, abas que aparecem, senha, cópia de segurança e Excel. Nada aqui muda seu dinheiro.', null],
+};
+Object.entries(GUIA).forEach(([id,[tit,txt,pal]]) => $(id).insertAdjacentHTML('afterbegin', `<div class="guia dica"><strong>${tit}</strong><p>${txt}</p>${pal ? `<details><summary>Palavras desta tela</summary><dl>${Object.entries(pal).map(([p,d]) => `<dt>${p}</dt><dd>${d}</dd>`).join('')}</dl></details>` : ''}</div>`));
 let abaAtual = 'Inicio';
 function marcarAba(){
     const visivel = n => { const b = document.querySelector(`.tab-link[data-tab="${n}"]`); return b && !b.hidden; };
-    const alvo = visivel(abaAtual) ? abaAtual : 'Mais';
+    const alvo = visivel(abaAtual) ? abaAtual : '';
     document.querySelectorAll('.tab-link').forEach(t => t.classList.toggle('active', t.dataset.tab === alvo));
+    const b = document.querySelector('.tab-link.active'), n = document.querySelector('.nav-inner');
+    if (b && n && n.scrollWidth > n.clientWidth) n.scrollLeft = b.offsetLeft - (n.clientWidth - b.offsetWidth)/2;   // celular: traz a aba aberta para o meio
 }
 function openTab(name){
     abaAtual = ABAS.includes(name) ? name : 'Inicio';
     document.querySelectorAll('.tab-content').forEach(t => t.classList.toggle('active', t.id === abaAtual));
     marcarAba();
-    $('fab').style.display = ['Inicio','Configuracoes'].includes(abaAtual) ? 'none' : '';
+    $('fab').style.display = ['Inicio','Aportar','Configuracoes'].includes(abaAtual) ? 'none' : '';
     window.scrollTo({ top:0 });
 }
 function podeTrocarMes(){
