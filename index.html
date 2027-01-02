@@ -436,6 +436,7 @@ nav button.tab-link .ti{font-size:13px}
 #wz{position:fixed;inset:0;background:rgba(10,14,20,.55);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px;z-index:9980;overflow-y:auto}
 #wz.hidden{display:none}
 #wz .modal-card{max-width:560px}
+#wz .check-field{white-space:normal;max-width:100%}
 .wz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;font-weight:700;color:var(--mut);letter-spacing:.03em}
 .wz-x{border:none;background:none;font-size:18px;line-height:1;color:var(--mut);cursor:pointer;padding:4px 6px;border-radius:8px}
 .wz-x:hover{color:var(--txt)}
@@ -789,7 +790,7 @@ body[data-estilo="padrao"] nav button.tab-link.active .pending-badge{background:
 
     <div class="h-tarefas">
         <button class="h-tarefa" id="h-t-entrou" onclick="openTab('Aportar')"><span class="ico">💰</span><strong>Vou colocar dinheiro</strong><small>Digite o valor e veja quanto vai para cada lugar</small></button>
-        <button class="h-tarefa" id="h-t-venceu" onclick="wzAbrir('venceu')"><span class="ico">⏳</span><strong>Venceu uma aplicação</strong><small id="h-t-venceu-sub">Um título acabou e o dinheiro voltou para a conta</small></button>
+        <button class="h-tarefa" id="h-t-venceu" onclick="wzAbrir('venceu')"><span class="ico">⏳</span><strong>Venceu uma aplicação</strong><small id="h-t-venceu-sub">Um título acabou ou um empréstimo foi devolvido</small></button>
         <button class="h-tarefa" id="h-t-conferir" onclick="wzAbrir('conferir')"><span class="ico">📋</span><strong>Conferir o mês</strong><small id="h-t-conferir-sub">Uma vez por mês: acertar os saldos com o banco</small></button>
     </div>
 
@@ -1360,6 +1361,8 @@ function respond(o) {
 //                     saldo estimado por dia pela taxa de cada ativo; botão ＋; ajuda "?"; barra inferior no celular
 //   2.1.0 (09/11/2026) Início: gráfico em R$ de hoje (meta vira linha reta), eixo da direita com a renda mensal,
 //                     marco de R$ 1 mi e quadro "Como a meta é calculada"
+//   3.5.1 (02/01/2027) Venceu uma aplicação: em empréstimo, pede só o valor emprestado (os juros já são somados em outro
+//                     lugar) e avisa antes de gravar se o valor veio com juros. Janela do passo a passo não passa mais da tela no celular
 //   3.5.0 (02/01/2027) Todas as telas viram abas (sai o "Ver mais"); aba Aportar: digita o valor, o app divide pelos percentuais do plano e
 //                     registra de uma vez, quantas vezes quiser no mês; cada tela explica o que mostra (botão ? esconde); termos mais simples
 //   3.4.0 (02/01/2027) Topo mais baixo: botões e abas menores, para o conteúdo aparecer mais acima
@@ -1387,7 +1390,7 @@ function respond(o) {
 //   2.3.0 (09/11/2026) Início: "Como aplicar o dinheiro" (valor, origem aporte x transferência, ativo de destino por classe, FGC)
 //   2.2.0 (09/11/2026) Projeção, marco de R$ 1 mi e fases no mesmo padrão do Início: R$ de hoje, meta reta, eixo da renda
 // ══════════════════════════════════════════════════════
-const APP_VERSAO = '3.5.0';
+const APP_VERSAO = '3.5.1';
 const APP_VERSAO_DATA = '02/01/2027';
 document.querySelectorAll('[data-versao]').forEach(el => {
     el.textContent = el.dataset.versao === 'longa' ? `Planejamento · versão ${APP_VERSAO} · ${APP_VERSAO_DATA}` : `v${APP_VERSAO}`;
@@ -3548,7 +3551,7 @@ function renderHome(X){
     $('h-t-conferir').classList.toggle('pend', pend != null);
     $('h-t-venceu').classList.toggle('pend', venceu);
     $('h-t-conferir-sub').textContent = pend != null ? `${iLbl(pend)} está esperando: leva uns 5 minutos` : 'Uma vez por mês: acertar os saldos com o banco';
-    $('h-t-venceu-sub').textContent = venceu ? 'Tem aplicação vencida: diga o que fez com o dinheiro' : 'Um título acabou e o dinheiro voltou para a conta';
+    $('h-t-venceu-sub').textContent = venceu ? 'Tem aplicação vencida: diga o que fez com o dinheiro' : 'Um título acabou ou um empréstimo foi devolvido';
 
     // ── Próximas entradas previstas ──
     const pr = progs().filter(p => !p.efetivada).sort((a,b) => a.data.localeCompare(b.data));
@@ -3877,6 +3880,8 @@ function wzVencEscolhe(id){
     d.data = a.vencimento && a.vencimento <= hojeISO() ? a.vencimento : hojeISO(); d.encerrar = true; d.rowsDe = null;
     wz.pid = 'valor'; wzRender();
 }
+// Aplicação que paga os juros em outro lugar (ex.: empréstimo): nome do lugar onde o app já soma esses juros
+const wzJurosEm = a => a && a.pagaPara && a.pagaPara !== a.id && ativoPor(a.pagaPara) ? nomeAtivo(a.pagaPara) : '';
 WZ.venceu = {
     nome:'⏳ Venceu uma aplicação',
     ini(d, X){
@@ -3895,13 +3900,15 @@ WZ.venceu = {
             html:`<input class="wz-big" data-k="valor" data-foco inputmode="decimal" placeholder="0,00" aria-label="Valor em reais" value="${escH(d.valor)}">
                 <div class="form-row" style="margin-top:12px;"><div class="form-field" style="max-width:180px;"><label>Em que dia caiu na conta?</label><input type="date" data-k="data" value="${escH(d.data)}" max="${hoje}"></div></div>
                 <label class="check-field" style="margin-top:12px;"><input type="checkbox" data-k="encerrar"${d.encerrar ? ' checked' : ''}> Essa aplicação acabou: não sobrou nada nela</label>
-                <p class="wz-nota">O app calculava <strong>${fmt(d.est)}</strong> nessa aplicação. Coloque o valor que caiu na conta de verdade, já descontado o imposto.</p>` };
+                <p class="wz-nota">${wzJurosEm(a) ? `Coloque <strong>só o que você ${a.garantia === 'pessoa' ? 'emprestou' : 'aplicou'}</strong>, sem os juros: o app calcula <strong>${fmt(d.est)}</strong>. Os juros já são somados em <strong>${escH(wzJurosEm(a))}</strong>. O que foi pago de verdade você acerta em <strong>Conferir o mês</strong>.`
+                    : `O app calculava <strong>${fmt(d.est)}</strong> nessa aplicação. Coloque o valor que caiu na conta de verdade, já descontado o imposto.`}</p>` };
         if (pid === 'onde') { const v = wzNum(d.valor); wzRowsIni(d, X, v, d.id);
             return { tit:`O que você fez com os ${semCent(v)}?`, depois:wzSoma,
                 html:`<p class="wz-nota" style="margin:0 0 12px!important;">O app sugeriu onde reaplicar para ficar mais perto do planejado. Mude para o que você fez de verdade. Se o dinheiro ainda está parado, escolha a aplicação que representa a sua conta ou caixa.</p>${wzRowsHtml(d, d.id, true)}` }; }
         const rows = wzRowsFinal(d), av = wzAvisosFgc(rows, X), v = wzNum(d.valor);
         if (wzMesConferido(X, d.data)) av.push(`${iLbl(dataI(d.data))} já foi conferido. O app vai acertar os saldos conferidos para refletir a troca; se parte do dinheiro saiu do Planejamento, confira esse mês de novo.`);
-        if (Math.abs(v - d.est) > 1) av.push(`O app calculava ${fmt(d.est)} e você recebeu ${fmt(v)}. A diferença de ${fmt(Math.abs(v - d.est))} ${d.encerrar ? 'entra como rendimento' + (v < d.est ? ' a menos' : '') : 'é acertada na próxima conferência do mês'}.`);
+        if (wzJurosEm(a) && v - d.est > 1) av.push(`Você colocou ${fmt(r2(v - d.est))} a mais que os ${fmt(d.est)} calculados. Se forem juros, toque em <strong>Voltar</strong> e deixe ${fmt(d.est)}: os juros já são somados em ${escH(wzJurosEm(a))} e contariam em dobro até você conferir o mês.`);
+        else if (Math.abs(v - d.est) > 1) av.push(`O app calculava ${fmt(d.est)} e você recebeu ${fmt(v)}. A diferença de ${fmt(Math.abs(v - d.est))} ${d.encerrar ? 'entra como rendimento' + (v < d.est ? ' a menos' : '') : 'é acertada na próxima conferência do mês'}.`);
         return { tit:'Confira antes de gravar', ok:'✓ Gravar',
             html:`<div class="wz-res">${wzLin('Saiu de ' + escH(a ? a.nome : ''), `${fmt(v)} em ${dataBR(d.data)}`)}${rows.map(r => wzLin(r.a === '__saiu' ? '→ Saiu do Planejamento' : '→ ' + escH(nomeAtivo(r.a)), fmt(r.v))).join('')}
                 ${wzLin(escH(a ? a.nome : ''), d.encerrar ? 'será encerrada' : 'continua aberta')}</div>${wzAvisos(av)}
